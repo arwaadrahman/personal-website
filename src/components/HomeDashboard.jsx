@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { currentRotation } from "../data/currentRotation";
+import ItemLink from "./ItemLink";
 
 function HomeDashboard() {
     return (
@@ -43,16 +44,14 @@ function HomeDashboard() {
 
                         <div className="rotationGrid">
                             {currentRotation.map((item) => (
-                                <a
+                                <ItemLink
                                     className="rotationButton"
                                     key={item.label}
                                     href={item.href}
-                                    target={item.href.startsWith("http") ? "_blank" : undefined}
-                                    rel={item.href.startsWith("http") ? "noreferrer" : undefined}
                                 >
                                     <span>{item.label}</span>
                                     <strong>{item.value}</strong>
-                                </a>
+                                </ItemLink>
                             ))}
                         </div>
                     </div>

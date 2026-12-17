@@ -1,0 +1,70 @@
+import { useCallback, useEffect, useState } from "react";
+
+const STORAGE_KEY = "theme";
+const DARK_QUERY = "(prefers-color-scheme: dark)";
+
+// localStorage can throw (private mode, blocked site data), so every access is guarded.
+function readStoredTheme() {
+    try {
+        const value = window.localStorage.getItem(STORAGE_KEY);
+        return value === "light" || value === "dark" ? value : null;
+    } catch {
+        return null;
+    }
+}
+
+function writeStoredTheme(theme) {
+    try {
+        window.localStorage.setItem(STORAGE_KEY, theme);
+    } catch {
+        // Persistence is a convenience; the toggle still works for this session.
+    }
+}
+
+function getSystemTheme() {
+    if (typeof window.matchMedia !== "function") {
+        return "light";
+    }
+
+    return window.matchMedia(DARK_QUERY).matches ? "dark" : "light";
+}
+
+/**
+ * Theme state that survives reloads.
+ * An explicit choice (the toggle) is stored and always wins. Until the visitor
+ * makes one, the theme follows the operating system and tracks changes to it.
+ */
+function useTheme() {
+    const [theme, setTheme] = useState(() => readStoredTheme() ?? getSystemTheme());
+
+    useEffect(() => {
+        if (typeof window.matchMedia !== "function") {
+            return undefined;
+        }
+
+        const query = window.matchMedia(DARK_QUERY);
+
+        function handleSystemChange(event) {
+            if (readStoredTheme() === null) {
+                setTheme(event.matches ? "dark" : "light");
+            }
+        }
+
+        query.addEventListener("change", handleSystemChange);
+
+        return () => {
+            query.removeEventListener("change", handleSystemChange);
+        };
+    }, []);
+
+    const toggleTheme = useCallback(() => {
+        const next = theme === "light" ? "dark" : "light";
+
+        setTheme(next);
+        writeStoredTheme(next);
+    }, [theme]);
+
+    return [theme, toggleTheme];
+}
+
+export default useTheme;

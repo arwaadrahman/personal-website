@@ -12,6 +12,21 @@ dist
 dist-ssr
 *.local
 
+# Environment files and credentials (never commit real values).
+# Sanitized examples such as .env.example are allowed; they must contain
+# placeholder values only.
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*service-account*.json
+*credentials*.json
+
+# Vercel CLI project link
+.vercel
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

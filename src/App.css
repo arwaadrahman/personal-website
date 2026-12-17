@@ -1278,6 +1278,17 @@ a {
   background-size: 18px 18px;
 }
 
+/* Fallback for any statusType without its own treatment (see ProjectPage.jsx) */
+.projectNeutral {
+  background: var(--cyan-dark);
+}
+
+.statusNeutralLabel {
+  background: var(--cream-light);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+
 .projectPageInner {
   position: relative;
   border: 2px solid currentColor;
