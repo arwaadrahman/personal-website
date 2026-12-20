@@ -30,6 +30,9 @@ jobs:
             # The scripts have no dependencies, so nothing is installed.
             - id: sync
               run: node scripts/sync/run.js
+              env: # unset secrets leave the favorites source "not configured"
+                  GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
+                  FAVORITES_SHEET_ID: ${{ secrets.FAVORITES_SHEET_ID }}
               continue-on-error: true # keep what succeeded, then report below
             - run: node scripts/validate-content.js
             - name: Commit changed records

@@ -2,7 +2,7 @@
 // against it before writing, and the build checks the files again.
 
 export const SCHEMA_VERSION = 1;
-export const MAX_ITEMS = 10;
+export const MAX_ITEMS = 25;
 
 const UNSAFE = [
     // eslint-disable-next-line no-control-regex
@@ -35,6 +35,15 @@ export const isInstant = (value) =>
 export const BLOCKED_REPOSITORIES = /\/ion[-_]?os$/i;
 
 export const SCHEMAS = {
+    favorites: {
+        optional: ["genre"],
+        fields: {
+            rank: (value) => Number.isInteger(value) && value >= 1 && value <= MAX_ITEMS * 1000,
+            title: (value) => isSafeText(value, 200),
+            genre: (value) => isSafeText(value, 80),
+            rating: (value) => Number.isFinite(value) && value > 0 && value <= 10,
+        },
+    },
     github: {
         fields: {
             repo: (value, item, config) =>

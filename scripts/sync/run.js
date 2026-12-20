@@ -32,7 +32,8 @@ const results = await Promise.all(
 );
 
 for (const { source, status, count, error, warnings } of results) {
-    console.log(`${source}: ${status}${error ? ` (${error})` : ` (${count} records)`}`);
+    const detail = error ?? (count === undefined ? "" : `${count} records`);
+    console.log(`${source}: ${status}${detail ? ` (${detail})` : ""}`);
     for (const warning of warnings) console.log(`  warning: ${warning}`);
 }
 

@@ -2,6 +2,7 @@
 
 Written by `npm run sync`, one file per source. Do not edit by hand.
 
+- Favorites needs credentials first: `docs/favorites-setup.md`.
 - `npm run sync -- --dry-run` fetches and validates without writing.
 - `--source=name` runs one source. `--allow-empty` accepts a source that is now empty.
 - A file changes only when its records change, so `updatedAt` is the last change,

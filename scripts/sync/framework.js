@@ -10,14 +10,25 @@ export class SyncError extends Error {}
 
 export async function fetchText(
     url,
-    { fetchImpl = fetch, timeoutMs = 15_000, maxBytes = 2_000_000, accept = "*/*", allowNotFound = false } = {}
+    {
+        fetchImpl = fetch,
+        timeoutMs = 15_000,
+        maxBytes = 2_000_000,
+        accept = "*/*",
+        allowNotFound = false,
+        method = "GET",
+        headers = {},
+        body: payload,
+    } = {}
 ) {
     let response;
     let body;
 
     try {
         response = await fetchImpl(url, {
-            headers: { accept, "user-agent": "portfolio-sync" },
+            method,
+            body: payload,
+            headers: { accept, "user-agent": "portfolio-sync", ...headers },
             redirect: "error",
             signal: AbortSignal.timeout(timeoutMs),
         });
@@ -58,15 +69,21 @@ function readFeed(file, source, config) {
     }
 }
 
-// `source` is { name, collect({ config, fetchImpl, now }) } where collect resolves
-// to { items, warnings?, mayEmpty? }. Never throws.
-export async function runSource(source, { dir, config, fetchImpl, now = new Date(), dryRun = false, allowEmpty = false }) {
+// `source` is { name, configured?(env), collect({ config, fetchImpl, now, env }) }
+// where collect resolves to { items, warnings?, mayEmpty? }. Never throws.
+export async function runSource(
+    source,
+    { dir, config, fetchImpl, env = process.env, now = new Date(), dryRun = false, allowEmpty = false }
+) {
     const file = path.join(dir, `${source.name}.json`);
     const result = { source: source.name, warnings: [] };
 
+    // A source that was never set up is not a failure.
+    if (source.configured && !source.configured(env)) return { ...result, status: "not configured" };
+
     try {
         const previous = readFeed(file, source.name, config);
-        const { items, warnings = [], mayEmpty = false } = await source.collect({ config, fetchImpl, now });
+        const { items, warnings = [], mayEmpty = false } = await source.collect({ config, fetchImpl, now, env });
         result.warnings = warnings;
         result.count = items.length;
 
