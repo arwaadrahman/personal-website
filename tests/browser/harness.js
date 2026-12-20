@@ -45,7 +45,7 @@ function withTimeout(promise, what) {
 }
 
 // Swaps in the fixture projects and synced feeds for the content layer only.
-function fixtureContent() {
+function fixtureContent(files = {}) {
     return {
         name: "test-fixture-content",
         enforce: "pre",
@@ -57,6 +57,8 @@ function fixtureContent() {
                 "../synced/letterboxd.json": "letterboxd.json",
                 "../synced/github.json": "github.json",
                 "../synced/favorites.json": "favorites.json",
+                "../synced/music.json": "music.json",
+                ...files,
             }[source];
 
             return swapped ? path.join(ROOT, "tests/browser/fixtures", swapped) : null;
@@ -318,7 +320,7 @@ export const IS_VISIBLE = `(el) => {
 }`;
 
 // Build, serve and open a page. Call close() when the test file is done.
-export async function startSite({ fixture = false } = {}) {
+export async function startSite({ fixture = false, files } = {}) {
     const work = fs.mkdtempSync(path.join(os.tmpdir(), "site-test-"));
     const dist = path.join(work, "dist");
     let server;
@@ -343,7 +345,7 @@ export async function startSite({ fixture = false } = {}) {
         await build({
             root: ROOT,
             logLevel: "error",
-            plugins: fixture ? [fixtureContent()] : [],
+            plugins: fixture ? [fixtureContent(files)] : [],
             build: { outDir: dist, emptyOutDir: true },
         });
         server = await serve(dist);

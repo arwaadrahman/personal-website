@@ -1,5 +1,6 @@
 import { experience, profile, rotationItems } from "../content";
 import FavoriteShows from "../components/FavoriteShows";
+import InRotation from "../components/InRotation";
 import ItemLink from "../components/ItemLink";
 import RecentFilms from "../components/RecentFilms";
 
@@ -64,6 +65,8 @@ function AboutPage() {
                         ))}
                     </div>
                 </div>
+
+                <InRotation />
 
                 <RecentFilms />
 

@@ -3,6 +3,7 @@
 // (see src/synced/README.md).
 
 import favoritesFeed from "../synced/favorites.json" with { type: "json" };
+import musicFeed from "../synced/music.json" with { type: "json" };
 import githubFeed from "../synced/github.json" with { type: "json" };
 import letterboxdFeed from "../synced/letterboxd.json" with { type: "json" };
 import { courseworkCategories } from "./coursework.js";
@@ -10,6 +11,8 @@ import { experience as experienceRecords } from "./experience.js";
 import { feedState } from "./feedState.js";
 import { currentRotation } from "./interests.js";
 import { independentLearning } from "./learning.js";
+import { MUSIC_PROVIDERS } from "./musicProvider.js";
+import { showSnapshot } from "./musicSnapshot.js";
 import { profile as profileRecord } from "./profile.js";
 import { projects as projectRecords } from "./projects.js";
 import { projectPath } from "./routes.js";
@@ -119,3 +122,5 @@ export const recentCommits = synced({
     items: githubFeed.items.filter((item) => syncSources.github.repositories.includes(item.repo)),
 });
 export const favoriteShows = synced(favoritesFeed);
+export const musicProvider = MUSIC_PROVIDERS[syncSources.music.provider];
+export const musicSnapshot = showSnapshot(musicFeed) ? musicFeed : null;

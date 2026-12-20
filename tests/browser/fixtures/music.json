@@ -1,0 +1,9 @@
+{
+    "source": "music",
+    "schemaVersion": 1,
+    "updatedAt": "2099-03-01T00:00:00Z",
+    "items": [
+        { "rank": 1, "name": "Synthetic Artist With A Deliberately Long Name For Wrapping", "url": "https://www.last.fm/music/Synthetic+One" },
+        { "rank": 2, "name": "<b>Markup</b>", "url": "https://www.last.fm/music/Markup" }
+    ]
+}
