@@ -11,8 +11,10 @@ import { experience as experienceRecords } from "./experience.js";
 import { feedState } from "./feedState.js";
 import { currentRotation } from "./interests.js";
 import { independentLearning } from "./learning.js";
+import { buildLearning } from "./learningProgress.js";
 import { MUSIC_PROVIDERS } from "./musicProvider.js";
 import { showSnapshot } from "./musicSnapshot.js";
+import { completedModules, milestones, solvedProblems } from "./progress.js";
 import { profile as profileRecord } from "./profile.js";
 import { projects as projectRecords } from "./projects.js";
 import { projectPath } from "./routes.js";
@@ -74,7 +76,11 @@ export const academics = courseworkCategories.map((category) => ({
     ),
 }));
 
-export const learning = independentLearning.map((entry) => ({
+export const learning = buildLearning(independentLearning, {
+    solvedProblems,
+    completedModules,
+    milestones,
+}).map((entry) => ({
     ...entry,
     status: LEARNING_STATUSES[entry.statusType]?.label ?? entry.statusType,
 }));

@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import { buildLearning } from "../src/content/learningProgress.js";
 import { publicRoutes } from "../src/content/routes.js";
 import { buildSitemap } from "./sitemap.js";
 import { content, validateContent } from "./validate-content.js";
@@ -116,4 +117,45 @@ test("the build step fails on invalid content and passes on the real content", (
 
     assert.throws(() => run(broken), /Content validation failed/);
     assert.doesNotThrow(() => run(content));
+});
+
+// learning progress
+const solved = { slug: "two-sum", title: "Two Sum", topic: "arrays-hashing", solvedOn: "2026-01-02" };
+const done = { module: "supervised-1", completedOn: "2026-01-02" };
+const problems = (...records) => (c) => (c.progress.solvedProblems = records);
+
+rejects("a problem recorded twice", problems(solved, solved), /duplicate "two-sum"/);
+rejects("a problem under an unknown topic", problems({ ...solved, topic: "graphs" }), /no topic/);
+rejects("a problem solved in the future", problems({ ...solved, solvedOn: "2999-01-01" }), /in the future/);
+rejects("an impossible date", problems({ ...solved, solvedOn: "2026-02-30" }), /real date/);
+rejects("a username on a problem", problems({ ...solved, username: "someone" }), /username: is not an allowed field/);
+rejects("a module that is not in the curriculum", (c) => (c.progress.completedModules = [{ ...done, module: "x-1" }]), /no module/);
+rejects("a milestone for an unknown goal", (c) => (c.progress.milestones = [{ goal: "x", date: "2026-01-02", title: "T" }]), /no goal/);
+rejects("a completed goal without the records", (c) => (c.independentLearning[0].statusType = "completed"), /fall short/);
+rejects("progress on a planned goal", (c) => {
+    c.independentLearning[0].statusType = "planned";
+    c.progress.completedModules = [done];
+}, /planned but has progress/);
+
+test("accepts valid progress records", () => {
+    const copy = structuredClone(content);
+    copy.progress = { solvedProblems: [solved], completedModules: [done], milestones: [] };
+    assert.deepEqual(validateContent(copy), []);
+});
+
+test("shows no progress until something is recorded, then counts only records", () => {
+    const none = { solvedProblems: [], completedModules: [], milestones: [] };
+    const empty = buildLearning(content.independentLearning, none);
+    assert.deepEqual(empty.map((goal) => goal.progress), [null, null]);
+
+    const later = { ...solved, slug: "valid-anagram", solvedOn: "2026-01-03" };
+    const [ml, python] = buildLearning(content.independentLearning, {
+        ...none,
+        solvedProblems: [solved, later],
+        completedModules: [done],
+    });
+    assert.equal(ml.progress, "1 of 10 modules completed");
+    assert.equal(python.progress, "2 of 25 problems solved");
+    assert.deepEqual(python.topics[0].problems.map((p) => p.slug), ["valid-anagram", "two-sum"]);
+    assert.equal(python.topics[0].problems[1].url, "https://leetcode.com/problems/two-sum/");
 });

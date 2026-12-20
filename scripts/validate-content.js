@@ -10,6 +10,7 @@ import { experience } from "../src/content/experience.js";
 import { currentRotation } from "../src/content/interests.js";
 import { independentLearning } from "../src/content/learning.js";
 import { profile } from "../src/content/profile.js";
+import { completedModules, milestones, solvedProblems } from "../src/content/progress.js";
 import { projects } from "../src/content/projects.js";
 import { publicRoutes, SITE_URL, staticRoutes } from "../src/content/routes.js";
 import favoritesFeed from "../src/synced/favorites.json" with { type: "json" };
@@ -29,6 +30,7 @@ export const content = {
     courseworkCategories,
     currentRotation,
     independentLearning,
+    progress: { solvedProblems, completedModules, milestones },
     experience,
     syncSources,
     synced: { letterboxd: letterboxdFeed, github: githubFeed, favorites: favoritesFeed, music: musicFeed },
@@ -354,14 +356,88 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
             entry,
             where,
             { id: slug, title: text, statusType: oneOf(Object.keys(LEARNING_STATUSES)) },
-            { provider: text, url: httpsUrl, summary: text, focus: text, target: text, period: text }
+            {
+                provider: text,
+                url: httpsUrl,
+                urlLabel: text,
+                summary: text,
+                focus: text,
+                target: text,
+                period: text,
+                courses: list,
+                topics: list,
+                problemTarget: size,
+            }
         );
+        if (!ok) return;
+        if (entry.courses !== undefined) {
+            each(entry.courses, `${where}.courses`, (course, at) => {
+                if (shape(course, at, { id: slug, title: text, url: httpsUrl, modules: list })) {
+                    each(course.modules, `${at}.modules`, (module, moduleAt) =>
+                        shape(module, moduleAt, { id: slug, title: text })
+                    );
+                }
+            });
+        }
+        if (entry.topics !== undefined) {
+            each(entry.topics, `${where}.topics`, (topic, at) => shape(topic, at, { id: slug, title: text }));
+            if (entry.problemTarget === undefined) fail(`${where}.problemTarget`, "is required with topics");
+        }
         if (ok && courseKeys.has(String(entry.title).trim().toLowerCase())) {
             fail(`${where}.title`, `"${entry.title}" is already listed as university coursework`);
         }
     });
     if (Array.isArray(input.independentLearning)) {
         unique(input.independentLearning.map((entry) => entry?.id), "independentLearning.id");
+    }
+
+    // ---- learning progress: only records that match the curriculum ----
+    const goals = (Array.isArray(input.independentLearning) ? input.independentLearning : []).filter(Boolean);
+    const allCourses = goals.flatMap((goal) => goal.courses ?? []);
+    const moduleIds = allCourses.flatMap((course) => course?.modules ?? []).map((module) => module?.id);
+    const topicIds = goals.flatMap((goal) => goal.topics ?? []).map((topic) => topic?.id);
+    unique(allCourses.map((course) => course?.id), "independentLearning.courses.id");
+    unique(moduleIds, "independentLearning.modules.id");
+    unique(topicIds, "independentLearning.topics.id");
+
+    // A day of slack, since the build may run in an earlier time zone than the record.
+    const latest = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+    const pastDay = (value) => day(value) ?? (value > latest ? "is in the future" : null);
+    const known = (ids, what) => (value) => (ids.includes(value) ? null : `no ${what} with id "${value}"`);
+
+    const progressOk = shape(input.progress, "progress", {
+        solvedProblems: list,
+        completedModules: list,
+        milestones: list,
+    });
+    if (!progressOk) return errors;
+
+    const solved = Array.isArray(input.progress.solvedProblems) ? input.progress.solvedProblems : [];
+    const finished = Array.isArray(input.progress.completedModules) ? input.progress.completedModules : [];
+    each(solved, "progress.solvedProblems", (problem, at) =>
+        shape(problem, at, { slug, title: text, topic: known(topicIds, "topic"), solvedOn: pastDay })
+    );
+    unique(solved.map((problem) => problem?.slug), "progress.solvedProblems.slug");
+    each(finished, "progress.completedModules", (record, at) =>
+        shape(record, at, { module: known(moduleIds, "module"), completedOn: pastDay }, { learned: textList })
+    );
+    unique(finished.map((record) => record?.module), "progress.completedModules.module");
+    each(input.progress.milestones, "progress.milestones", (entry, at) =>
+        shape(entry, at, { goal: known(goals.map((goal) => goal.id), "goal"), date: pastDay, title: text })
+    );
+
+    // A goal's status may not contradict its records.
+    for (const goal of goals) {
+        const topics = (goal.topics ?? []).map((topic) => topic.id);
+        const modules = (goal.courses ?? []).flatMap((course) => course.modules ?? []).map((m) => m.id);
+        const count = solved.filter((problem) => topics.includes(problem?.topic)).length;
+        const done = finished.filter((record) => modules.includes(record?.module)).length;
+        const at = `independentLearning.${goal.id}.statusType`;
+
+        if (goal.statusType === "planned" && count + done > 0) fail(at, "is planned but has progress records");
+        if (goal.statusType === "completed" && (done < modules.length || count < (goal.problemTarget ?? 0))) {
+            fail(at, "is completed but the records fall short");
+        }
     }
 
     // ---- leadership and experience ----
