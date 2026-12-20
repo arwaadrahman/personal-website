@@ -12,6 +12,8 @@ import { independentLearning } from "../src/content/learning.js";
 import { profile } from "../src/content/profile.js";
 import { projects } from "../src/content/projects.js";
 import { publicRoutes, SITE_URL, staticRoutes } from "../src/content/routes.js";
+import { syncSources } from "../src/content/sources.js";
+import { feedErrors } from "../src/content/syncedSchema.js";
 import { COURSE_STATUSES, LEARNING_STATUSES, PROJECT_STATUSES, TERMS } from "../src/content/statuses.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -24,6 +26,8 @@ export const content = {
     currentRotation,
     independentLearning,
     experience,
+    syncSources,
+    synced: {},
     staticRoutes,
     siteUrl: SITE_URL,
 };
@@ -328,6 +332,13 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
     });
     if (Array.isArray(input.currentRotation)) {
         unique(input.currentRotation.map((item) => item?.id), "currentRotation.id");
+    }
+
+    // ---- synced data ----
+    for (const [source, feed] of Object.entries(input.synced ?? {})) {
+        for (const error of feedErrors(source, feed, input.syncSources?.[source])) {
+            fail(`synced.${source}`, `${error} (run npm run sync)`);
+        }
     }
 
     // ---- independent learning (must stay separate from university courses) ----
