@@ -11,8 +11,8 @@ export const experience = [
         id: "tedxuofw",
         kind: "leadership",
         organization: "TEDxUofW",
-        role: "President",
-        summary: "I lead TEDxUofW as its President.",
+        role: "Co-President",
+        summary: "I serve as Co-President of TEDxUofW.",
         highlights: ["Upcoming conference: Catalyst 2027"],
     },
 ];
