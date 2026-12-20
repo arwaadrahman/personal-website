@@ -35,3 +35,21 @@ Example warning:
 PROJECT MISMATCH — This session is working on Personal Website, but your prompt appears to belong to RooMe. No implementation actions have been taken.
 
 Apply these safeguards throughout all future development sessions.
+
+## Mandatory security requirements
+
+Treat security and privacy as acceptance criteria for every implementation phase.
+
+- Assume all frontend code, static assets, GitHub history and browser-visible network requests can be inspected by anyone.
+- Never rely on hidden URLs, frontend route guards, localStorage values or client-side role checks as security boundaries.
+- Do not introduce an admin interface, authentication system, public write endpoint or database without explicit architectural approval.
+- Enforce authentication and authorization server-side for every privileged operation. Deny access by default.
+- Never expose API secrets, refresh tokens, passwords or privileged credentials in frontend bundles, VITE_ variables, repository files, logs or public JSON.
+- Use minimal credential permissions and explicitly allowlist fields exported by integrations.
+- Treat all external API responses, RSS content, spreadsheet values and AI-generated content as untrusted input.
+- Never automatically publish private or sensitive personal information.
+- Review security implications of new dependencies, routes, APIs and deployment configurations.
+- Validate authorization with negative tests, including direct URL access and unauthenticated requests.
+- Never weaken deployment protection merely to make testing easier.
+- Report security limitations, untested assumptions and potential vulnerabilities in every implementation summary.
+- Passing lint, build and dependency audits does not establish that the application is secure.
