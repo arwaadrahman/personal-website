@@ -1,7 +1,10 @@
 // University coursework only. Independent study belongs in learning.js.
 //
-// Course fields: code, name, statusType and (required for "term-concluded") term;
-// see statuses.js. Grades, GPA and other fields are rejected by validation on purpose.
+// Course fields: code, name, statusType, priority (lower is listed first, unique in
+// its category) and term (required for "planned" and "term-concluded"); see
+// statuses.js. Planned courses show only while their term is one of the next two
+// (terms.js). Change statusType to "completed" only once the owner confirms it.
+// Grades, GPA and other fields are rejected by validation on purpose.
 // relatedProjects entries are either { slug } (a project record) or { label }
 // (work that has no project page).
 
@@ -10,20 +13,17 @@ export const courseworkCategories = [
         slug: "computing",
         area: "Computing Coursework",
         details:
-            "Coursework focused on programming fundamentals, software design, data structures, algorithms, and core computing systems. Coursework connecting human-centered technology, data skills, professional practice, research methods, and database systems.",
+            "Coursework focused on data structures, algorithms, data science, databases, programming fundamentals, and professional practice in human-centered technology.",
         courses: [
-            { code: "CSE 121", name: "Introduction to Computer Programming I", statusType: "completed" },
-            { code: "CSE 122", name: "Introduction to Computer Programming II", statusType: "completed" },
-            { code: "CSE 123", name: "Introduction to Computer Programming III", statusType: "completed" },
-            { code: "CSE 373", name: "Data Structures and Algorithms", statusType: "term-concluded", term: "autumn-2026" },
-            { code: "CSE 351", name: "The Hardware/Software Interface", statusType: "planned" },
-            { code: "CSE 311", name: "Foundations of Computing I", statusType: "planned" },
-            { code: "CSE 331", name: "Software Design and Implementation", statusType: "planned" },
-            { code: "INFO 200", name: "Intellectual Foundations of Informatics", statusType: "completed" },
-            { code: "INFO 201", name: "Foundational Skills for Data Science", statusType: "planned" },
-            { code: "INFO 280", name: "Professional Practices in Informatics", statusType: "planned" },
-            { code: "INFO 300", name: "Research Methods", statusType: "planned" },
-            { code: "INFO 330", name: "Databases and Data Modeling", statusType: "planned" },
+            { code: "CSE 373", name: "Data Structures and Algorithms", statusType: "term-concluded", term: "autumn-2026", priority: 10 },
+            { code: "INFO 370", name: "Core Methods in Data Science", statusType: "planned", term: "spring-2027", priority: 20 },
+            { code: "INFO 201", name: "Foundational Skills for Data Science", statusType: "planned", term: "winter-2027", priority: 30 },
+            { code: "INFO 330", name: "Databases and Data Modeling", statusType: "planned", term: "spring-2027", priority: 40 },
+            { code: "INFO 280", name: "Professional Practices in Informatics", statusType: "planned", term: "spring-2027", priority: 50 },
+            { code: "CSE 123", name: "Introduction to Computer Programming III", statusType: "completed", priority: 60 },
+            { code: "CSE 122", name: "Introduction to Computer Programming II", statusType: "completed", priority: 70 },
+            { code: "INFO 200", name: "Intellectual Foundations of Informatics", statusType: "completed", priority: 80 },
+            { code: "CSE 121", name: "Introduction to Computer Programming I", statusType: "completed", priority: 90 },
         ],
         relatedProjects: [{ slug: "personal-website" }, { slug: "solitaire" }],
     },
@@ -33,11 +33,12 @@ export const courseworkCategories = [
         details:
             "Coursework focused on policy analysis, evidence, government, and social impact.",
         courses: [
-            { code: "AP GOV", name: "AP Government and Politics", statusType: "completed" },
-            { code: "PUBPOL 201", name: "Introduction to Public Policy", statusType: "completed" },
-            { code: "PUBPOL 313", name: "Evidence-Based Policy Implementation", statusType: "term-concluded", term: "autumn-2026" },
-            { code: "PUBPOL 301", name: "Truth, Evidence, and Public Policy", statusType: "planned" },
-            { code: "PUBPOL 303", name: "Methods of Policy Inquiry", statusType: "planned" },
+            { code: "PUBPOL 313", name: "Evidence-Based Policy Implementation", statusType: "term-concluded", term: "autumn-2026", priority: 10 },
+            { code: "PUBPOL 303", name: "Methods of Policy Inquiry", statusType: "planned", term: "winter-2027", priority: 20 },
+            { code: "PUBPOL 402", name: "Ethics, Leadership, and Policy Implementation", statusType: "planned", term: "winter-2027", priority: 30 },
+            { code: "PUBPOL 302", name: "Public Service Leadership", statusType: "planned", term: "spring-2027", priority: 40 },
+            { code: "PUBPOL 201", name: "Introduction to Public Policy", statusType: "completed", priority: 50 },
+            { code: "AP GOV", name: "AP Government and Politics", statusType: "completed", priority: 60 },
         ],
         relatedProjects: [{ slug: "policy-analysis" }],
     },
@@ -47,10 +48,10 @@ export const courseworkCategories = [
         details:
             "Mathematics coursework supporting computer science, statistics, analytics, and future machine learning work.",
         courses: [
-            { code: "AP CALC BC", name: "AP Calculus BC", statusType: "completed" },
-            { code: "AP STATS", name: "AP Statistics", statusType: "completed" },
-            { code: "MATH 126", name: "Calculus with Analytic Geometry III", statusType: "completed" },
-            { code: "MATH 208", name: "Matrix Algebra with Applications", statusType: "term-concluded", term: "autumn-2026" },
+            { code: "MATH 208", name: "Matrix Algebra with Applications", statusType: "term-concluded", term: "autumn-2026", priority: 10 },
+            { code: "MATH 126", name: "Calculus with Analytic Geometry III", statusType: "completed", priority: 20 },
+            { code: "AP STATS", name: "AP Statistics", statusType: "completed", priority: 30 },
+            { code: "AP CALC BC", name: "AP Calculus BC", statusType: "completed", priority: 40 },
         ],
         relatedProjects: [],
     },
@@ -59,9 +60,9 @@ export const courseworkCategories = [
         area: "Other Humanities Coursework",
         details: "Coursework focused on writing, social impact, and historical context.",
         courses: [
-            { code: "HSTAA 231", name: "Race and American History", statusType: "completed" },
-            { code: "CHID 320", name: "Seminar in Public Writing: Writing for Social Good", statusType: "completed" },
-            { code: "BE 200", name: "Introduction to Built Environments", statusType: "term-concluded", term: "autumn-2026" },
+            { code: "CHID 320", name: "Seminar in Public Writing: Writing for Social Good", statusType: "completed", priority: 10 },
+            { code: "HSTAA 231", name: "Race and American History", statusType: "completed", priority: 20 },
+            { code: "BE 200", name: "Introduction to Built Environments", statusType: "term-concluded", term: "autumn-2026", priority: 30 },
         ],
         relatedProjects: [],
     },

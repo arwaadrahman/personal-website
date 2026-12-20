@@ -1408,54 +1408,15 @@ a {
   gap: 4px;
   padding: 13px;
   border-radius: 9px;
-  color: #151722;
-}
-
-.course-completed {
+  border: 2px solid rgba(21, 23, 34, 0.18);
   background: #fff8eb;
-  box-shadow: 4px 4px 0 rgba(38, 168, 156, 0.18);
-}
-
-.course-in-progress {
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)),
-    repeating-linear-gradient(135deg,
-      #ffd451 0 18px,
-      #151722 18px 27px);
-  color: #ffffff;
-}
-
-.course-planned {
-  background:
-    linear-gradient(90deg, rgba(38, 168, 156, 0.35) 1px, transparent 1px),
-    linear-gradient(rgba(38, 168, 156, 0.35) 1px, transparent 1px),
-    #dbeeff;
-  background-size: 12px 12px;
   color: #151722;
 }
 
-.themeDark .course-completed {
+.themeDark .coursePill {
+  border-color: rgba(240, 230, 214, 0.22);
   background: #0b0e17;
   color: var(--ink);
-  box-shadow: none;
-}
-
-.themeDark .course-in-progress {
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)),
-    repeating-linear-gradient(135deg,
-      #ffd451 0 18px,
-      #151722 18px 27px);
-  color: #ffffff;
-}
-
-.themeDark .course-planned {
-  background:
-    linear-gradient(90deg, rgba(38, 168, 156, 0.35) 1px, transparent 1px),
-    linear-gradient(rgba(38, 168, 156, 0.35) 1px, transparent 1px),
-    #dbeeff;
-  background-size: 12px 12px;
-  color: #151722;
 }
 
 .coursePill strong {
@@ -1471,30 +1432,6 @@ a {
   color: var(--muted);
   font-style: normal;
   font-size: 0.85rem;
-}
-
-.course-in-progress strong,
-.course-in-progress span,
-.course-in-progress em,
-.themeDark .course-in-progress strong,
-.themeDark .course-in-progress span,
-.themeDark .course-in-progress em {
-  color: #ffffff;
-  text-shadow:
-    -1px -1px 0 #151722,
-    1px -1px 0 #151722,
-    -1px 1px 0 #151722,
-    1px 1px 0 #151722;
-}
-
-.course-planned strong,
-.course-planned span,
-.course-planned em,
-.themeDark .course-planned strong,
-.themeDark .course-planned span,
-.themeDark .course-planned em {
-  color: #151722;
-  text-shadow: none;
 }
 
 .relatedList {
@@ -2612,18 +2549,6 @@ a {
 }
 
 /* ---- Concluded terms ---- */
-
-.course-term-concluded {
-  background: #e9e2f6;
-  border: 2px dashed var(--purple);
-  color: #151722;
-}
-
-.themeDark .course-term-concluded {
-  background: #1f1a33;
-  border-color: #a795e8;
-  color: var(--ink);
-}
 
 .termArchive {
   margin-top: 22px;

@@ -282,13 +282,16 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
 
         each(category.courses, `${where}.courses`, (course, at) => {
             const required = { code: text, name: text, statusType: oneOf(Object.keys(COURSE_STATUSES)) };
-            if (shape(course, at, required, { term: oneOf(Object.keys(TERMS)) })) {
+            if (shape(course, at, { ...required, priority: size }, { term: oneOf(Object.keys(TERMS)) })) {
                 courses.push(course);
-                if (course.statusType === "term-concluded" && course.term === undefined) {
-                    fail(`${at}.term`, "is required for a concluded term");
+                if (["planned", "term-concluded"].includes(course.statusType) && course.term === undefined) {
+                    fail(`${at}.term`, `is required for a ${course.statusType} course`);
                 }
             }
         });
+        if (Array.isArray(category.courses)) {
+            unique(category.courses.map((course) => course?.priority), `${where}.courses.priority`);
+        }
         each(category.relatedProjects, `${where}.relatedProjects`, (entry, at) => {
             if (!shape(entry, at, {}, { slug, label: text })) return;
             if (("slug" in entry) === ("label" in entry)) fail(at, "needs exactly one of slug or label");
@@ -387,6 +390,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (errors.length) {
         console.error(`Content validation failed (${errors.length}):\n  ${errors.join("\n  ")}`);
         process.exit(1);
+    }
+
+    // A warning, not an error: a passing date must not block a deployment.
+    const today = new Date().toISOString().slice(0, 10);
+    for (const course of content.courseworkCategories.flatMap((category) => category.courses)) {
+        if (course.statusType === "planned" && TERMS[course.term].ends < today) {
+            console.warn(`Hidden until its status is confirmed: ${course.code} (${TERMS[course.term].label}).`);
+        }
     }
 
     console.log("Content validation passed.");

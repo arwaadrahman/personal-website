@@ -10,6 +10,7 @@ import { profile as profileRecord } from "./profile.js";
 import { projects as projectRecords } from "./projects.js";
 import { projectPath } from "./routes.js";
 import { COURSE_STATUSES, LEARNING_STATUSES, PROJECT_STATUSES, TERMS } from "./statuses.js";
+import { visibleCourses } from "./terms.js";
 
 export const projects = projectRecords.map((project) => ({
     ...project,
@@ -51,11 +52,14 @@ export const profile = {
 
 export const academics = courseworkCategories.map((category) => ({
     ...category,
-    courses: category.courses.map((course) => {
+    courses: visibleCourses(category.courses).map((course) => {
         const status = COURSE_STATUSES[course.statusType]?.label ?? course.statusType;
         const term = TERMS[course.term]?.label;
 
-        return { ...course, status: term ? `${term} · ${status}` : status };
+        if (!term) return { ...course, status };
+
+        const parts = course.statusType === "planned" ? [status, term] : [term, status];
+        return { ...course, status: parts.join(" · ") };
     }),
     relatedProjects: category.relatedProjects.map(
         (entry) => entry.label ?? findProject(entry.slug)?.title ?? entry.slug
@@ -76,7 +80,7 @@ export const concludedTerms = Object.entries(TERMS)
         label: term.label,
         courses: courseworkCategories
             .flatMap((category) => category.courses)
-            .filter((course) => course.term === id && course.statusType !== "in-progress"),
+            .filter((course) => course.term === id && course.statusType === "term-concluded"),
     }))
     .filter((term) => term.courses.length > 0);
 

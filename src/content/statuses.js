@@ -29,8 +29,16 @@ export const COURSE_STATUSES = {
     planned: { label: "Planned" },
 };
 
+// Academic-year quarters, oldest first. "ends" is the last day of final exams; it
+// only decides which planned courses are shown, never whether one was completed.
+// 2026-27 dates are from the UW academic calendar; later ones are estimates.
 export const TERMS = {
-    "autumn-2026": { label: "Autumn 2026" },
+    "autumn-2026": { label: "Autumn 2026", ends: "2026-12-18" },
+    "winter-2027": { label: "Winter 2027", ends: "2027-03-19" },
+    "spring-2027": { label: "Spring 2027", ends: "2027-06-11" },
+    "autumn-2027": { label: "Autumn 2027", ends: "2027-12-17" },
+    "winter-2028": { label: "Winter 2028", ends: "2028-03-17" },
+    "spring-2028": { label: "Spring 2028", ends: "2028-06-09" },
 };
 
 export const LEARNING_STATUSES = {

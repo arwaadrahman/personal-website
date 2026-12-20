@@ -68,6 +68,8 @@ rejects("an end date before the start date", (c) => c.experience.push({ ...role,
 
 // academic terms
 rejects("a concluded course with no term", (c) => delete c.courseworkCategories[0].courses.find((x) => x.term).term, /term: is required/);
+rejects("a planned course with no term", (c) => delete c.courseworkCategories[0].courses.find((x) => x.statusType === "planned").term, /term: is required/);
+rejects("two courses with the same priority", (c) => (c.courseworkCategories[0].courses[1].priority = course(c).priority), /priority: duplicate/);
 rejects("an unknown term", (c) => (course(c).term = "spring-1999"), /term: must be one of/);
 rejects("a learning status borrowed from courses", (c) => (c.independentLearning = [{ id: "a", title: "A", statusType: "term-concluded" }]), /statusType/);
 
