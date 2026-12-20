@@ -5,7 +5,7 @@ export const syncSources = {
     letterboxd: { username: "arwhutt" },
     github: {
         username: "arwaadrahman",
-        // Add a repository here only if every commit subject in it may be shown.
+        // Only dates, counts and hashes are published, never commit messages.
         repositories: ["arwaadrahman/personal-website"],
     },
 };

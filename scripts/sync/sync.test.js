@@ -108,23 +108,30 @@ describe("letterboxd", () => {
 });
 
 describe("github", () => {
-    test("publishes subject, short hash, date and a constructed link only", async () => {
+    test("publishes daily counts, never commit messages", async () => {
         const commits = [
-            commit("1", "feat: one\n\nlong private body"),
+            commit("7", "feat: two", { html_url: "https://evil.example/" }),
+            commit("1", "secret subject\n\nprivate body"),
+            commit("1", "another", { sha: "a".repeat(40) }),
             commit("2", "Merge branch", { parents: [{}, {}] }),
             commit("3", "chore(sync): update external activity"),
             commit("4", "chore: bump", { author: { login: "bot[bot]", type: "Bot" } }),
-            commit("5", "fix: mail someone@example.com"),
             commit("6", "someone else's", { author: { login: "other", type: "User" } }),
-            commit("7", "feat: two", { html_url: "https://evil.example/" }),
         ];
 
         assert.equal((await run(github, githubApi(commits))).status, "updated");
         assert.deepEqual(JSON.parse(saved("github")).items, [
-            { repo: REPO, sha: "7777777", title: "feat: two", date: "2026-04-07T10:00:00Z", url: `https://github.com/${REPO}/commit/7777777` },
-            { repo: REPO, sha: "1111111", title: "feat: one", date: "2026-04-01T10:00:00Z", url: `https://github.com/${REPO}/commit/1111111` },
+            { repo: REPO, date: "2026-04-07", commits: 1, sha: "7777777", url: `https://github.com/${REPO}/commit/7777777` },
+            { repo: REPO, date: "2026-04-01", commits: 2, sha: "1111111", url: `https://github.com/${REPO}/commit/1111111` },
         ]);
-        assert.doesNotMatch(saved("github"), /example\.com|private body|secret|evil/);
+        assert.doesNotMatch(saved("github"), /feat|subject|another|private body|example\.com|evil/);
+    });
+
+    test("leaves out the day a full page may have cut short", async () => {
+        const commits = [commit("7", "a"), ...Array.from({ length: 99 }, () => commit("1", "b"))];
+        await run(github, githubApi(commits));
+
+        assert.deepEqual(JSON.parse(saved("github")).items.map((day) => day.date), ["2026-04-07"]);
     });
 
     test("only asks about allowlisted repositories", async () => {

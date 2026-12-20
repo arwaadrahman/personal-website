@@ -40,8 +40,8 @@ export const SCHEMAS = {
             repo: (value, item, config) =>
                 Boolean(config?.repositories.includes(value)) && !BLOCKED_REPOSITORIES.test(value),
             sha: (value) => /^[0-9a-f]{7}$/.test(value),
-            title: (value) => isSafeText(value, 120),
-            date: isInstant,
+            date: isDay,
+            commits: (value) => Number.isInteger(value) && value > 0 && value <= 1000,
             url: (value, item) => value === `https://github.com/${item.repo}/commit/${item.sha}`,
         },
     },
