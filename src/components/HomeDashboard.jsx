@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { featuredProject, profile, rotationItems } from "../content";
+import HomeSections from "./HomeSections";
 import { projectPath } from "../content/routes";
 import ItemLink from "./ItemLink";
 import { projectStatusStyle } from "./projectStatusStyle";
@@ -90,6 +91,8 @@ function HomeDashboard() {
                     <div className="tileCTA">See more</div>
                 </Link>
             </section>
+
+            <HomeSections />
         </main>
     );
 }

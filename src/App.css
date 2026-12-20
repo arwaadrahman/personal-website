@@ -549,6 +549,7 @@ a {
   min-height: 100vh;
   padding: 126px 5vw 48px;
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
 }
 
@@ -3161,4 +3162,114 @@ ul.tagRow span {
   margin-top: 8px !important;
   font-weight: 800;
   color: var(--pink-text) !important;
+}
+
+/* ---- Homepage sections below the tiles ---- */
+
+.homeMore {
+  position: relative;
+  z-index: 3;
+  width: min(1500px, 92vw);
+  margin: 34px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.homeSection {
+  padding: 22px 24px;
+  border: 2px solid currentColor;
+  border-radius: 14px;
+  background: var(--cream-light);
+}
+
+.homeSectionWide {
+  grid-column: 1 / -1;
+}
+
+.homeSection header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.homeSection h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  letter-spacing: -0.04em;
+}
+
+.homeSection header a {
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.homeSection ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.homeSection h3 {
+  margin: 2px 0;
+  font-size: 1.08rem;
+}
+
+.homeSection p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.homeSectionKicker {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pink-text);
+}
+
+.homeSection .homeProjectList {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.homeProjectList a {
+  display: block;
+  height: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--shadow);
+  border-radius: 10px;
+}
+
+.themeDark .homeProjectList a {
+  border-color: rgba(240, 230, 214, 0.24);
+}
+
+.themeDark .homeProjectList a:hover,
+.homeProjectList a:hover {
+  border-color: currentColor;
+}
+
+@media (max-width: 900px) {
+  .homeMore {
+    width: 100%;
+    margin-top: 14px;
+    gap: 14px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .homeSection {
+    padding: 18px;
+  }
+
+  .homeSection .homeProjectList {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

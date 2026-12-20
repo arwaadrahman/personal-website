@@ -194,6 +194,44 @@ describe("accessibility", () => {
         }
     });
 
+    test("homepage sections start below the dashboard tiles", async () => {
+        for (const [width, height] of [[1440, 900], [1280, 620], [1024, 768], [390, 844]]) {
+            await page.desktop(width, height);
+            await page.goto("/");
+
+            const layout = await page.eval(`(() => {
+                const bottom = Math.max(...[...document.querySelectorAll(".homeTile")].map((t) => t.getBoundingClientRect().bottom));
+                return {
+                    gap: document.querySelector(".homeMore").getBoundingClientRect().top - bottom,
+                    sideways: document.documentElement.scrollWidth - innerWidth,
+                };
+            })()`);
+
+            assert.ok(layout.gap >= 0, `${width}x${height}: sections overlap the tiles by ${-layout.gap}px`);
+            assert.ok(layout.sideways <= 0, `${width}x${height}: page scrolls sideways`);
+        }
+    });
+
+    test("no page scrolls sideways or lets the header cover it at any width", async () => {
+        for (const width of [390, 768, 901, 1024, 1081, 1180, 1440]) {
+            await page.desktop(width, 800);
+
+            for (const route of ROUTES) {
+                await page.goto(route);
+                const result = await page.eval(`(() => {
+                    const header = document.querySelector(".header");
+                    const items = [...header.querySelectorAll(".namePlate, .mainNav > a, .navDropdown > button, .actionButton, .mobileMenuButton, .mobileHomeButton")]
+                        .filter((el) => el.offsetParent !== null).map((el) => el.getBoundingClientRect());
+                    const overlaps = items.some((a, i) => items.some((b, j) => i < j && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1));
+                    return { sideways: document.documentElement.scrollWidth - innerWidth, overlaps };
+                })()`);
+
+                assert.ok(result.sideways <= 0, `${route} at ${width}px scrolls sideways by ${result.sideways}px`);
+                assert.equal(result.overlaps, false, `${route} at ${width}px: header controls overlap`);
+            }
+        }
+    });
+
     test("wrapped tags and diagram side boxes do not collide or spill out", async () => {
         for (const width of [390, 1440]) {
             await page.desktop(width, 800);

@@ -218,4 +218,18 @@ describe("rendered content", () => {
             experience.flatMap((entry) => entry.highlights ?? [])
         );
     });
+
+    test("the home page summarizes projects, learning and leadership below the tiles", async () => {
+        await page.goto("/");
+
+        assert.deepEqual(await texts(".homeProjectList h3"), showcaseProjects.map((p) => p.title));
+        assert.deepEqual(
+            await texts("[aria-labelledby=home-learning] h3"),
+            learning.map((entry) => entry.title)
+        );
+        assert.deepEqual(
+            await texts("[aria-labelledby=home-leadership] h3"),
+            experience.map((entry) => entry.organization)
+        );
+    });
 });
