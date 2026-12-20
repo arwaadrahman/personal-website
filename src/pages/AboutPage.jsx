@@ -2,7 +2,6 @@ import { experience, profile, rotationItems } from "../content";
 import FavoriteShows from "../components/FavoriteShows";
 import ItemLink from "../components/ItemLink";
 import RecentFilms from "../components/RecentFilms";
-import TopArtists from "../components/TopArtists";
 
 function AboutPage() {
     return (
@@ -65,8 +64,6 @@ function AboutPage() {
                         ))}
                     </div>
                 </div>
-
-                <TopArtists />
 
                 <RecentFilms />
 
