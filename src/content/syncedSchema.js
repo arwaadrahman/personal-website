@@ -49,7 +49,7 @@ export const SCHEMAS = {
         fields: {
             rank: (value) => Number.isInteger(value) && value >= 1 && value <= MAX_ITEMS * 1000,
             title: (value) => isSafeText(value, 200),
-            genre: (value) => isSafeText(value, 80),
+            genre: (value) => isSafeText(value, 200),
             rating: (value) => Number.isFinite(value) && value > 0 && value <= 10,
         },
     },

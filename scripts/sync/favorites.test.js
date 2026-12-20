@@ -77,6 +77,25 @@ describe("ranking", () => {
         assert.equal(rejected, 3);
     });
 
+    test("tidies genre spacing without touching titles or ratings", () => {
+        const { items } = rank([{ title: "Odd  Title ,x", genre: " Drama ,  Crime,,Mystery , ", rating: 8.7 }], config);
+        assert.deepEqual(items, [{ rank: 1, title: "Odd  Title ,x", genre: "Drama, Crime, Mystery", rating: 8.7 }]);
+    });
+
+    test("keeps a show whose genre is long or unusable", () => {
+        const long = Array.from({ length: 12 }, () => "Adventure").join(", ");
+        const rows = [
+            { title: "Long", genre: long, rating: 9 },
+            { title: "Endless", genre: "x".repeat(300), rating: 8 },
+            { title: "Address", genre: "a@example.com", rating: 7 },
+        ];
+        const { items, rejected, omitted } = rank(rows, config);
+
+        assert.equal(items[0].genre, long);
+        assert.deepEqual(items.slice(1).map((item) => "genre" in item), [false, false]);
+        assert.deepEqual([rejected, omitted], [0, 2]);
+    });
+
     test("cuts at the configured limit", () => {
         const rows = Array.from({ length: 14 }, (_, i) => ({ title: `Show ${i}`, rating: 7 }));
         assert.equal(rank(rows, config).items.length, 10);
