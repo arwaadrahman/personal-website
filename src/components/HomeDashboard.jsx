@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
-import { currentRotation } from "../data/currentRotation";
+import { featuredProject, profile, rotationItems } from "../content";
+import { projectPath } from "../content/routes";
 import ItemLink from "./ItemLink";
+import { projectStatusStyle } from "./projectStatusStyle";
 
 function HomeDashboard() {
     return (
@@ -29,11 +31,11 @@ function HomeDashboard() {
                     <Link
                         className="aboutMainLink"
                         to="/about"
-                        aria-label="About Arwaad Rahman"
+                        aria-label={`About ${profile.name}`}
                     >
                         <div className="aboutIdentity">
                             <p className="tileKicker">About</p>
-                            <h1>Arwaad Rahman</h1>
+                            <h1>{profile.name}</h1>
                         </div>
                     </Link>
 
@@ -43,10 +45,10 @@ function HomeDashboard() {
                         <p className="tileKicker">Current Rotation</p>
 
                         <div className="rotationGrid">
-                            {currentRotation.map((item) => (
+                            {rotationItems.map((item) => (
                                 <ItemLink
                                     className="rotationButton"
-                                    key={item.label}
+                                    key={item.id}
                                     href={item.href}
                                 >
                                     <span>{item.label}</span>
@@ -57,8 +59,12 @@ function HomeDashboard() {
                     </div>
                 </article>
 
-                <Link className="homeTile highlightTile" to="/projects/policy-analysis">
-                    <div className="projectMiniStatus statusInProgressLabel">In progress</div>
+                <Link className="homeTile highlightTile" to={projectPath(featuredProject.slug)}>
+                    <div
+                        className={`projectMiniStatus ${projectStatusStyle(featuredProject.statusType).label}`}
+                    >
+                        {featuredProject.status}
+                    </div>
                     <div className="highlightLabel weeklyHighlightLabel">
                         Highlight of the week
                     </div>
@@ -66,19 +72,17 @@ function HomeDashboard() {
                     <div className="tileBaseContent highlightContent">
                         <p className="tileKicker">Project</p>
 
-                        <h2>Policy Analysis</h2>
+                        <h2>{featuredProject.shortTitle}</h2>
 
                         <div className="highlightReveal">
-                            <p>
-                                A public policy analysis project using data, visualization, and
-                                eventually machine learning to explore civic questions.
-                            </p>
+                            <p>{featuredProject.summary}</p>
 
                             <div className="tagRow">
-                                <span>Python</span>
-                                <span>Data</span>
-                                <span>Policy</span>
-                                <span>Visualization</span>
+                                {(featuredProject.tileTags ?? featuredProject.tools.slice(0, 4)).map(
+                                    (tag) => (
+                                        <span key={tag}>{tag}</span>
+                                    )
+                                )}
                             </div>
                         </div>
                     </div>

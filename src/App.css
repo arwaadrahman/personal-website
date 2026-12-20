@@ -2478,3 +2478,36 @@ a {
   }
 
 }
+
+/* ---- Project page content blocks ---- */
+
+.pageList {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.projectFigure {
+  margin: 20px 0 0;
+}
+
+.projectFigure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 2px solid currentColor;
+  border-radius: 12px;
+}
+
+.projectFigure figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.projectLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

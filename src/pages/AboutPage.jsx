@@ -1,4 +1,4 @@
-import { currentRotation } from "../data/currentRotation";
+import { profile, rotationItems } from "../content";
 import ItemLink from "../components/ItemLink";
 
 function AboutPage() {
@@ -7,36 +7,34 @@ function AboutPage() {
             <section className="pagePanel aboutPagePanel">
                 <div className="aboutProfileLayout">
                     <div className="profilePhotoSlot">
-                        <img src="/about/arwaad-profile.jpg" alt="Arwaad Rahman" />
+                        <img
+                            src={profile.photo.src}
+                            alt={profile.photo.alt}
+                            width={profile.photo.width}
+                            height={profile.photo.height}
+                            decoding="async"
+                        />
                     </div>
 
                     <div className="aboutIntro">
                         <p className="eyebrow">About</p>
 
-                        <h1>Arwaad Rahman</h1>
+                        <h1>{profile.name}</h1>
 
-                        <p className="pageLead">
-                            I am a University of Washington student focused on computing,
-                            informatics, and public policy. I am interested in using software,
-                            data, and thoughtful design to build tools that make real-world
-                            questions easier to understand.
-                        </p>
+                        <p className="pageLead">{profile.intro}</p>
                     </div>
                 </div>
 
                 <div className="pageSection firstAboutSection">
                     <h2>Current rotation</h2>
 
-                    <p>
-                        A rotating snapshot of what I am reading, listening to, watching,
-                        playing, building, and thinking about.
-                    </p>
+                    <p>{profile.rotationIntro}</p>
 
                     <div className="aboutRotationGrid">
-                        {currentRotation.map((item) => (
+                        {rotationItems.map((item) => (
                             <ItemLink
                                 className="aboutRotationCard"
-                                key={item.label}
+                                key={item.id}
                                 href={item.href}
                             >
                                 {item.coverStyle === "status" ? (
@@ -45,7 +43,14 @@ function AboutPage() {
                                     </div>
                                 ) : (
                                     <div className="coverFrame">
-                                        <img src={item.cover} alt={`${item.value} cover`} />
+                                        <img
+                                            src={item.cover.src}
+                                            alt={`${item.value} cover`}
+                                            width={item.cover.width}
+                                            height={item.cover.height}
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
                                     </div>
                                 )}
 
@@ -59,52 +64,19 @@ function AboutPage() {
                 </div>
 
                 <div className="aboutSnapshotGrid">
-                    <div>
-                        <span>Academic direction</span>
-                        <strong>Computing, Informatics, and Public Policy</strong>
-                        <p>
-                            I am building a foundation across programming, data, systems,
-                            public-interest technology, and policy analysis.
-                        </p>
-                    </div>
-
-                    <div>
-                        <span>Career interests</span>
-                        <strong>Data, ML, and policy technology</strong>
-                        <p>
-                            I am interested in data, machine learning, software, and
-                            public-interest technology roles where technical work connects to
-                            real-world decisions.
-                        </p>
-                    </div>
-
-                    <div>
-                        <span>Currently building</span>
-                        <strong>Project-based software and data work</strong>
-                        <p>
-                            I am developing projects that strengthen my engineering skills while
-                            connecting software, analysis, visual storytelling, and policy.
-                        </p>
-                    </div>
-
-                    <div>
-                        <span>Currently learning</span>
-                        <strong>Python, React, data structures, and linear algebra</strong>
-                        <p>
-                            I am strengthening the technical base I need for analytics,
-                            machine learning, web development, and project-based work.
-                        </p>
-                    </div>
+                    {profile.snapshot.map((block) => (
+                        <div key={block.id}>
+                            <span>{block.label}</span>
+                            <strong>{block.headline}</strong>
+                            <p>{block.body}</p>
+                        </div>
+                    ))}
                 </div>
 
                 <div className="pageSection">
                     <h2>More about me</h2>
 
-                    <p>
-                        Outside of coursework and projects, I am into sports, games, TV,
-                        design, photography, and reading. I like building things that feel
-                        useful, personal, and visually intentional.
-                    </p>
+                    <p>{profile.more}</p>
                 </div>
             </section>
         </main>

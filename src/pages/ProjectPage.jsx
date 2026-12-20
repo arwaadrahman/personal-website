@@ -1,34 +1,20 @@
 import { Link, useParams } from "react-router-dom";
-import { projects } from "../data/projects";
+import ItemLink from "../components/ItemLink";
+import { projectStatusStyle } from "../components/projectStatusStyle";
+import { findProject } from "../content";
 
-// Maps a project's statusType to its frame class, label class and the status-specific
-// note shown below the summary. A statusType that is not listed here (a new or
-// misspelled value) gets the neutral treatment and no note, rather than being
-// mislabeled as one of the known states.
-const STATUS_STYLES = {
-    "in-progress": {
-        frame: "projectInProgress",
-        label: "statusInProgressLabel",
-        direction: {
-            heading: "What I am working on",
-            copy: "This project is actively being developed. As the work becomes more complete, I will add concrete results, screenshots, implementation decisions, and a short reflection on what I learned.",
-        },
-    },
-    planned: {
-        frame: "projectPlanned",
-        label: "statusPlannedLabel",
-        direction: {
-            heading: "Planned direction",
-            copy: "This is a project I intend to develop as I build the relevant technical skills. It is listed here as planned work rather than as a completed portfolio piece.",
-        },
-    },
-};
+const FEATURE_GROUPS = [
+    { key: "implemented", heading: "Implemented" },
+    { key: "planned", heading: "Planned" },
+];
 
-const NEUTRAL_STATUS_STYLE = { frame: "projectNeutral", label: "statusNeutralLabel", direction: null };
+function Paragraphs({ items }) {
+    return items.map((paragraph) => <p key={paragraph}>{paragraph}</p>);
+}
 
 function ProjectPage() {
     const { projectSlug } = useParams();
-    const project = projects.find((item) => item.slug === projectSlug);
+    const project = findProject(projectSlug);
 
     if (!project) {
         return (
@@ -45,18 +31,15 @@ function ProjectPage() {
         );
     }
 
-    const {
-        frame: projectStatusClass,
-        label: labelStatusClass,
-        direction,
-    } = STATUS_STYLES[project.statusType] ?? NEUTRAL_STATUS_STYLE;
+    const style = projectStatusStyle(project.statusType);
+    const featureGroups = FEATURE_GROUPS.filter(({ key }) => project.features?.[key]?.length);
 
     return (
         <main className="contentPage">
-            <section className={`projectFrame ${projectStatusClass}`}>
+            <section className={`projectFrame ${style.frame}`}>
                 <div className="projectPageInner">
                     <div className="projectStatusBanner">
-                        <span className={labelStatusClass}>{project.status}</span>
+                        <span className={style.label}>{project.status}</span>
                     </div>
 
                     <p className="eyebrow">Project</p>
@@ -71,10 +54,84 @@ function ProjectPage() {
                         ))}
                     </div>
 
-                    {direction && (
+                    {project.statusNote && (
                         <div className="pageSection">
-                            <h2>{direction.heading}</h2>
-                            <p>{direction.copy}</p>
+                            <h2>{project.statusNote.heading}</h2>
+                            <p>{project.statusNote.body}</p>
+                        </div>
+                    )}
+
+                    {featureGroups.map(({ key, heading }) => (
+                        <div className="pageSection" key={key}>
+                            <h2>{heading}</h2>
+                            <ul className="pageList">
+                                {project.features[key].map((feature) => (
+                                    <li key={feature}>{feature}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+
+                    {project.media?.length > 0 && (
+                        <div className="pageSection">
+                            <h2>Screenshots and diagrams</h2>
+                            {project.media.map((item) => (
+                                <figure className="projectFigure" key={item.src}>
+                                    <img
+                                        src={item.src}
+                                        alt={item.alt}
+                                        width={item.width}
+                                        height={item.height}
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                    {item.caption && <figcaption>{item.caption}</figcaption>}
+                                </figure>
+                            ))}
+                        </div>
+                    )}
+
+                    {project.caseStudy?.map((block) => (
+                        <div className="pageSection" key={block.heading}>
+                            <h2>{block.heading}</h2>
+                            <Paragraphs items={block.paragraphs} />
+                            {block.bullets && (
+                                <ul className="pageList">
+                                    {block.bullets.map((bullet) => (
+                                        <li key={bullet}>{bullet}</li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                    ))}
+
+                    {project.journal?.length > 0 && (
+                        <div className="pageSection">
+                            <h2>Development journal</h2>
+                            {project.journal.map((entry) => (
+                                <article key={`${entry.date} ${entry.title}`}>
+                                    <h3>{entry.title}</h3>
+                                    <time dateTime={entry.date}>{entry.date}</time>
+                                    <Paragraphs items={entry.paragraphs} />
+                                </article>
+                            ))}
+                        </div>
+                    )}
+
+                    {project.links?.length > 0 && (
+                        <div className="pageSection projectLinks">
+                            {project.links.map((link) =>
+                                // Files in public/ (a PDF, say) are not router routes.
+                                link.url.startsWith("/") && /\.[a-z0-9]+$/i.test(link.url) ? (
+                                    <a className="pageButton" href={link.url} key={link.url}>
+                                        {link.label}
+                                    </a>
+                                ) : (
+                                    <ItemLink className="pageButton" href={link.url} key={link.url}>
+                                        {link.label}
+                                    </ItemLink>
+                                )
+                            )}
                         </div>
                     )}
 

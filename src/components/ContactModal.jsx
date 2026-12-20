@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { profile } from "../content";
 
 function ContactModal({ isOpen, onClose }) {
     const modalRef = useRef(null);
@@ -75,17 +76,17 @@ function ContactModal({ isOpen, onClose }) {
                 </button>
 
                 <p className="eyebrow">Connect</p>
-                <h2 id="contact-modal-title">Contact Arwaad</h2>
+                <h2 id="contact-modal-title">Contact {profile.name.split(" ")[0]}</h2>
 
-                <a className="emailBlock" href="mailto:arwaadar@gmail.com">
+                <a className="emailBlock" href={`mailto:${profile.contact.email}`}>
                     <span>Email</span>
-                    <strong>arwaadar@gmail.com</strong>
+                    <strong>{profile.contact.email}</strong>
                 </a>
 
                 <div className="modalLinks">
                     <a
                         className="modalButton githubModal"
-                        href="https://github.com/arwaadrahman"
+                        href={profile.contact.github}
                         target="_blank"
                         rel="noreferrer"
                     >
@@ -94,7 +95,7 @@ function ContactModal({ isOpen, onClose }) {
 
                     <a
                         className="modalButton linkedinModal"
-                        href="https://www.linkedin.com/in/arwaad/"
+                        href={profile.contact.linkedin}
                         target="_blank"
                         rel="noreferrer"
                     >
@@ -103,7 +104,7 @@ function ContactModal({ isOpen, onClose }) {
 
                     <a
                         className="modalButton resumeModal"
-                        href="/Arwaad_Rahman_Resume.pdf"
+                        href={profile.contact.resume}
                         target="_blank"
                         rel="noreferrer"
                     >

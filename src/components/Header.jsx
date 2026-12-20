@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { projects } from "../data/projects";
+import { profile, projects } from "../content";
+import { projectPath } from "../content/routes";
 
 function Header({ theme, onThemeToggle, onContactOpen }) {
     const [isProjectsOpen, setIsProjectsOpen] = useState(false);
@@ -54,7 +55,7 @@ function Header({ theme, onThemeToggle, onContactOpen }) {
     return (
         <header className={`header ${isHeaderHidden ? "headerHidden" : ""}`}>
             <Link className="namePlate" to="/about" onClick={closeMobileMenu}>
-                Arwaad Rahman
+                {profile.name}
             </Link>
 
             <Link className="mobileHomeButton" to="/" onClick={closeMobileMenu}>
@@ -87,7 +88,7 @@ function Header({ theme, onThemeToggle, onContactOpen }) {
                         {projects.map((project) => (
                             <Link
                                 key={project.slug}
-                                to={`/projects/${project.slug}`}
+                                to={projectPath(project.slug)}
                                 onClick={closeMobileMenu}
                             >
                                 {project.shortTitle}

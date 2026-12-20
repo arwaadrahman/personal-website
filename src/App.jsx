@@ -10,8 +10,16 @@ import ProjectPage from "./pages/ProjectPage";
 import CourseworkPage from "./pages/CourseworkPage";
 import AboutPage from "./pages/AboutPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import { staticRoutes } from "./content/routes";
 import useTheme from "./hooks/useTheme";
 import "./App.css";
+
+// One entry per path in content/routes.js, which also feeds sitemap.xml.
+const STATIC_PAGES = {
+  "/": <HomeDashboard />,
+  "/about": <AboutPage />,
+  "/coursework": <CourseworkPage />,
+};
 
 function App() {
   const [theme, toggleTheme] = useTheme();
@@ -37,10 +45,10 @@ function App() {
         />
 
         <Routes>
-          <Route path="/" element={<HomeDashboard />} />
+          {staticRoutes.map(({ path }) => (
+            <Route key={path} path={path} element={STATIC_PAGES[path]} />
+          ))}
           <Route path="/projects/:projectSlug" element={<ProjectPage />} />
-          <Route path="/coursework" element={<CourseworkPage />} />
-          <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
 

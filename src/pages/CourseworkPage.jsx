@@ -1,4 +1,4 @@
-import { coursework } from "../data/coursework";
+import { academics } from "../content";
 
 function CourseworkPage() {
     return (
@@ -15,7 +15,7 @@ function CourseworkPage() {
             </section>
 
             <section className="courseworkGrid">
-                {coursework.map((item) => (
+                {academics.map((item) => (
                     <article className="courseworkCard" id={item.slug} key={item.slug}>
                         <h2>{item.area}</h2>
 
