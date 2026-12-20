@@ -25,13 +25,13 @@ const env = {
 };
 const HEADER = ["Content", "Genre", "Format", "Personal Rating", "IMDB Rating", "Status", "Private Notes"];
 
-function sheetApi({ header = HEADER, titles, genres, ratings }, asked = []) {
+function sheetApi({ header = HEADER, titles, ratings }, asked = []) {
     return async (url, options) => {
         asked.push({ url, options });
         if (url.includes("oauth2")) return new Response('{"access_token":"t"}');
         if (!url.includes("batchGet")) return new Response(JSON.stringify({ values: [header] }));
 
-        return new Response(JSON.stringify({ valueRanges: [titles, genres, ratings].map((c) => ({ values: [c] })) }));
+        return new Response(JSON.stringify({ valueRanges: [titles, ratings].map((c) => ({ values: [c] })) }));
     };
 }
 
@@ -44,19 +44,19 @@ afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
 const run = (fetchImpl, options) => runSource(favorites, { dir, config, env, fetchImpl, ...options });
 
 describe("ranking", () => {
-    test("sorts by personal rating, shares ranks on ties and omits blank genres", () => {
+    test("orders by personal rating, shows ties and keeps no rating or genre", () => {
         const rows = [
             { title: "Zed", genre: "Comedy", rating: 8 },
             { title: "Top", rating: 10 },
-            { title: "Amy", genre: " ", rating: "8" },
+            { title: "Amy", rating: "8" },
             { title: "Low", rating: 2 },
         ];
 
         assert.deepEqual(rank(rows, config).items, [
-            { rank: 1, title: "Top", rating: 10 },
-            { rank: 2, title: "Amy", rating: 8 },
-            { rank: 2, title: "Zed", genre: "Comedy", rating: 8 },
-            { rank: 4, title: "Low", rating: 2 },
+            { rank: 1, title: "Top" },
+            { rank: 2, title: "Amy" },
+            { rank: 2, title: "Zed" },
+            { rank: 4, title: "Low" },
         ]);
     });
 
@@ -73,32 +73,13 @@ describe("ranking", () => {
         ];
         const { items, rejected } = rank(rows, { ...config, hidden: ["held back"] });
 
-        assert.deepEqual(items, [{ rank: 1, title: "twice", rating: 7 }]);
+        assert.deepEqual(items, [{ rank: 1, title: "twice" }]);
         assert.equal(rejected, 3);
-    });
-
-    test("tidies genre spacing without touching titles or ratings", () => {
-        const { items } = rank([{ title: "Odd  Title ,x", genre: " Drama ,  Crime,,Mystery , ", rating: 8.7 }], config);
-        assert.deepEqual(items, [{ rank: 1, title: "Odd  Title ,x", genre: "Drama, Crime, Mystery", rating: 8.7 }]);
-    });
-
-    test("keeps a show whose genre is long or unusable", () => {
-        const long = Array.from({ length: 12 }, () => "Adventure").join(", ");
-        const rows = [
-            { title: "Long", genre: long, rating: 9 },
-            { title: "Endless", genre: "x".repeat(300), rating: 8 },
-            { title: "Address", genre: "a@example.com", rating: 7 },
-        ];
-        const { items, rejected, omitted } = rank(rows, config);
-
-        assert.equal(items[0].genre, long);
-        assert.deepEqual(items.slice(1).map((item) => "genre" in item), [false, false]);
-        assert.deepEqual([rejected, omitted], [0, 2]);
     });
 
     test("cuts at the configured limit", () => {
         const rows = Array.from({ length: 14 }, (_, i) => ({ title: `Show ${i}`, rating: 7 }));
-        assert.equal(rank(rows, config).items.length, 10);
+        assert.equal(rank(rows, config).items.length, 5);
         assert.equal(rank(rows, { ...config, limit: 3 }).items.length, 3);
     });
 });
@@ -112,7 +93,6 @@ describe("adapter", () => {
         assert.equal(claims.scope, "https://www.googleapis.com/auth/spreadsheets.readonly");
         assert.deepEqual(new URL(asked[2].url).searchParams.getAll("ranges"), [
             "'TV Shows'!A2:A2000",
-            "'TV Shows'!B2:B2000",
             "'TV Shows'!D2:D2000",
         ]);
         assert.ok(asked.slice(1).every(({ options }) => options.method === "GET"));
@@ -123,7 +103,7 @@ describe("adapter", () => {
         const saved = fs.readFileSync(path.join(dir, "favorites.json"), "utf8");
 
         assert.doesNotMatch(saved, new RegExp(`${ID}|robot@|Private|PRIVATE`));
-        assert.deepEqual(Object.keys(JSON.parse(saved).items[0]), ["rank", "title", "rating"]);
+        assert.deepEqual(Object.keys(JSON.parse(saved).items[0]), ["rank", "title"]);
     });
 
     test("uses a short-lived access token without any key", async () => {
@@ -142,9 +122,9 @@ describe("adapter", () => {
     });
 
     for (const [name, fetchImpl, options, reason] of [
-        ["a missing column", sheetApi({ ...sample, header: ["Content"] }), {}, /no "Genre" column/],
+        ["a missing column", sheetApi({ ...sample, header: ["Content"] }), {}, /no "Personal Rating" column/],
         ["refused access", async () => new Response("", { status: 403 }), {}, /HTTP 403/],
-        ["an emptied tab", sheetApi({ titles: [], genres: [], ratings: [] }), {}, /returned nothing/],
+        ["an emptied tab", sheetApi({ titles: [], ratings: [] }), {}, /returned nothing/],
         ["a broken key", sheetApi(sample), { env: { ...env, GOOGLE_SERVICE_ACCOUNT_KEY: "nope" } }, /key could not be read/],
     ]) {
         test(`keeps the last good list after ${name}, without leaking the ID`, async () => {

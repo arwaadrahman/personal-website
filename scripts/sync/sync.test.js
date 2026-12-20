@@ -8,12 +8,11 @@ import { afterEach, beforeEach, describe, test } from "node:test";
 
 import { feedState } from "../../src/content/feedState.js";
 import { syncSources } from "../../src/content/sources.js";
+import { approve } from "./approve.js";
 import { fetchText, runSource } from "./framework.js";
 import { buildReport } from "./report.js";
 import { github } from "./sources/github.js";
-import { letterboxd, parseFeed } from "./sources/letterboxd.js";
 
-const RSS = fs.readFileSync(new URL("./fixtures/letterboxd.xml", import.meta.url), "utf8");
 const REPO = "arwaadrahman/personal-website";
 const FIRST = new Date("2026-05-01T00:00:00Z");
 const LATER = new Date("2026-05-02T00:00:00Z");
@@ -45,66 +44,25 @@ const run = (source, fetchImpl, options) =>
     runSource(source, { dir, config: syncSources[source.name], fetchImpl, now: FIRST, ...options });
 const saved = (name) => fs.readFileSync(path.join(dir, `${name}.json`), "utf8");
 
-describe("letterboxd", () => {
-    test("keeps only allowlisted fields of diary entries, newest first", () => {
-        const { items, warnings } = parseFeed(RSS, syncSources.letterboxd);
+test("stops reading an oversized response", async () => {
+    await assert.rejects(fetchText("https://x", { fetchImpl: reply("x".repeat(100)), maxBytes: 10 }), /too large/);
+});
 
-        assert.deepEqual(items, [
-            {
-                title: "Tom & Jerry's",
-                year: 2021,
-                watchedDate: "2026-03-04",
-                rating: 3.5,
-                url: "https://letterboxd.com/arwhutt/film/tom-jerry/1/",
-            },
-            { title: "Older Film", watchedDate: "2026-01-02", url: "https://letterboxd.com/arwhutt/film/older-film/" },
-        ]);
-        assert.match(warnings[0], /^2 entries/);
-        assert.doesNotMatch(JSON.stringify(items), /private words|poster|Injected/);
-    });
+test("a dry run writes nothing", async () => {
+    const result = await run(github, githubApi([commit("1", "feat: one")]), { dryRun: true });
+    assert.equal(result.status, "would update");
+    assert.deepEqual(fs.readdirSync(dir), []);
+});
 
-    for (const [name, fetchImpl, reason] of [
-        ["an HTML error page", reply("<html>down</html>"), /not a complete RSS/],
-        ["a truncated feed", reply(RSS.slice(0, 600)), /not a complete RSS/],
-        ["a server error", reply("", 500), /HTTP 500/],
-        ["a rate limit", reply("", 429), /rate limited/],
-        ["a network failure", async () => Promise.reject(new TypeError("offline")), /request failed/],
-        ["a timeout", async () => Promise.reject(new DOMException("slow", "TimeoutError")), /timed out/],
-        ["an emptied feed", reply("<rss><channel></channel></rss>"), /returned nothing/],
-    ]) {
-        test(`keeps the last good records after ${name}`, async () => {
-            await run(letterboxd, reply(RSS));
-            const before = saved("letterboxd");
+test("leaves the file alone when nothing changed, and replaces a tampered one", async () => {
+    const api = githubApi([commit("1", "feat: one")]);
+    await run(github, api);
+    const before = saved("github");
+    assert.equal((await run(github, api, { now: LATER })).status, "unchanged");
+    assert.equal(saved("github"), before);
 
-            const result = await run(letterboxd, fetchImpl, { now: LATER });
-
-            assert.equal(result.status, "failed");
-            assert.match(result.error, reason);
-            assert.equal(saved("letterboxd"), before);
-        });
-    }
-
-    test("leaves the file alone when nothing changed", async () => {
-        assert.equal((await run(letterboxd, reply(RSS))).status, "updated");
-        const before = saved("letterboxd");
-
-        assert.equal((await run(letterboxd, reply(RSS), { now: LATER })).status, "unchanged");
-        assert.equal(saved("letterboxd"), before);
-    });
-
-    test("a dry run writes nothing", async () => {
-        assert.equal((await run(letterboxd, reply(RSS), { dryRun: true })).status, "would update");
-        assert.deepEqual(fs.readdirSync(dir), []);
-    });
-
-    test("replaces a tampered file", async () => {
-        fs.writeFileSync(path.join(dir, "letterboxd.json"), '{"items":"<script>"}');
-        assert.equal((await run(letterboxd, reply(RSS))).status, "updated");
-    });
-
-    test("stops reading an oversized response", async () => {
-        await assert.rejects(fetchText("https://x", { fetchImpl: reply("x".repeat(100)), maxBytes: 10 }), /too large/);
-    });
+    fs.writeFileSync(path.join(dir, "github.json"), '{"items":"<script>"}');
+    assert.equal((await run(github, api)).status, "updated");
 });
 
 describe("github", () => {
@@ -197,7 +155,34 @@ test("health records the last success separately from data changes", () => {
     });
 });
 
-test("the scheduled workflow stays gated", () => {
+test("the scheduled workflow stays gated and publishes nothing", () => {
     const workflow = fs.readFileSync(new URL("../../.github/workflows/sync.yml", import.meta.url), "utf8");
     assert.match(workflow, /if: vars\.SYNC_ENABLED == 'true'/);
+    assert.match(workflow, /contents: read/);
+    assert.match(workflow, /run\.js --dry-run/);
+    assert.doesNotMatch(workflow, /git (add|commit|push)|upload-artifact|LASTFM|contents: write/);
+});
+
+test("collects into an ignored folder, never the public one", () => {
+    const read = (name) => fs.readFileSync(new URL(name, import.meta.url), "utf8");
+    assert.match(read("./run.js"), /"private\/review"/);
+    assert.doesNotMatch(read("./run.js"), /src\/synced/);
+    assert.match(read("../../.gitignore"), /^\/private\/$/m);
+});
+
+test("publishing copies only a valid draft of a public feed", async () => {
+    const to = fs.mkdtempSync(path.join(os.tmpdir(), "approve-test-"));
+    try {
+        assert.throws(() => approve("github", { from: dir, to }), /no readable draft/);
+        assert.throws(() => approve("favorites", { from: dir, to }), /no public feed/);
+        fs.writeFileSync(path.join(dir, "github.json"), '{"items":[]}');
+        assert.throws(() => approve("github", { from: dir, to }), /failed validation/);
+        assert.deepEqual(fs.readdirSync(to), []);
+
+        await run(github, githubApi([commit("1", "feat: one")]));
+        assert.equal(approve("github", { from: dir, to }), 1);
+        assert.deepEqual(fs.readdirSync(to), ["github.json"]);
+    } finally {
+        fs.rmSync(to, { recursive: true, force: true });
+    }
 });

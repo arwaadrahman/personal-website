@@ -2,11 +2,10 @@
 // writes it. Everything must be public without signing in.
 
 export const syncSources = {
-    letterboxd: { username: "arwhutt" },
     // The sheet ID and key are never written here; see docs/favorites-setup.md.
     favorites: {
         sheetName: "TV Shows",
-        limit: 10, // how many to publish and show, up to 25
+        limit: 5, // how many candidates to put in the private draft
         hidden: [], // titles to keep off the site
     },
     // The API key and username are server-side environment variables.

@@ -15,6 +15,9 @@ dist-ssr
 # Local sync health report
 .sync-status.json
 
+# Collected data awaiting the owner's review. Never commit.
+/private/
+
 # Environment files and credentials (never commit real values).
 # Sanitized examples such as .env.example are allowed; they must contain
 # placeholder values only.

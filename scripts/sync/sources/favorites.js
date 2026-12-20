@@ -1,19 +1,20 @@
 // The "TV Shows" tab of the owner's private Favorites sheet, read as a service
 // account with the read-only Sheets scope, using either a short-lived access token
-// (keyless) or a JSON key. Only the three columns below are requested. The sheet ID
+// (keyless) or a JSON key. Only the two columns below are requested. Ratings order
+// the list and are then discarded. The sheet ID
 // and credential come from the environment and are never written or printed.
 // Setup: docs/favorites-setup.md.
 
 import crypto from "node:crypto";
 import fs from "node:fs";
 
-import { itemErrors, SCHEMAS } from "../../../src/content/syncedSchema.js";
+import { itemErrors } from "../../../src/content/syncedSchema.js";
 import { fetchText, SyncError } from "../framework.js";
 
 const SCOPE = "https://www.googleapis.com/auth/spreadsheets.readonly";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const API = "https://sheets.googleapis.com/v4/spreadsheets";
-const COLUMNS = { title: "Content", genre: "Genre", rating: "Personal Rating" };
+const COLUMNS = { title: "Content", rating: "Personal Rating" };
 const LAST_ROW = 2000;
 
 const keyText = (env) =>
@@ -49,15 +50,11 @@ const columnLetter = (index) =>
 
 const cell = (value) => String(value ?? "").trim();
 
-// Tidies spacing only: "Drama ,  Crime" becomes "Drama, Crime".
-const tidyGenre = (value) => cell(value).replace(/\s+/g, " ").replace(/ ?,[ ,]*/g, ", ").replace(/^, |, $/g, "").trim();
-
 // Highest personal rating first, then title. Equal ratings share a rank.
 export function rank(rows, config) {
     const hidden = new Set((config.hidden ?? []).map((title) => title.toLowerCase()));
     const best = new Map();
     let rejected = 0;
-    let omitted = 0;
 
     for (const row of rows) {
         const title = cell(row.title);
@@ -66,27 +63,21 @@ export function rank(rows, config) {
         // A blank title or rating means the show is not ranked; that is not an error.
         if (!title || cell(row.rating) === "" || hidden.has(title.toLowerCase())) continue;
 
-        // Genre is optional: an unusable one is left out rather than losing the show.
-        const genre = tidyGenre(row.genre);
-        const usable = genre && SCHEMAS.favorites.fields.genre(genre);
-        if (genre && !usable) omitted += 1;
-        const entry = { rank: 1, title, ...(usable && { genre }), rating };
-
-        if (itemErrors("favorites", entry, config).length) {
+        if (!(rating > 0 && rating <= 10) || itemErrors("favorites", { rank: 1, title }, config).length) {
             rejected += 1;
             continue;
         }
 
         const key = title.toLowerCase();
-        if (!best.has(key) || best.get(key).rating < rating) best.set(key, entry);
+        if (!best.has(key) || best.get(key).rating < rating) best.set(key, { title, rating });
     }
 
     const sorted = [...best.values()].sort((a, b) => b.rating - a.rating || a.title.localeCompare(b.title, "en"));
-    sorted.forEach((entry, i) => {
-        entry.rank = i && sorted[i - 1].rating === entry.rating ? sorted[i - 1].rank : i + 1;
-    });
+    const ranks = [];
+    sorted.forEach((entry, i) => ranks.push(i && sorted[i - 1].rating === entry.rating ? ranks[i - 1] : i + 1));
 
-    return { items: sorted.slice(0, config.limit), rejected, omitted };
+    // The rank stays so that ties can be seen at review; the rating does not.
+    return { items: sorted.slice(0, config.limit).map(({ title }, i) => ({ rank: ranks[i], title })), rejected };
 }
 
 export const favorites = {
@@ -138,13 +129,9 @@ export const favorites = {
             Object.fromEntries(keys.map((key, c) => [key, columns[c][i]]))
         );
 
-        const { items, rejected, omitted } = rank(rows, config);
+        const { items, rejected } = rank(rows, config);
         if (rejected && !items.length) throw new SyncError("no row passed validation");
 
-        const warnings = [];
-        if (rejected) warnings.push(`${rejected} rows failed validation and were skipped`);
-        if (omitted) warnings.push(`${omitted} genres were unusable and were left out`);
-
-        return { items, warnings };
+        return { items, warnings: rejected ? [`${rejected} rows failed validation and were skipped`] : [] };
     },
 };

@@ -45,12 +45,9 @@ export const SCHEMAS = {
         },
     },
     favorites: {
-        optional: ["genre"],
         fields: {
             rank: (value) => Number.isInteger(value) && value >= 1 && value <= MAX_ITEMS * 1000,
             title: (value) => isSafeText(value, 200),
-            genre: (value) => isSafeText(value, 200),
-            rating: (value) => Number.isFinite(value) && value > 0 && value <= 10,
         },
     },
     github: {
@@ -61,17 +58,6 @@ export const SCHEMAS = {
             date: isDay,
             commits: (value) => Number.isInteger(value) && value > 0 && value <= 1000,
             url: (value, item) => value === `https://github.com/${item.repo}/commit/${item.sha}`,
-        },
-    },
-    letterboxd: {
-        optional: ["year", "rating", "url"],
-        fields: {
-            title: (value) => isSafeText(value, 200),
-            year: (value) => Number.isInteger(value) && value >= 1870 && value <= 2100,
-            watchedDate: isDay,
-            rating: (value) => value >= 0.5 && value <= 5 && Number.isInteger(value * 2),
-            url: (value, item, config) =>
-                new RegExp(`^https://letterboxd\\.com/${config?.username}/film/[a-z0-9-]+/(\\d+/)?$`).test(value),
         },
     },
 };

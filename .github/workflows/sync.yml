@@ -1,8 +1,8 @@
-# Scheduled synchronization. Disabled: the job is skipped unless the repository
-# variable SYNC_ENABLED is "true", which needs the owner's authorization. GitHub
-# runs schedules from the default branch only, and a push there deploys to
-# production.
-name: Sync external activity
+# Scheduled check that sources can still be read and pass validation. It never
+# saves, commits or uploads what it collects. Disabled: the job is skipped unless
+# the repository variable SYNC_ENABLED is "true", which needs the owner's
+# authorization. Logs of this public repository show only counts and statuses.
+name: Check external sources
 
 on:
     schedule:
@@ -10,7 +10,7 @@ on:
     workflow_dispatch:
 
 permissions:
-    contents: write
+    contents: read
 
 concurrency:
     group: sync
@@ -23,27 +23,14 @@ jobs:
         timeout-minutes: 10
         steps:
             - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+              with:
+                  persist-credentials: false
             - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
               with:
                   node-version: 24
                   package-manager-cache: false
             # The scripts have no dependencies, so nothing is installed.
-            - id: sync
-              run: node scripts/sync/run.js
+            - run: node scripts/sync/run.js --dry-run
               env: # a source with unset secrets reports "not configured"
                   GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
                   FAVORITES_SHEET_ID: ${{ secrets.FAVORITES_SHEET_ID }}
-                  LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
-                  LASTFM_USERNAME: ${{ secrets.LASTFM_USERNAME }}
-              continue-on-error: true # keep what succeeded, then report below
-            - run: node scripts/validate-content.js
-            - name: Commit changed records
-              run: |
-                  git add src/synced/*.json
-                  if git diff --cached --quiet; then exit 0; fi
-                  git -c user.name="github-actions[bot]" \
-                      -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-                      commit -m "chore(sync): update external activity"
-                  git push
-            - if: steps.sync.outcome == 'failure'
-              run: exit 1
