@@ -40,3 +40,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Spotify setup writes outside the repo; this is a second guard
+*refresh-token*
