@@ -2,18 +2,15 @@
 // where automatically synced data would be combined with curated content later
 // (see src/synced/README.md).
 
-import githubFeed from "../synced/github.json" with { type: "json" };
 import { courseworkCategories } from "./coursework.js";
 import { entertainment } from "./entertainment.js";
 import { experience as experienceRecords } from "./experience.js";
-import { feedState } from "./feedState.js";
 import { currentRotation } from "./interests.js";
 import { independentLearning } from "./learning.js";
 import { buildLearning } from "./learningProgress.js";
 import { completedModules, milestones, solvedProblems } from "./progress.js";
 import { profile as profileRecord } from "./profile.js";
 import { projects as projectRecords } from "./projects.js";
-import { syncSources } from "./sources.js";
 import { COURSE_STATUSES, LEARNING_STATUSES, PROJECT_STATUSES, TERMS } from "./statuses.js";
 import { visibleCourses } from "./terms.js";
 
@@ -106,17 +103,6 @@ export const rotationItems = currentRotation.map((item) => {
         coverStyle: "status",
         coverLabel: PROJECT_STATUSES[item.statusType]?.label ?? item.statusType,
     };
-});
-
-export { syncSources };
-
-// Synced records, kept apart from the curated content above.
-const synced = (feed) => ({ ...feed, state: feedState(feed) });
-
-// Filtered again so a repository taken off the allowlist disappears at once.
-export const recentCommits = synced({
-    ...githubFeed,
-    items: githubFeed.items.filter((item) => syncSources.github.repositories.includes(item.repo)),
 });
 
 // Entertainment is curated, never synced straight to the page.

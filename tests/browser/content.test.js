@@ -193,13 +193,6 @@ describe("rendered content", () => {
         }
     });
 
-    test("a feed that never synced shows an unavailable state", async () => {
-        await page.goto("/projects");
-
-        assert.equal(await page.eval(`document.querySelector("#recent-development").dataset.state`), "unavailable");
-        assert.deepEqual(await texts("#recent-development .syncedNote"), ["Not available right now."]);
-    });
-
     test("a concluded term does not claim completion", async () => {
         await page.goto("/coursework");
         const shown = await texts(".course-term-concluded em");

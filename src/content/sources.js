@@ -1,5 +1,5 @@
-// What may be synchronized from where. Curated: the sync job reads this and never
-// writes it. Everything must be public without signing in.
+// What may be collected, and from where. Curated: the sync job reads this and never
+// writes it. Collected data goes to private drafts only (docs/publishing.md).
 
 export const syncSources = {
     // The sheet ID and key are never written here; see docs/favorites-setup.md.
@@ -15,10 +15,5 @@ export const syncSources = {
         // Last.fm must approve public pages in writing (API terms, clause 2.5).
         // Set to the approval date, "YYYY-MM-DD"; until then nothing is written.
         writtenApproval: null,
-    },
-    github: {
-        username: "arwaadrahman",
-        // Only dates, counts and hashes are published, never commit messages.
-        repositories: ["arwaadrahman/personal-website"],
     },
 };

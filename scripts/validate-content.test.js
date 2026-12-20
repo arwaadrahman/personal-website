@@ -166,7 +166,6 @@ rejects("a rating on a favorite", (c) => (c.entertainment.movies = [{ title: "A"
 rejects("an extra entertainment field", (c) => (c.entertainment.watched = ["A"]), /watched: is not an allowed field/);
 rejects("a repeated favorite", (c) => (c.entertainment.artists = ["A", "a"]), /duplicate/);
 
-test("only approved public feeds are kept in src/synced", () => {
-    const files = fs.readdirSync(new URL("../src/synced", import.meta.url)).sort();
-    assert.deepEqual(files, ["README.md", "github.json"]);
+test("no synced data ships with the site", () => {
+    assert.equal(fs.existsSync(new URL("../src/synced", import.meta.url)), false);
 });

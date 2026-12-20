@@ -1,5 +1,5 @@
-// The public-field allowlist for src/synced/*.json. The sync job checks data
-// against it before writing, and the build checks the files again.
+// The field allowlist for private drafts. The sync job checks data against it before
+// writing a draft. Nothing here is published directly.
 
 import { MUSIC_PROVIDERS } from "./musicProvider.js";
 
@@ -20,12 +20,6 @@ export const isSafeText = (value, max) =>
     value.length <= max &&
     !UNSAFE.some((pattern) => pattern.test(value));
 
-export const isDay = (value) =>
-    typeof value === "string" &&
-    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
-    !Number.isNaN(Date.parse(value)) &&
-    new Date(value).toISOString().startsWith(value);
-
 export const isInstant = (value) =>
     typeof value === "string" &&
     /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/.test(value) &&
@@ -33,9 +27,6 @@ export const isInstant = (value) =>
 
 // One entry per source: the fields an item may have, each with its check.
 // Fields listed in `optional` may be absent. `config` is from sources.js.
-// Never shown, whatever the allowlist says.
-export const BLOCKED_REPOSITORIES = /\/ion[-_]?os$/i;
-
 export const SCHEMAS = {
     music: {
         fields: {
@@ -48,16 +39,6 @@ export const SCHEMAS = {
         fields: {
             rank: (value) => Number.isInteger(value) && value >= 1 && value <= MAX_ITEMS * 1000,
             title: (value) => isSafeText(value, 200),
-        },
-    },
-    github: {
-        fields: {
-            repo: (value, item, config) =>
-                Boolean(config?.repositories.includes(value)) && !BLOCKED_REPOSITORIES.test(value),
-            sha: (value) => /^[0-9a-f]{7}$/.test(value),
-            date: isDay,
-            commits: (value) => Number.isInteger(value) && value > 0 && value <= 1000,
-            url: (value, item) => value === `https://github.com/${item.repo}/commit/${item.sha}`,
         },
     },
 };

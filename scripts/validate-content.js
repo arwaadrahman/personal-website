@@ -14,9 +14,7 @@ import { profile } from "../src/content/profile.js";
 import { completedModules, milestones, solvedProblems } from "../src/content/progress.js";
 import { projects } from "../src/content/projects.js";
 import { publicRoutes, SITE_URL, staticRoutes } from "../src/content/routes.js";
-import githubFeed from "../src/synced/github.json" with { type: "json" };
-import { syncSources } from "../src/content/sources.js";
-import { feedErrors, isSafeText } from "../src/content/syncedSchema.js";
+import { isSafeText } from "../src/content/syncedSchema.js";
 import { COURSE_STATUSES, LEARNING_STATUSES, PROJECT_STATUSES, TERMS } from "../src/content/statuses.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -30,8 +28,6 @@ export const content = {
     independentLearning,
     progress: { solvedProblems, completedModules, milestones },
     experience,
-    syncSources,
-    synced: { github: githubFeed },
     entertainment,
     staticRoutes,
     siteUrl: SITE_URL,
@@ -351,13 +347,6 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
     if (chosen) {
         for (const key of ["artists", "movies", "tvShows"]) {
             if (Array.isArray(input.entertainment[key])) unique(input.entertainment[key], `entertainment.${key}`);
-        }
-    }
-
-    // ---- synced data ----
-    for (const [source, feed] of Object.entries(input.synced ?? {})) {
-        for (const error of feedErrors(source, feed, input.syncSources?.[source])) {
-            fail(`synced.${source}`, `${error} (run npm run sync)`);
         }
     }
 

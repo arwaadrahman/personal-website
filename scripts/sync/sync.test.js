@@ -4,150 +4,77 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { afterEach, beforeEach, describe, test } from "node:test";
+import { afterEach, beforeEach, test } from "node:test";
 
-import { feedState } from "../../src/content/feedState.js";
-import { syncSources } from "../../src/content/sources.js";
-import { approve } from "./approve.js";
 import { fetchText, runSource } from "./framework.js";
 import { buildReport } from "./report.js";
-import { github } from "./sources/github.js";
 
-const REPO = "arwaadrahman/personal-website";
 const FIRST = new Date("2026-05-01T00:00:00Z");
 const LATER = new Date("2026-05-02T00:00:00Z");
 
 const reply = (body, status = 200, headers = {}) => async () => new Response(body, { status, headers });
 
-const commit = (sha, message, extra = {}) => ({
-    sha: sha.repeat(40),
-    author: { login: "arwaadrahman", type: "User" },
-    parents: [{}],
-    commit: {
-        message,
-        committer: { date: `2026-04-0${sha}T10:00:00Z` },
-        author: { email: "someone@example.com" },
-    },
-    ...extra,
-});
-
-const githubApi = (commits, info = {}) => async (url) =>
-    url.includes("/commits")
-        ? new Response(JSON.stringify(commits))
-        : new Response(JSON.stringify({ private: false, full_name: REPO, description: "secret", ...info }));
+// A synthetic source: the framework is tested without any real service.
+let answer;
+const source = {
+    name: "favorites",
+    collect: async ({ fetchImpl }) => ({ items: answer(await fetchImpl("https://example.test")) }),
+};
+const ok = (...titles) => () => titles.map((title, i) => ({ rank: i + 1, title }));
 
 let dir;
 beforeEach(() => (dir = fs.mkdtempSync(path.join(os.tmpdir(), "sync-test-"))));
 afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
 
-const run = (source, fetchImpl, options) =>
-    runSource(source, { dir, config: syncSources[source.name], fetchImpl, now: FIRST, ...options });
-const saved = (name) => fs.readFileSync(path.join(dir, `${name}.json`), "utf8");
+const run = (fetchImpl, options) =>
+    runSource(source, { dir, config: {}, fetchImpl: fetchImpl ?? (async () => new Response("")), now: FIRST, ...options });
+const saved = () => fs.readFileSync(path.join(dir, "favorites.json"), "utf8");
 
 test("stops reading an oversized response", async () => {
     await assert.rejects(fetchText("https://x", { fetchImpl: reply("x".repeat(100)), maxBytes: 10 }), /too large/);
 });
 
 test("a dry run writes nothing", async () => {
-    const result = await run(github, githubApi([commit("1", "feat: one")]), { dryRun: true });
-    assert.equal(result.status, "would update");
+    answer = ok("A");
+    assert.equal((await run(undefined, { dryRun: true })).status, "would update");
     assert.deepEqual(fs.readdirSync(dir), []);
 });
 
 test("leaves the file alone when nothing changed, and replaces a tampered one", async () => {
-    const api = githubApi([commit("1", "feat: one")]);
-    await run(github, api);
-    const before = saved("github");
-    assert.equal((await run(github, api, { now: LATER })).status, "unchanged");
-    assert.equal(saved("github"), before);
+    answer = ok("A");
+    await run();
+    const before = saved();
+    assert.equal((await run(undefined, { now: LATER })).status, "unchanged");
+    assert.equal(saved(), before);
 
-    fs.writeFileSync(path.join(dir, "github.json"), '{"items":"<script>"}');
-    assert.equal((await run(github, api)).status, "updated");
+    fs.writeFileSync(path.join(dir, "favorites.json"), '{"items":"<script>"}');
+    assert.equal((await run()).status, "updated");
 });
 
-describe("github", () => {
-    test("publishes daily counts, never commit messages", async () => {
-        const commits = [
-            commit("7", "feat: two", { html_url: "https://evil.example/" }),
-            commit("1", "secret subject\n\nprivate body"),
-            commit("1", "another", { sha: "a".repeat(40) }),
-            commit("2", "Merge branch", { parents: [{}, {}] }),
-            commit("3", "chore(sync): update external activity"),
-            commit("4", "chore: bump", { author: { login: "bot[bot]", type: "Bot" } }),
-            commit("6", "someone else's", { author: { login: "other", type: "User" } }),
-        ];
+test("keeps the last good records after a failure or an emptied source", async () => {
+    answer = ok("A");
+    await run();
+    const before = saved();
 
-        assert.equal((await run(github, githubApi(commits))).status, "updated");
-        assert.deepEqual(JSON.parse(saved("github")).items, [
-            { repo: REPO, date: "2026-04-07", commits: 1, sha: "7777777", url: `https://github.com/${REPO}/commit/7777777` },
-            { repo: REPO, date: "2026-04-01", commits: 2, sha: "1111111", url: `https://github.com/${REPO}/commit/1111111` },
-        ]);
-        assert.doesNotMatch(saved("github"), /feat|subject|another|private body|example\.com|evil/);
-    });
-
-    test("leaves out the day a full page may have cut short", async () => {
-        const commits = [commit("7", "a"), ...Array.from({ length: 99 }, () => commit("1", "b"))];
-        await run(github, githubApi(commits));
-
-        assert.deepEqual(JSON.parse(saved("github")).items.map((day) => day.date), ["2026-04-07"]);
-    });
-
-    test("only asks about allowlisted repositories", async () => {
-        const asked = [];
-        const api = githubApi([commit("1", "feat: one")]);
-        await run(github, (url) => (asked.push(url), api(url)));
-
-        assert.ok(asked.length && asked.every((url) => url.startsWith(`https://api.github.com/repos/${REPO}`)));
-    });
-
-    test("never writes an Ion OS repository, even if allowlisted", async () => {
-        const config = { username: "arwaadrahman", repositories: ["arwaadrahman/ionOS"] };
-        const api = githubApi([commit("1", "feat: one")], { full_name: "arwaadrahman/ionOS" });
-
-        await run(github, api, { config });
-        assert.doesNotMatch(fs.existsSync(path.join(dir, "github.json")) ? saved("github") : "", /ionOS/);
-    });
-
-    for (const [name, fetchImpl] of [
-        ["made private", githubApi([], { private: true })],
-        ["removed", reply("", 404)],
+    for (const [make, reason] of [
+        [() => { throw new Error("boom with secret-value"); }, /unexpected error/],
+        [() => [], /returned nothing/],
+        [() => [{ rank: 1, title: "x@example.com" }], /failed validation/],
     ]) {
-        test(`drops the records of a repository that was ${name}`, async () => {
-            await run(github, githubApi([commit("1", "feat: one")]));
-            const result = await run(github, fetchImpl, { now: LATER });
-
-            assert.equal(result.status, "updated");
-            assert.deepEqual(JSON.parse(saved("github")).items, []);
-        });
+        answer = make;
+        const result = await run(undefined, { now: LATER });
+        assert.equal(result.status, "failed");
+        assert.match(result.error, reason);
+        assert.doesNotMatch(result.error, /secret-value/);
+        assert.equal(saved(), before);
     }
-
-    for (const [name, fetchImpl, reason] of [
-        ["an exhausted rate limit", reply("", 403, { "x-ratelimit-remaining": "0" }), /rate limited/],
-        ["text that is not JSON", reply("<html>"), /not JSON/],
-        ["an unexpected shape", githubApi({ message: "no" }), /unexpected shape/],
-    ]) {
-        test(`keeps the last good records after ${name}`, async () => {
-            await run(github, githubApi([commit("1", "feat: one")]));
-            const before = saved("github");
-            const result = await run(github, fetchImpl, { now: LATER });
-
-            assert.match(result.error, reason);
-            assert.equal(saved("github"), before);
-        });
-    }
-});
-
-test("a feed is unavailable, empty or ready, however old", () => {
-    assert.equal(feedState({ updatedAt: null, items: [] }), "unavailable");
-    assert.equal(feedState({ updatedAt: "2020-01-01T00:00:00Z", items: [] }), "empty");
-    assert.equal(feedState({ updatedAt: "2020-01-01T00:00:00Z", items: [{}] }), "ready");
 });
 
 test("health records the last success separately from data changes", () => {
-    const ok = buildReport({}, [{ source: "github", status: "unchanged" }], FIRST);
-    const failed = buildReport(ok, [{ source: "github", status: "failed", error: "HTTP 500" }], LATER);
+    const good = buildReport({}, [{ source: "favorites", status: "unchanged" }], FIRST);
+    const failed = buildReport(good, [{ source: "favorites", status: "failed", error: "HTTP 500" }], LATER);
 
-    assert.deepEqual(failed.github, {
+    assert.deepEqual(failed.favorites, {
         lastAttempt: LATER.toISOString(),
         lastSuccess: FIRST.toISOString(),
         status: "failed",
@@ -168,21 +95,4 @@ test("collects into an ignored folder, never the public one", () => {
     assert.match(read("./run.js"), /"private\/review"/);
     assert.doesNotMatch(read("./run.js"), /src\/synced/);
     assert.match(read("../../.gitignore"), /^\/private\/$/m);
-});
-
-test("publishing copies only a valid draft of a public feed", async () => {
-    const to = fs.mkdtempSync(path.join(os.tmpdir(), "approve-test-"));
-    try {
-        assert.throws(() => approve("github", { from: dir, to }), /no readable draft/);
-        assert.throws(() => approve("favorites", { from: dir, to }), /no public feed/);
-        fs.writeFileSync(path.join(dir, "github.json"), '{"items":[]}');
-        assert.throws(() => approve("github", { from: dir, to }), /failed validation/);
-        assert.deepEqual(fs.readdirSync(to), []);
-
-        await run(github, githubApi([commit("1", "feat: one")]));
-        assert.equal(approve("github", { from: dir, to }), 1);
-        assert.deepEqual(fs.readdirSync(to), ["github.json"]);
-    } finally {
-        fs.rmSync(to, { recursive: true, force: true });
-    }
 });
