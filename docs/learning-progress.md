@@ -5,14 +5,15 @@ The Learning page and the home summary are built from two files:
 - `src/content/learning.js`: what you are studying (courses, modules, topics, target).
 - `src/content/progress.js`: what you have done. This is the one you edit.
 
-Nothing is counted until you record it. Everything in both files is public.
+Nothing is counted until you record it. Everything in both files is public, so
+records carry no dates; they are listed in the order you write them.
 
 ## Add a record
 
 A solved problem, in `solvedProblems`:
 
 ```js
-{ slug: "two-sum", title: "Two Sum", topic: "arrays-hashing", solvedOn: "2027-01-02" },
+{ slug: "two-sum", title: "Two Sum", topic: "arrays-hashing" },
 ```
 
 `slug` is the last part of the problem's address, `leetcode.com/problems/<slug>/`.
@@ -23,7 +24,7 @@ problem has one topic and is counted once. Record only problems you solved yours
 A finished module, in `completedModules` (`learned` is optional):
 
 ```js
-{ module: "supervised-1", completedOn: "2027-01-02", learned: ["Cost functions"] },
+{ module: "supervised-1", learned: ["Cost functions"] },
 ```
 
 Module IDs are `supervised-1` to `-3`, `advanced-1` to `-4` and `unsupervised-1` to
@@ -32,7 +33,7 @@ Module IDs are `supervised-1` to `-3`, `advanced-1` to `-4` and `unsupervised-1`
 A milestone, in `milestones`:
 
 ```js
-{ goal: "machine-learning-specialization", date: "2027-01-02", title: "Finished course 1" },
+{ goal: "machine-learning-specialization", title: "Finished course 1" },
 ```
 
 The other goal ID is `python-problem-solving`.
@@ -40,7 +41,7 @@ The other goal ID is `python-problem-solving`.
 ## Publish it
 
 ```bash
-npm run validate   # unknown IDs, duplicates, future dates, extra fields
+npm run validate   # unknown IDs, duplicates, dates, extra fields
 npm run dev        # look at /learning
 ```
 
@@ -61,7 +62,6 @@ APIs are offered to business and partner accounts, and LeetCode's
 unofficial endpoints, session cookies or account credentials.
 
 A future source only has to produce records shaped like the ones above and merge
-them in `src/content/index.js`; the pages need no change. It could be a Favorites
-spreadsheet tab, for example columns `Slug`, `Title`, `Topic`, `Solved on`. That is
-not built. It would need its own sync source and field allowlist, and its records
-would be published without a commit to review unless the sync keeps that step.
+them in `src/content/index.js`; the pages need no change. It would need its own
+sync source and field allowlist, and its output would go to a private draft first
+(`publishing.md`).
