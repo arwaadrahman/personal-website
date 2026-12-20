@@ -6,7 +6,6 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, test } from "node:test";
 
-import { showSnapshot } from "../../src/content/musicSnapshot.js";
 import { syncSources } from "../../src/content/sources.js";
 import { runSource } from "./framework.js";
 import { music } from "./sources/music.js";
@@ -109,12 +108,3 @@ for (const [name, fetchImpl, reason] of [
         assert.equal(fs.readFileSync(file(), "utf8"), before);
     });
 }
-
-test("a snapshot is shown only when it has artists and is recent", () => {
-    const feed = { updatedAt: "2026-03-01T00:00:00Z", items: [{}] };
-
-    assert.equal(showSnapshot(feed, APRIL), true);
-    assert.equal(showSnapshot(feed, new Date("2026-05-11T00:00:00Z")), false);
-    assert.equal(showSnapshot({ ...feed, items: [] }, APRIL), false);
-    assert.equal(showSnapshot({ updatedAt: null, items: [] }, APRIL), false);
-});

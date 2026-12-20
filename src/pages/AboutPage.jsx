@@ -1,8 +1,6 @@
 import { experience, profile, rotationItems } from "../content";
-import FavoriteShows from "../components/FavoriteShows";
-import InRotation from "../components/InRotation";
+import Favorites from "../components/Favorites";
 import ItemLink from "../components/ItemLink";
-import RecentFilms from "../components/RecentFilms";
 
 function AboutPage() {
     return (
@@ -66,11 +64,7 @@ function AboutPage() {
                     </div>
                 </div>
 
-                <InRotation />
-
-                <RecentFilms />
-
-                <FavoriteShows />
+                <Favorites />
 
                 <div className="aboutSnapshotGrid">
                     {profile.snapshot.map((block) => (

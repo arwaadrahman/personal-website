@@ -3042,6 +3042,17 @@ ul.tagRow span {
   margin-top: 0.4rem;
 }
 
+.favoritesLabel {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+}
+
+.favoritesList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .learningStatus {
   display: inline-block;
   padding: 7px 12px;
@@ -3248,11 +3259,6 @@ ul.tagRow span {
 .syncedNote {
   color: var(--muted);
   font-size: 0.85rem;
-}
-
-.filmRating {
-  margin-left: 8px;
-  color: var(--pink-text);
 }
 
 .syncedMeta a {

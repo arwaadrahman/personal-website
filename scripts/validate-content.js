@@ -7,18 +7,16 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { courseworkCategories } from "../src/content/coursework.js";
 import { experience } from "../src/content/experience.js";
+import { entertainment } from "../src/content/entertainment.js";
 import { currentRotation } from "../src/content/interests.js";
 import { independentLearning } from "../src/content/learning.js";
 import { profile } from "../src/content/profile.js";
 import { completedModules, milestones, solvedProblems } from "../src/content/progress.js";
 import { projects } from "../src/content/projects.js";
 import { publicRoutes, SITE_URL, staticRoutes } from "../src/content/routes.js";
-import favoritesFeed from "../src/synced/favorites.json" with { type: "json" };
-import musicFeed from "../src/synced/music.json" with { type: "json" };
 import githubFeed from "../src/synced/github.json" with { type: "json" };
-import letterboxdFeed from "../src/synced/letterboxd.json" with { type: "json" };
 import { syncSources } from "../src/content/sources.js";
-import { feedErrors } from "../src/content/syncedSchema.js";
+import { feedErrors, isSafeText } from "../src/content/syncedSchema.js";
 import { COURSE_STATUSES, LEARNING_STATUSES, PROJECT_STATUSES, TERMS } from "../src/content/statuses.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -33,7 +31,8 @@ export const content = {
     progress: { solvedProblems, completedModules, milestones },
     experience,
     syncSources,
-    synced: { letterboxd: letterboxdFeed, github: githubFeed, favorites: favoritesFeed, music: musicFeed },
+    synced: { github: githubFeed },
+    entertainment,
     staticRoutes,
     siteUrl: SITE_URL,
 };
@@ -338,6 +337,24 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
     });
     if (Array.isArray(input.currentRotation)) {
         unique(input.currentRotation.map((item) => item?.id), "currentRotation.id");
+    }
+
+    // ---- entertainment: a few chosen titles and nothing about them ----
+    const title = (value) => (isSafeText(value, 200) ? null : "must be a short plain title");
+    const titles = (value) =>
+        Array.isArray(value) && value.length <= 3 && value.every((item) => !title(item))
+            ? null
+            : "must list at most three plain titles";
+    const chosen = shape(input.entertainment, "entertainment", {
+        tvShows: titles,
+        currentlyWatching: (value) => (value === null ? null : title(value)),
+        movies: titles,
+        music: titles,
+    });
+    if (chosen) {
+        for (const key of ["tvShows", "movies", "music"]) {
+            if (Array.isArray(input.entertainment[key])) unique(input.entertainment[key], `entertainment.${key}`);
+        }
     }
 
     // ---- synced data ----

@@ -54,10 +54,8 @@ function fixtureContent(files = {}) {
 
             const swapped = {
                 "./projects.js": "projects.js",
-                "../synced/letterboxd.json": "letterboxd.json",
                 "../synced/github.json": "github.json",
-                "../synced/favorites.json": "favorites.json",
-                "../synced/music.json": "music.json",
+                "./entertainment.js": "entertainment.js",
                 ...files,
             }[source];
 

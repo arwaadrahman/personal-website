@@ -1,6 +1,7 @@
 // Negative tests: each case breaks a copy of the real content and expects rejection.
 
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { test } from "node:test";
 
 import { buildLearning } from "../src/content/learningProgress.js";
@@ -158,4 +159,15 @@ test("shows no progress until something is recorded, then counts only records", 
     assert.equal(python.progress, "2 of 25 problems solved");
     assert.deepEqual(python.topics[0].problems.map((p) => p.slug), ["valid-anagram", "two-sum"]);
     assert.equal(python.topics[0].problems[1].url, "https://leetcode.com/problems/two-sum/");
+});
+
+// entertainment
+rejects("a fourth favorite show", (c) => c.entertainment.tvShows.push("Another"), /at most three/);
+rejects("a rating on a favorite", (c) => (c.entertainment.movies = [{ title: "A", rating: 5 }]), /plain titles/);
+rejects("an extra entertainment field", (c) => (c.entertainment.watched = ["A"]), /watched: is not an allowed field/);
+rejects("a repeated favorite", (c) => (c.entertainment.music = ["A", "a"]), /duplicate/);
+
+test("only approved public feeds are kept in src/synced", () => {
+    const files = fs.readdirSync(new URL("../src/synced", import.meta.url)).sort();
+    assert.deepEqual(files, ["README.md", "github.json"]);
 });

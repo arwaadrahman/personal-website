@@ -2,18 +2,14 @@
 // where automatically synced data would be combined with curated content later
 // (see src/synced/README.md).
 
-import favoritesFeed from "../synced/favorites.json" with { type: "json" };
-import musicFeed from "../synced/music.json" with { type: "json" };
 import githubFeed from "../synced/github.json" with { type: "json" };
-import letterboxdFeed from "../synced/letterboxd.json" with { type: "json" };
 import { courseworkCategories } from "./coursework.js";
+import { entertainment } from "./entertainment.js";
 import { experience as experienceRecords } from "./experience.js";
 import { feedState } from "./feedState.js";
 import { currentRotation } from "./interests.js";
 import { independentLearning } from "./learning.js";
 import { buildLearning } from "./learningProgress.js";
-import { MUSIC_PROVIDERS } from "./musicProvider.js";
-import { showSnapshot } from "./musicSnapshot.js";
 import { completedModules, milestones, solvedProblems } from "./progress.js";
 import { profile as profileRecord } from "./profile.js";
 import { projects as projectRecords } from "./projects.js";
@@ -121,12 +117,16 @@ export { syncSources };
 // Synced records, kept apart from the curated content above.
 const synced = (feed) => ({ ...feed, state: feedState(feed) });
 
-export const recentFilms = synced(letterboxdFeed);
 // Filtered again so a repository taken off the allowlist disappears at once.
 export const recentCommits = synced({
     ...githubFeed,
     items: githubFeed.items.filter((item) => syncSources.github.repositories.includes(item.repo)),
 });
-export const favoriteShows = synced(favoritesFeed);
-export const musicProvider = MUSIC_PROVIDERS[syncSources.music.provider];
-export const musicSnapshot = showSnapshot(musicFeed) ? musicFeed : null;
+
+// Entertainment is curated, never synced straight to the page.
+export const favoriteGroups = [
+    { id: "tv", label: "TV shows", titles: entertainment.tvShows },
+    { id: "watching", label: "Currently watching", titles: [entertainment.currentlyWatching].filter(Boolean) },
+    { id: "movies", label: "Movies", titles: entertainment.movies },
+    { id: "music", label: "Music", titles: entertainment.music },
+].filter((group) => group.titles.length);

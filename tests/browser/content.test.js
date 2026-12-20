@@ -196,40 +196,11 @@ describe("rendered content", () => {
         }
     });
 
-    test("an old synced feed is not called stale and renders its text inertly", async () => {
-        await page.goto("/about");
-
-        assert.equal(await page.eval(`document.querySelector("#recent-films").dataset.state`), "ready");
-        assert.doesNotMatch((await texts("#recent-films")).join(""), /out of date|stale/i);
-        assert.deepEqual(await texts("#recent-films li a"), ["<img src=x onerror=alert(1)>"]);
-        assert.equal(await page.eval(`document.querySelectorAll("#recent-films img").length`), 0);
-        assert.equal(
-            await page.eval(`document.querySelector("#recent-films .filmRating").getAttribute("aria-label")`),
-            "Rated 3.5 out of 5"
-        );
-    });
-
     test("a feed that never synced shows an unavailable state", async () => {
         await page.goto("/projects");
 
         assert.equal(await page.eval(`document.querySelector("#recent-development").dataset.state`), "unavailable");
         assert.deepEqual(await texts("#recent-development .syncedNote"), ["Not available right now."]);
-    });
-
-    test("favorites show ranks, ties and optional genres as plain text", async () => {
-        await page.goto("/about");
-
-        assert.deepEqual(await texts("#favorite-shows li > span:first-child"), [
-            "1. Synthetic Show With A Deliberately Long Title For Wrapping",
-            "2. <b>Markup</b>",
-            "2. Tied Show",
-        ]);
-        assert.deepEqual(await texts("#favorite-shows .syncedDetail"), [
-            "Drama, Comedy · My rating 9.5",
-            "My rating 8",
-            "My rating 8",
-        ]);
-        assert.equal(await page.eval(`document.querySelectorAll("#favorite-shows b, #favorite-shows a").length`), 0);
     });
 
     test("a concluded term does not claim completion", async () => {
