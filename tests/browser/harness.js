@@ -66,7 +66,7 @@ function fixtureContent() {
 
 // Serves files, then applies the rewrites in vercel.json. This imitates Vercel's
 // routing; it is not Vercel.
-async function serve(dist) {
+async function serve(dist, api) {
     const { rewrites } = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
 
     const fileFor = (urlPath) => {
@@ -78,6 +78,14 @@ async function serve(dist) {
 
     const server = http.createServer((request, response) => {
         const urlPath = decodeURIComponent(request.url.split("?")[0]);
+
+        // Stands in for the server function; tests set api.reply. Without one the
+        // path falls through to the rewrite, as it does under the dev server.
+        if (urlPath === "/api/spotify-top-artists" && api.reply !== undefined) {
+            response.writeHead(200, { "content-type": "application/json" });
+            response.end(JSON.stringify(api.reply));
+            return;
+        }
         const rewrite = rewrites.find((rule) => new RegExp(`^${rule.source}$`).test(urlPath));
         const file =
             fileFor(urlPath === "/" ? "/index.html" : urlPath) ??
@@ -319,6 +327,7 @@ export const IS_VISIBLE = `(el) => {
 
 // Build, serve and open a page. Call close() when the test file is done.
 export async function startSite({ fixture = false } = {}) {
+    const api = {};
     const work = fs.mkdtempSync(path.join(os.tmpdir(), "site-test-"));
     const dist = path.join(work, "dist");
     let server;
@@ -346,7 +355,7 @@ export async function startSite({ fixture = false } = {}) {
             plugins: fixture ? [fixtureContent()] : [],
             build: { outDir: dist, emptyOutDir: true },
         });
-        server = await serve(dist);
+        server = await serve(dist, api);
         browser = await launchChrome(path.join(work, "profile"));
         connection = await connect(browser.port);
 
@@ -360,7 +369,7 @@ export async function startSite({ fixture = false } = {}) {
         await page.desktop();
         await page.emulate({});
 
-        return { page, origin, close };
+        return { page, origin, close, api };
     } catch (error) {
         await close();
         throw error;
