@@ -187,6 +187,15 @@ describe("rendered content", () => {
         assert.equal(await page.eval(`document.querySelectorAll(".projectFigure").length`), 0);
     });
 
+    // Stays until the owner approves public access to that repository.
+    test("no page links to the Ion OS repository", async () => {
+        for (const route of ["/", "/projects", projectPath("ion-os")]) {
+            await page.goto(route);
+            const hrefs = await page.eval(`[...document.querySelectorAll("a[href]")].map((a) => a.href)`);
+            assert.deepEqual(hrefs.filter((href) => /github\.com\/[^/]+\/ionos/i.test(href)), [], route);
+        }
+    });
+
     test("a concluded term does not claim completion", async () => {
         await page.goto("/coursework");
         const shown = await texts(".course-term-concluded em");

@@ -35,7 +35,6 @@ export const projects = [
             "Ion OS keeps areas, goals, projects, tasks and calendar events in one desktop app whose data lives on the Mac. Cloud services are integrations, not the primary datastore.",
         tools: ["Tauri 2", "Rust", "React", "TypeScript", "Python", "FastAPI", "SQLite", "SQLAlchemy", "Three.js"],
         tileTags: ["macOS", "Local-first", "Rust", "Python"],
-        links: [{ label: "Source code on GitHub", url: "https://github.com/arwaadrahman/ionOS" }],
         features: {
             implemented: [
                 "Local organizer for areas, goals, projects, milestones and tasks, with Trash recovery and a short change history",
