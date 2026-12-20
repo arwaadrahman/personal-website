@@ -194,6 +194,26 @@ describe("accessibility", () => {
         }
     });
 
+    test("wrapped tags and diagram side boxes do not collide or spill out", async () => {
+        for (const width of [390, 1440]) {
+            await page.desktop(width, 800);
+
+            for (const route of ["/projects", "/projects/ion-os", "/projects/personal-website"]) {
+                await page.goto(route);
+                const problems = await page.eval(`(() => {
+                    const tags = [...document.querySelectorAll("ul.tagRow span")].map((el) => el.parentElement.getBoundingClientRect());
+                    const spans = [...document.querySelectorAll("ul.tagRow span")].map((el) => el.getBoundingClientRect());
+                    const uncontained = spans.filter((s, i) => s.top < tags[i].top - 1 || s.bottom > tags[i].bottom + 1).length;
+                    const outside = [...document.querySelectorAll(".archExternal li")]
+                        .filter((el) => el.getBoundingClientRect().left - el.closest(".archRow").getBoundingClientRect().left < 20).length;
+                    return { uncontained, outside };
+                })()`);
+
+                assert.deepEqual(problems, { uncontained: 0, outside: 0 }, `${route} at ${width}px`);
+            }
+        }
+    });
+
     test("About images declare their real size and the layout does not shift", async () => {
         await page.goto("/about");
         await page.eval(`Promise.all([...document.images].map((image) => {
