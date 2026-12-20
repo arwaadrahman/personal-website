@@ -42,7 +42,6 @@ export const projects = [
                 "Native macOS runtime with a menu-bar presence, quick task capture and a single running instance",
                 "A ⌘K command palette that searches destinations and organizer records locally",
                 "Ion Core, a read-only 3D view of how organizer records relate",
-                "A packaged local service that requires authentication on every request",
                 "Google Calendar events from multiple accounts, synced to the Mac and readable offline",
                 "Day, 3 Day, Week, Next 7 Days and Month calendar views, with free gaps shown in Today",
             ],
@@ -55,15 +54,12 @@ export const projects = [
         },
         architecture: {
             summary:
-                "A React interface that can only ask, a Rust core that holds the credentials, a Python service that owns the data rules, and SQLite on the Mac.",
+                "A React interface, a Rust core, a Python service that owns the data rules, and SQLite on the Mac.",
             layers: [
                 {
                     name: "Interface",
                     technology: "React and TypeScript in a Tauri web view",
-                    responsibilities: [
-                        "Workspaces, command palette and Ion Core",
-                        "Receives safe records only: no tokens, ports or credentials",
-                    ],
+                    responsibilities: ["Workspaces, command palette and Ion Core"],
                     link: "Fixed Tauri commands",
                 },
                 {
@@ -71,17 +67,14 @@ export const projects = [
                     technology: "Rust (Tauri 2)",
                     responsibilities: [
                         "Menu bar, windows and service lifecycle",
-                        "Google sign-in, Keychain access and every Google request",
+                        "Google Calendar sign-in and sync requests",
                     ],
-                    link: "Authenticated HTTP on 127.0.0.1",
+                    link: "Local HTTP",
                 },
                 {
                     name: "Local service",
                     technology: "Python and FastAPI, packaged as a sidecar",
-                    responsibilities: [
-                        "Validation, transactions and sync reconciliation",
-                        "Requires a per-launch credential on every request",
-                    ],
+                    responsibilities: ["Validation, transactions and sync reconciliation"],
                     link: "SQLAlchemy Core with Alembic migrations",
                 },
                 {
@@ -91,7 +84,6 @@ export const projects = [
                 },
             ],
             external: [
-                { name: "macOS Keychain", layer: "Native core", detail: "Stores Google refresh tokens" },
                 { name: "Google Calendar", layer: "Native core", detail: "HTTPS, event sync" },
             ],
         },
@@ -107,14 +99,6 @@ export const projects = [
                 heading: "Technical challenges",
                 paragraphs: [],
                 items: [
-                    {
-                        title: "Keeping credentials away from the interface",
-                        text: "The web view never receives Google tokens or the local service's port and credential. Rust runs sign-in with PKCE, keeps refresh tokens in the macOS Keychain and access tokens in memory, and makes every Google request.",
-                    },
-                    {
-                        title: "Authenticating a service that only listens locally",
-                        text: "Listening on 127.0.0.1 does not identify the caller. In the packaged app, Rust generates a 256-bit credential at each launch and passes it to the Python service over standard input, never in arguments or environment variables.",
-                    },
                     {
                         title: "Syncing without losing local data",
                         text: "Each calendar syncs incrementally with its own token. When Google expires a token, Ion runs a full sync and keeps the fields it owns, such as categories. Cached events stay readable offline.",
@@ -132,33 +116,6 @@ export const projects = [
                         text: "The first implementation of calendar writing failed acceptance testing. It was withdrawn and restarted from the accepted read-only baseline instead of being patched.",
                     },
                 ],
-            },
-        ],
-        milestones: [
-            {
-                date: "2026-08-27",
-                title: "Secure local foundation",
-                summary: "Tauri, React and FastAPI shell, then a packaged service with per-launch authentication.",
-            },
-            {
-                date: "2026-08-28",
-                title: "Organizer and Today",
-                summary: "Areas, goals, projects and tasks, daily planning, Home with Ion Core, command search and recovery.",
-            },
-            {
-                date: "2026-08-29",
-                title: "Desktop polish and calendar sync",
-                summary: "Menu bar and quick capture, Phase 1 hardening, and read-only Google Calendar sync.",
-            },
-            {
-                date: "2026-08-30",
-                title: "Calendar interface",
-                summary: "Five calendar views and calendar context in Today (Phase 2B, accepted).",
-            },
-            {
-                date: "2026-09-01",
-                title: "Rebuilding calendar writing",
-                summary: "Phase 2C restarted from the 2B baseline after the first attempt failed acceptance.",
             },
         ],
     },
@@ -220,9 +177,10 @@ export const projects = [
                 "Light and dark themes that remember the visitor's choice",
                 "Unit and browser regression tests",
                 "Deployment on Vercel, with preview builds from a development branch",
+                "Automated collection of my TV favorites into private drafts, published only after I review them",
             ],
             planned: [
-                "Automatic syncing of activity from external services, with credentials kept server-side",
+                "Scheduled collection, switched on only when I choose; nothing is published without my approval",
                 "AI-assisted publishing, where drafts go live only after my approval",
             ],
         },

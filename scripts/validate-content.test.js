@@ -53,7 +53,7 @@ rejects("a related project that does not exist", (c) => (c.courseworkCategories[
 rejects("a hand-written headline on the current-focus snapshot", (c) => (c.profile.snapshot[2].headline = "Old"), /headline: is not an allowed field/);
 rejects("two current-focus projects", (c) => (c.projects[0].currentFocus = true), /current focus \(found 2\)/);
 rejects("an outside service attached to a missing layer", (c) => (project(c).architecture.external[0].layer = "Cloud"), /no layer named "Cloud"/);
-rejects("a milestone with an impossible date", (c) => (project(c).milestones[0].date = "2026-02-30"), /real date/);
+rejects("a milestone with an impossible date", (c) => (c.projects.find((p) => p.milestones).milestones[0].date = "2026-02-30"), /real date/);
 rejects("an unknown field on a case study item", (c) => (project(c).caseStudy[1].items[0].metric = "99%"), /metric: is not an allowed field/);
 rejects("a link to a route that does not exist", (c) => (c.currentRotation[0].href = "/nope"), /not a public route or file/);
 rejects("a missing image file", (c) => (c.currentRotation[0].cover.src = "/current-rotation/nope.jpg"), /file not found/);
