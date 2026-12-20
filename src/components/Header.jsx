@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
 import { profile, projects } from "../content";
 import { projectPath } from "../content/routes";
 
@@ -7,6 +7,15 @@ function Header({ theme, onThemeToggle, onContactOpen }) {
     const [isProjectsOpen, setIsProjectsOpen] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isHeaderHidden, setIsHeaderHidden] = useState(false);
+    const dropdownRef = useRef(null);
+    const dropdownButtonRef = useRef(null);
+    const menuButtonRef = useRef(null);
+    const openedByHover = useRef(false);
+
+    function closeProjects() {
+        openedByHover.current = false;
+        setIsProjectsOpen(false);
+    }
 
     function closeMobileMenu() {
         setIsMobileMenuOpen(false);
@@ -14,9 +23,80 @@ function Header({ theme, onThemeToggle, onContactOpen }) {
     }
 
     function openContactFromMenu() {
-        onContactOpen();
+        // Closing the menu hides this button, so hand focus to the Menu button first.
+        // The dialog records the focused element and returns focus to it on close.
+        menuButtonRef.current.focus();
         closeMobileMenu();
+        onContactOpen();
     }
+
+    function openContact(event) {
+        // Some browsers do not focus a button on click, which would leave the dialog
+        // with nothing to restore focus to.
+        event.currentTarget.focus();
+        onContactOpen();
+    }
+
+    // Hover opens the dropdown for a mouse only. A touch tap or a key press is
+    // handled by the button's click, so one tap cannot open and close it again.
+    function handleDropdownEnter(event) {
+        if (event.pointerType === "mouse") {
+            openedByHover.current = true;
+            setIsProjectsOpen(true);
+        }
+    }
+
+    function handleDropdownLeave(event) {
+        // Never hide a link that currently has keyboard focus.
+        if (event.pointerType === "mouse" && !event.currentTarget.querySelector(":focus-visible")) {
+            closeProjects();
+        }
+    }
+
+    function handleDropdownBlur(event) {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+            closeProjects();
+        }
+    }
+
+    useEffect(() => {
+        if (!isProjectsOpen && !isMobileMenuOpen) {
+            return undefined;
+        }
+
+        function handleKeyDown(event) {
+            if (event.key !== "Escape") {
+                return;
+            }
+
+            if (isProjectsOpen) {
+                if (dropdownRef.current.contains(document.activeElement)) {
+                    dropdownButtonRef.current.focus();
+                }
+                openedByHover.current = false;
+                setIsProjectsOpen(false);
+                return;
+            }
+
+            setIsMobileMenuOpen(false);
+            menuButtonRef.current.focus();
+        }
+
+        function handlePointerDown(event) {
+            if (isProjectsOpen && !dropdownRef.current.contains(event.target)) {
+                openedByHover.current = false;
+                setIsProjectsOpen(false);
+            }
+        }
+
+        document.addEventListener("keydown", handleKeyDown);
+        document.addEventListener("pointerdown", handlePointerDown);
+
+        return () => {
+            document.removeEventListener("keydown", handleKeyDown);
+            document.removeEventListener("pointerdown", handlePointerDown);
+        };
+    }, [isProjectsOpen, isMobileMenuOpen]);
 
     useEffect(() => {
         let lastScrollY = window.scrollY;
@@ -58,48 +138,54 @@ function Header({ theme, onThemeToggle, onContactOpen }) {
                 {profile.name}
             </Link>
 
-            <Link className="mobileHomeButton" to="/" onClick={closeMobileMenu}>
+            <NavLink className="mobileHomeButton" to="/" onClick={closeMobileMenu}>
                 Home
-            </Link>
+            </NavLink>
 
             <nav
+                id="main-navigation"
                 className={`mainNav ${isMobileMenuOpen ? "mobileOpen" : ""}`}
                 aria-label="Main navigation"
             >
-                <Link to="/" onClick={closeMobileMenu}>
+                <NavLink to="/" onClick={closeMobileMenu}>
                     Home
-                </Link>
+                </NavLink>
 
                 <div
+                    ref={dropdownRef}
                     className={`navDropdown ${isProjectsOpen ? "open" : ""}`}
-                    onMouseEnter={() => setIsProjectsOpen(true)}
-                    onMouseLeave={() => setIsProjectsOpen(false)}
+                    onPointerEnter={handleDropdownEnter}
+                    onPointerLeave={handleDropdownLeave}
+                    onBlur={handleDropdownBlur}
                 >
                     <button
+                        ref={dropdownButtonRef}
                         type="button"
                         aria-expanded={isProjectsOpen}
                         aria-controls="project-navigation-menu"
-                        onClick={() => setIsProjectsOpen((current) => !current)}
+                        onClick={() =>
+                            setIsProjectsOpen((current) => openedByHover.current || !current)
+                        }
                     >
-                        Projects ▾
+                        Projects <span aria-hidden="true">▾</span>
                     </button>
 
                     <div className="dropdownMenu" id="project-navigation-menu">
                         {projects.map((project) => (
-                            <Link
+                            <NavLink
                                 key={project.slug}
                                 to={projectPath(project.slug)}
                                 onClick={closeMobileMenu}
                             >
                                 {project.shortTitle}
-                            </Link>
+                            </NavLink>
                         ))}
                     </div>
                 </div>
 
-                <Link to="/coursework" onClick={closeMobileMenu}>
+                <NavLink to="/coursework" onClick={closeMobileMenu}>
                     Coursework
-                </Link>
+                </NavLink>
 
                 <button
                     className="mobileConnectNavButton"
@@ -120,14 +206,16 @@ function Header({ theme, onThemeToggle, onContactOpen }) {
                     ☾
                 </button>
 
-                <button className="actionButton connectButton" type="button" onClick={onContactOpen}>
+                <button className="actionButton connectButton" type="button" onClick={openContact}>
                     Connect
                 </button>
             </div>
 
             <button
+                ref={menuButtonRef}
                 className="mobileMenuButton"
                 type="button"
+                aria-controls="main-navigation"
                 aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
                 aria-expanded={isMobileMenuOpen}
                 onClick={() => setIsMobileMenuOpen((current) => !current)}

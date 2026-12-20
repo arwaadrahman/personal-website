@@ -36,6 +36,10 @@ a {
   --pink-dark: #7d2045;
   --purple: #5943b8;
   --shadow: rgba(21, 23, 34, 0.22);
+  /* Teal for surfaces that carry light text (4.7:1 with #f0e6d6). */
+  --cyan-solid: #1a716a;
+  /* Accent for small pink text; lightened in the dark theme. */
+  --pink-text: var(--pink);
 
   position: relative;
   min-height: 100vh;
@@ -59,6 +63,7 @@ a {
   --pink-dark: #5f1834;
   --purple: #8a74e6;
   --shadow: transparent;
+  --pink-text: #e27aa3;
 
   color: var(--ink);
   background:
@@ -207,7 +212,7 @@ a {
 .mainNav a:hover,
 .navDropdown button:hover {
   transform: translateY(-2px);
-  background: var(--cyan);
+  background: var(--cyan-solid);
   border-color: #151722;
   color: #f0e6d6;
 }
@@ -248,13 +253,13 @@ a {
 
 /* Keep the old hover look */
 .modeButton:hover {
-  background: var(--cyan);
+  background: var(--cyan-solid);
   color: #f0e6d6;
 }
 
 /* New toggle rule: selected when dark mode is on */
 .modeButtonActive {
-  background: var(--cyan);
+  background: var(--cyan-solid);
   color: #f0e6d6;
 }
 
@@ -297,7 +302,6 @@ a {
   box-shadow: none;
 }
 
-.navDropdown:hover .dropdownMenu,
 .navDropdown.open .dropdownMenu {
   opacity: 1;
   visibility: visible;
@@ -598,11 +602,11 @@ a {
   }
 }
 
-.homeTiles:has(.aboutTile:hover) {
+.homeTiles:has(.aboutTile:is(:hover, :focus-within)) {
   grid-template-columns: 1.42fr 0.78fr;
 }
 
-.homeTiles:has(.highlightTile:hover) {
+.homeTiles:has(.highlightTile:is(:hover, :focus-within)) {
   grid-template-columns: 0.82fr 1.35fr;
 }
 
@@ -626,21 +630,21 @@ a {
   box-shadow: none;
 }
 
-.homeTile:hover {
+.homeTile:is(:hover, :focus-within) {
   transform: translateY(-4px) scaleY(1.01);
   box-shadow: 14px 14px 0 var(--shadow);
 }
 
-.themeDark .homeTile:hover {
+.themeDark .homeTile:is(:hover, :focus-within) {
   box-shadow: none;
 }
 
-.aboutTile:hover {
-  background: var(--cyan);
+.aboutTile:is(:hover, :focus-within) {
+  background: var(--cyan-solid);
   color: #f0e6d6;
 }
 
-.highlightTile:hover {
+.highlightTile:is(:hover, :focus-within) {
   background: var(--pink);
   color: #ffffff;
 }
@@ -655,10 +659,10 @@ a {
   color: #ffffff;
 }
 
-.themeDark .highlightTile:hover,
-.themeDark .highlightTile:hover h2,
-.themeDark .highlightTile:hover p,
-.themeDark .highlightTile:hover .tileKicker {
+.themeDark .highlightTile:is(:hover, :focus-within),
+.themeDark .highlightTile:is(:hover, :focus-within) h2,
+.themeDark .highlightTile:is(:hover, :focus-within) p,
+.themeDark .highlightTile:is(:hover, :focus-within) .tileKicker {
   color: #ffffff;
 }
 
@@ -678,14 +682,14 @@ a {
     radial-gradient(circle at 70% 72%, rgba(89, 67, 184, 0.08), transparent 24%);
 }
 
-.aboutTile:hover::before {
+.aboutTile:is(:hover, :focus-within)::before {
   background:
     linear-gradient(118deg, transparent 0%, transparent 42%, rgba(242, 234, 220, 0.44) 42.2%, transparent 45%),
     linear-gradient(104deg, transparent 0%, transparent 74%, rgba(159, 40, 88, 0.58) 74.2%, transparent 76%),
     radial-gradient(circle at 72% 68%, rgba(242, 234, 220, 0.22), transparent 24%);
 }
 
-.highlightTile:hover::before {
+.highlightTile:is(:hover, :focus-within)::before {
   background:
     linear-gradient(118deg, transparent 0%, transparent 42%, rgba(38, 168, 156, 0.52) 42.2%, transparent 45%),
     linear-gradient(104deg, transparent 0%, transparent 74%, rgba(242, 234, 220, 0.45) 74.2%, transparent 76%),
@@ -707,7 +711,7 @@ a {
   transition: transform 0.32s ease;
 }
 
-.aboutTile:hover .aboutIdentity {
+.aboutTile:is(:hover, :focus-within) .aboutIdentity {
   transform: translateY(-310px);
 }
 
@@ -719,7 +723,7 @@ a {
   padding: 10px 14px;
   border: 2px solid #151722;
   border-radius: 6px;
-  background: #26a89c;
+  background: var(--cyan-solid);
   color: #f0e6d6;
   font-size: 0.76rem;
   font-weight: 950;
@@ -732,7 +736,7 @@ a {
   border-color: #f0e6d6;
 }
 
-.aboutTile:hover .aboutMiniLabel {
+.aboutTile:is(:hover, :focus-within) .aboutMiniLabel {
   background: #9f2858;
   color: #f0e6d6;
   border-color: #f0e6d6;
@@ -766,7 +770,7 @@ a {
   color: var(--purple);
 }
 
-.homeTile:hover .tileKicker {
+.homeTile:is(:hover, :focus-within) .tileKicker {
   color: #f0e6d6;
 }
 
@@ -794,12 +798,12 @@ a {
   line-height: 1.55;
 }
 
-.homeTile:hover .tileBaseContent p,
-.aboutTile:hover .aboutMainLink p {
+.homeTile:is(:hover, :focus-within) .tileBaseContent p,
+.aboutTile:is(:hover, :focus-within) .aboutMainLink p {
   color: #ffffff;
 }
 
-.highlightTile:hover .highlightContent p {
+.highlightTile:is(:hover, :focus-within) .highlightContent p {
   color: #ffffff;
 }
 
@@ -817,7 +821,7 @@ a {
     transform 0.28s ease;
 }
 
-.aboutTile:hover .rotationPanel {
+.aboutTile:is(:hover, :focus-within) .rotationPanel {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
@@ -921,8 +925,8 @@ a {
   border-color: #f0e6d6;
 }
 
-.highlightTile:hover .weeklyHighlightLabel {
-  background: #26a89c;
+.highlightTile:is(:hover, :focus-within) .weeklyHighlightLabel {
+  background: var(--cyan-solid);
   color: #f0e6d6;
   border-color: #f0e6d6;
 }
@@ -946,7 +950,7 @@ a {
   border-color: #f0e6d6;
 }
 
-.highlightTile:hover .projectMiniStatus.statusInProgressLabel {
+.highlightTile:is(:hover, :focus-within) .projectMiniStatus.statusInProgressLabel {
   border-color: #f0e6d6;
 }
 
@@ -978,13 +982,13 @@ a {
     transform 0.22s ease;
 }
 
-.highlightTile:hover .highlightReveal {
+.highlightTile:is(:hover, :focus-within) .highlightReveal {
   max-height: 220px;
   opacity: 1;
   transform: translateY(0);
 }
 
-.highlightTile:hover .highlightReveal p {
+.highlightTile:is(:hover, :focus-within) .highlightReveal p {
   color: #ffffff;
 }
 
@@ -995,7 +999,7 @@ a {
   margin-top: 20px;
 }
 
-.homeTiles:has(.aboutTile:hover) .highlightTile .tagRow {
+.homeTiles:has(.aboutTile:is(:hover, :focus-within)) .highlightTile .tagRow {
   opacity: 0;
   transform: translateY(8px);
 }
@@ -1023,9 +1027,9 @@ a {
   border-color: #f0e6d6;
 }
 
-.highlightTile:hover .tagRow span,
-.themeDark .highlightTile:hover .tagRow span {
-  background: #26a89c;
+.highlightTile:is(:hover, :focus-within) .tagRow span,
+.themeDark .highlightTile:is(:hover, :focus-within) .tagRow span {
+  background: var(--cyan-solid);
   color: #f0e6d6;
   border-color: #f0e6d6;
 }
@@ -1059,12 +1063,12 @@ a {
   border-color: #f0e6d6;
 }
 
-.highlightTile:hover .tileCTA,
-.themeDark .highlightTile:hover .tileCTA {
+.highlightTile:is(:hover, :focus-within) .tileCTA,
+.themeDark .highlightTile:is(:hover, :focus-within) .tileCTA {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
-  background: #26a89c;
+  background: var(--cyan-solid);
   color: #f0e6d6;
   border-color: #f0e6d6;
 }
@@ -1470,7 +1474,7 @@ a {
 }
 
 .coursePill strong {
-  color: var(--pink);
+  color: var(--pink-text);
   font-size: 0.9rem;
 }
 
@@ -1595,7 +1599,7 @@ a {
 .aboutSnapshotGrid span {
   display: block;
   margin-bottom: 8px;
-  color: var(--pink);
+  color: var(--pink-text);
   font-size: 0.72rem;
   font-weight: 950;
   letter-spacing: 0.12em;
@@ -1634,7 +1638,7 @@ a {
     color 0.18s ease;
 }
 
-.aboutRotationCard:hover {
+.aboutRotationCard:is(:hover, :focus-visible) {
   transform: translateY(-4px);
   background: var(--pink);
   color: #f0e6d6;
@@ -1644,7 +1648,7 @@ a {
   background: #0b0e17;
 }
 
-.themeDark .aboutRotationCard:hover {
+.themeDark .aboutRotationCard:is(:hover, :focus-visible) {
   background: var(--pink);
   color: #f0e6d6;
 }
@@ -1673,7 +1677,7 @@ a {
     border-radius 0.22s ease;
 }
 
-.aboutRotationCard:hover .coverFrame img {
+.aboutRotationCard:is(:hover, :focus-visible) .coverFrame img {
   width: 100%;
   height: 100%;
   border-radius: 10px;
@@ -1726,7 +1730,7 @@ a {
   border-color: #f0e6d6;
 }
 
-.aboutRotationCard:hover .rotationStatusPill {
+.aboutRotationCard:is(:hover, :focus-visible) .rotationStatusPill {
   transform: scale(1.06);
   color: #ffffff;
   border-color: #f0e6d6;
@@ -1737,7 +1741,7 @@ a {
   border-color: #f0e6d6;
 }
 
-.aboutRotationCard:hover .rotationStatusPill {
+.aboutRotationCard:is(:hover, :focus-visible) .rotationStatusPill {
   transform: scale(1.06);
   color: #ffffff;
   border-color: #f0e6d6;
@@ -1745,13 +1749,13 @@ a {
 
 /* Keeps the in-progress text white even though general card spans are pink */
 .aboutRotationCard .rotationStatusPill,
-.aboutRotationCard:hover .rotationStatusPill {
+.aboutRotationCard:is(:hover, :focus-visible) .rotationStatusPill {
   color: #ffffff;
 }
 
 .aboutRotationCard>div:last-child span {
   display: block;
-  color: var(--pink);
+  color: var(--pink-text);
   font-size: 0.72rem;
   font-weight: 950;
   letter-spacing: 0.12em;
@@ -1765,8 +1769,8 @@ a {
   line-height: 1.25;
 }
 
-.aboutRotationCard:hover>div:last-child span,
-.aboutRotationCard:hover strong {
+.aboutRotationCard:is(:hover, :focus-visible)>div:last-child span,
+.aboutRotationCard:is(:hover, :focus-visible) strong {
   color: #f0e6d6;
 }
 
@@ -1829,8 +1833,8 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .homeTiles:has(.aboutTile:hover),
-  .homeTiles:has(.highlightTile:hover) {
+  .homeTiles:has(.aboutTile:is(:hover, :focus-within)),
+  .homeTiles:has(.highlightTile:is(:hover, :focus-within)) {
     grid-template-columns: 1fr;
   }
 
@@ -1839,7 +1843,7 @@ a {
     min-height: 290px;
   }
 
-  .aboutTile:hover .aboutIdentity {
+  .aboutTile:is(:hover, :focus-within) .aboutIdentity {
     transform: translateY(0);
   }
 
@@ -1955,12 +1959,12 @@ a {
 
   /* But keep it selected when dark mode is actually on */
   .modeButton.modeButtonActive {
-    background: var(--cyan);
+    background: var(--cyan-solid);
     color: #f0e6d6;
   }
 
   .modeButton.modeButtonActive {
-    background: var(--cyan);
+    background: var(--cyan-solid);
     color: #f0e6d6;
   }
 
@@ -2090,14 +2094,14 @@ a {
 
   /* Mobile About tile: inactive/simple, but still keeps About + In rotation */
   .aboutTile,
-  .aboutTile:hover {
+  .aboutTile:is(:hover, :focus-within) {
     background: var(--cream-light);
     color: var(--ink);
     transform: none;
   }
 
   .aboutTile::before,
-  .aboutTile:hover::before {
+  .aboutTile:is(:hover, :focus-within)::before {
     background:
       linear-gradient(118deg, transparent 0%, transparent 42%, rgba(38, 168, 156, 0.2) 42.2%, transparent 45%),
       linear-gradient(104deg, transparent 0%, transparent 74%, rgba(159, 40, 88, 0.18) 74.2%, transparent 76%),
@@ -2112,7 +2116,7 @@ a {
     display: block;
     top: 18px;
     right: 18px;
-    background: #26a89c;
+    background: var(--cyan-solid);
     color: #f0e6d6;
     border-color: #151722;
     font-size: 0.62rem;
@@ -2131,7 +2135,7 @@ a {
   }
 
   .aboutTile .aboutIdentity,
-  .aboutTile:hover .aboutIdentity {
+  .aboutTile:is(:hover, :focus-within) .aboutIdentity {
     transform: none;
   }
 
@@ -2139,11 +2143,11 @@ a {
     display: block;
   }
 
-  .aboutTile:hover .tileKicker {
+  .aboutTile:is(:hover, :focus-within) .tileKicker {
     color: var(--purple);
   }
 
-  .aboutTile:hover .aboutMainLink p {
+  .aboutTile:is(:hover, :focus-within) .aboutMainLink p {
     color: var(--muted);
   }
 
@@ -2180,12 +2184,12 @@ a {
   }
 
   .highlightReveal,
-  .highlightTile:hover .highlightReveal {
+  .highlightTile:is(:hover, :focus-within) .highlightReveal {
     display: none;
   }
 
   .tileCTA,
-  .highlightTile:hover .tileCTA {
+  .highlightTile:is(:hover, :focus-within) .tileCTA {
     display: none;
   }
 
@@ -2385,7 +2389,7 @@ a {
     text-align: center;
   }
 
-  .aboutRotationCard:hover .rotationStatusPill {
+  .aboutRotationCard:is(:hover, :focus-visible) .rotationStatusPill {
     color: #ffffff;
   }
 
@@ -2406,14 +2410,14 @@ a {
 
   @media (max-width: 900px) {
 
-    .aboutTile:hover,
+    .aboutTile:is(:hover, :focus-within),
     .aboutTile:active {
-      background: var(--cyan);
+      background: var(--cyan-solid);
       color: #f0e6d6;
       transform: none;
     }
 
-    .aboutTile:hover::before,
+    .aboutTile:is(:hover, :focus-within)::before,
     .aboutTile:active::before {
       background:
         linear-gradient(118deg,
@@ -2431,32 +2435,32 @@ a {
           transparent 24%);
     }
 
-    .aboutTile:hover .aboutMainLink,
+    .aboutTile:is(:hover, :focus-within) .aboutMainLink,
     .aboutTile:active .aboutMainLink {
       color: #f0e6d6;
     }
 
-    .aboutTile:hover .aboutIdentity,
+    .aboutTile:is(:hover, :focus-within) .aboutIdentity,
     .aboutTile:active .aboutIdentity {
       transform: none;
     }
 
-    .aboutTile:hover .tileKicker,
+    .aboutTile:is(:hover, :focus-within) .tileKicker,
     .aboutTile:active .tileKicker {
       color: #f0e6d6;
     }
 
-    .aboutTile:hover .aboutMainLink h1,
+    .aboutTile:is(:hover, :focus-within) .aboutMainLink h1,
     .aboutTile:active .aboutMainLink h1 {
       color: #f0e6d6;
     }
 
-    .aboutTile:hover .aboutMainLink p,
+    .aboutTile:is(:hover, :focus-within) .aboutMainLink p,
     .aboutTile:active .aboutMainLink p {
       color: #f0e6d6;
     }
 
-    .aboutTile:hover .aboutMiniLabel,
+    .aboutTile:is(:hover, :focus-within) .aboutMiniLabel,
     .aboutTile:active .aboutMiniLabel {
       background: var(--pink);
       color: #f0e6d6;
@@ -2464,14 +2468,14 @@ a {
     }
 
     /* Do not reveal Current Rotation on mobile/tablet hover */
-    .aboutTile:hover .rotationPanel,
+    .aboutTile:is(:hover, :focus-within) .rotationPanel,
     .aboutTile:active .rotationPanel {
       display: none;
       opacity: 0;
       pointer-events: none;
     }
 
-    .aboutTile:hover .rotationGrid,
+    .aboutTile:is(:hover, :focus-within) .rotationGrid,
     .aboutTile:active .rotationGrid {
       display: none;
     }
@@ -2510,4 +2514,114 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+/* ---- Keyboard focus ---- */
+
+.appShell :is(a, button):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* A focused About tile turns teal in both themes, so its rings are light. */
+.appShell .aboutTile a:focus-visible {
+  outline-color: #f0e6d6;
+}
+
+/* This link fills a tile that clips its overflow, so the ring is drawn inside. */
+.appShell .aboutTile .aboutMainLink:focus-visible {
+  outline-offset: -8px;
+  border-radius: 12px;
+}
+
+/* The header hides on scroll; bring it back when the keyboard is inside it. */
+.header.headerHidden:has(:focus-visible) {
+  transform: translateX(-50%);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 900px) {
+  .header.headerHidden:has(:focus-visible) {
+    transform: none;
+  }
+}
+
+/* ---- Stacked and touch layouts (901px and wider) ---- */
+
+/* The header stacks into three rows here (214px to its bottom edge); start page content below it. */
+@media (min-width: 901px) and (max-width: 1080px) {
+  .homePage,
+  .contentPage {
+    padding-top: 238px;
+  }
+}
+
+/* The rotation heading is light for the teal hover state; use the accent while the tile is at rest. */
+@media (min-width: 901px) and (max-width: 1080px), (min-width: 1081px) and (hover: none) {
+  .aboutTile:not(:hover, :focus-within) .rotationPanel .tileKicker {
+    color: var(--purple);
+  }
+}
+
+/* Without hover, content that hover would reveal is simply shown. */
+@media (min-width: 901px) and (hover: none) {
+  .highlightTile .highlightReveal {
+    max-height: 220px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .highlightTile .tileCTA {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+
+@media (min-width: 1081px) and (hover: none) {
+  .aboutTile .aboutIdentity {
+    transform: translateY(-310px);
+  }
+
+  .aboutTile .rotationPanel {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+
+/* ---- Touch and coarse pointers never get the custom cursor ---- */
+
+@media (hover: none), (pointer: coarse) {
+  .cursorDot,
+  .cursorRing {
+    display: none;
+  }
+}
+
+/* ---- Reduced motion ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .appShell::before,
+  .gradientBubble,
+  .softRibbon {
+    animation: none;
+  }
+
+  /* Streaks only read as motion; frozen they would be stray lines. */
+  .shootingStreak {
+    display: none;
+  }
+
+  .appShell *,
+  .appShell *::before,
+  .appShell *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
 }

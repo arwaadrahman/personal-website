@@ -57,7 +57,7 @@ to see whether the remote had moved. That inference was wrong.
 | File | Treatment |
 |---|---|
 | `index.html` | Identical to `origin/main` (title, description, canonical, Open Graph, Twitter tags). |
-| `src/components/ContactModal.jsx` | Identical to `origin/main` (focus trap, initial focus, Escape, focus restore, `aria-labelledby`, close-button label, visible heading). |
+| `src/components/ContactModal.jsx` | Identical to `origin/main` (focus trap, initial focus, Escape, focus restore, `aria-labelledby`, close-button label; the dialog's heading is hidden by CSS but still labels it). |
 | `src/components/Header.jsx` | Identical to `origin/main` (`aria-expanded` / `aria-controls` on Projects, dynamic mobile menu label). |
 | `src/pages/AboutPage.jsx` | Three-way merge of production copy with this branch's router-link change. |
 | `src/pages/ProjectPage.jsx` | Production status copy retained verbatim and attached to the known statuses (see below). |
@@ -76,11 +76,17 @@ runtime behaviour and arrive when this branch is merged with `origin/main`.
   such as an operating-system theme change while the dialog is open, no longer moves
   focus off the control the user was on. `ContactModal.jsx` itself is unmodified.
 
-## Known limitation (not changed here)
+## Changes since this reconciliation (Phase 2)
 
-When the dialog is opened from the mobile menu's Connect button, closing the menu
-hides that button, so focus cannot be restored to it and falls to the page body.
-This exists in production today and is a candidate for the accessibility phase.
+The table above describes the reconciled state at commit `8204b87`. Phase 2 then
+edited several of these files:
+
+- `ContactModal.jsx` now reads contact details from `src/content/profile.js`, so it
+  is no longer identical to `origin/main`.
+- `Header.jsx`, `AboutPage.jsx` and `ProjectPage.jsx` were changed for the content
+  layer and accessibility work. The status copy now lives in `src/content/statuses.js`.
+- The mobile-menu focus limitation that exists in production is fixed on this branch:
+  closing the dialog returns focus to the Menu button.
 
 ## Still unverified
 
