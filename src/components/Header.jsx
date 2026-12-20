@@ -190,6 +190,10 @@ function Header({ theme, onThemeToggle, onContactOpen }) {
                     Coursework
                 </NavLink>
 
+                <NavLink to="/learning" onClick={closeMobileMenu}>
+                    Learning
+                </NavLink>
+
                 <button
                     className="mobileConnectNavButton"
                     type="button"

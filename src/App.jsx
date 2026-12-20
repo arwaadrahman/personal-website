@@ -10,6 +10,7 @@ import ProjectPage from "./pages/ProjectPage";
 import CourseworkPage from "./pages/CourseworkPage";
 import AboutPage from "./pages/AboutPage";
 import ProjectsPage from "./pages/ProjectsPage";
+import LearningPage from "./pages/LearningPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { staticRoutes } from "./content/routes";
 import useTheme from "./hooks/useTheme";
@@ -21,6 +22,7 @@ const STATIC_PAGES = {
   "/projects": <ProjectsPage />,
   "/about": <AboutPage />,
   "/coursework": <CourseworkPage />,
+  "/learning": <LearningPage />,
 };
 
 function App() {

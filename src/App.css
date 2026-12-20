@@ -3041,3 +3041,83 @@ ul.tagRow {
     width: 24px;
   }
 }
+
+/* ---- Learning ---- */
+
+.learningGrid {
+  max-width: 1120px;
+  margin: 22px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.learningCard {
+  width: 100%;
+  margin: 0;
+  padding: 30px;
+}
+
+.learningCard h2 {
+  margin: 14px 0 6px;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.learningCard p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.learningProvider {
+  margin-top: 0;
+  font-weight: 700;
+}
+
+.learningCard dl div {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 2px solid var(--shadow);
+}
+
+.learningCard dt {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pink-text);
+}
+
+.learningCard dd {
+  margin: 0;
+}
+
+.learningStatus {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.learning-planned {
+  border-style: dashed;
+}
+
+@media (max-width: 900px) {
+  .learningGrid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 14px;
+    gap: 14px;
+  }
+
+  .learningCard {
+    padding: 22px;
+  }
+}

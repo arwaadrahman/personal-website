@@ -337,7 +337,7 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
             entry,
             where,
             { id: slug, title: text, statusType: oneOf(Object.keys(LEARNING_STATUSES)) },
-            { provider: text, url: httpsUrl, summary: text }
+            { provider: text, url: httpsUrl, summary: text, focus: text, target: text, period: text }
         );
         if (ok && courseKeys.has(String(entry.title).trim().toLowerCase())) {
             fail(`${where}.title`, `"${entry.title}" is already listed as university coursework`);

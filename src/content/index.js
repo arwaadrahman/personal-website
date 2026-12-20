@@ -4,10 +4,11 @@
 
 import { courseworkCategories } from "./coursework.js";
 import { currentRotation } from "./interests.js";
+import { independentLearning } from "./learning.js";
 import { profile as profileRecord } from "./profile.js";
 import { projects as projectRecords } from "./projects.js";
 import { projectPath } from "./routes.js";
-import { COURSE_STATUSES, PROJECT_STATUSES, TERMS } from "./statuses.js";
+import { COURSE_STATUSES, LEARNING_STATUSES, PROJECT_STATUSES, TERMS } from "./statuses.js";
 
 export const projects = projectRecords.map((project) => ({
     ...project,
@@ -58,6 +59,11 @@ export const academics = courseworkCategories.map((category) => ({
     relatedProjects: category.relatedProjects.map(
         (entry) => entry.label ?? findProject(entry.slug)?.title ?? entry.slug
     ),
+}));
+
+export const learning = independentLearning.map((entry) => ({
+    ...entry,
+    status: LEARNING_STATUSES[entry.statusType]?.label ?? entry.statusType,
 }));
 
 // Terms that have ended, each with the courses recorded against it.

@@ -71,6 +71,10 @@ rejects("a concluded course with no term", (c) => delete c.courseworkCategories[
 rejects("an unknown term", (c) => (course(c).term = "spring-1999"), /term: must be one of/);
 rejects("a learning status borrowed from courses", (c) => (c.independentLearning = [{ id: "a", title: "A", statusType: "term-concluded" }]), /statusType/);
 
+// independent learning
+rejects("a completion percentage on a learning goal", (c) => (c.independentLearning[0].progress = "40%"), /progress: is not an allowed field/);
+rejects("an insecure course link", (c) => (c.independentLearning[0].url = "http://example.com"), /https/);
+
 // privacy and security
 rejects("a grade on a course record", (c) => (course(c).grade = "4.0"), /grade: is not an allowed field/);
 rejects("a phone field on the profile", (c) => (c.profile.phone = "x"), /phone: is not an allowed field/);

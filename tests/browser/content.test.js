@@ -8,6 +8,7 @@ import {
     concludedTerms,
     currentFocusProject,
     featuredProject,
+    learning,
     otherProjects,
     profile,
     projects,
@@ -192,5 +193,15 @@ describe("rendered content", () => {
         assert.equal(shown.length, concludedTerms.flatMap((term) => term.courses).length);
         for (const label of shown) assert.match(label, /Term concluded$/);
         assert.match((await texts(".termArchive")).join(""), /does not indicate a result/);
+    });
+
+    test("the learning page shows goals as planned, with no invented progress", async () => {
+        await page.goto("/learning");
+
+        assert.deepEqual(await texts(".learningCard h2"), learning.map((entry) => entry.title));
+        assert.deepEqual(await texts(".learningStatus"), learning.map((entry) => entry.status));
+        const main = await page.eval(`document.querySelector("main").textContent`);
+        assert.ok(main.includes("25 practice problems"));
+        assert.doesNotMatch(main, /\d+\s*%|certificate/i);
     });
 });

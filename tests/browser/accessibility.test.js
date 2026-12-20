@@ -3,7 +3,7 @@ import { after, before, beforeEach, describe, test } from "node:test";
 
 import { IS_VISIBLE, startSite } from "./harness.js";
 
-const ROUTES = ["/", "/about", "/coursework", "/projects", "/projects/ion-os"];
+const ROUTES = ["/", "/about", "/coursework", "/projects", "/projects/ion-os", "/learning"];
 
 // [label, page, text selector, background selector, element to hover, minimum ratio]
 const CONTRAST = [
@@ -20,6 +20,7 @@ const CONTRAST = [
     ["page button", "/projects/policy-analysis", ".pageButton", ".pageButton"],
     ["architecture technology label", "/projects/ion-os", ".archTech", ".archLayer"],
     ["milestone date", "/projects/ion-os", ".timeline time", ".projectPageInner"],
+    ["learning detail label", "/learning", ".learningCard dt", ".learningCard"],
     ["concluded course code", "/coursework", ".course-term-concluded strong", ".course-term-concluded"],
 ];
 

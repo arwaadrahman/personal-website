@@ -7,6 +7,7 @@ export const staticRoutes = [
     { path: "/projects", priority: "0.9" },
     { path: "/about", priority: "0.9" },
     { path: "/coursework", priority: "0.8" },
+    { path: "/learning", priority: "0.7" },
 ];
 
 export function projectPath(slug) {
