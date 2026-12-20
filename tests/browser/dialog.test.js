@@ -59,6 +59,21 @@ describe("contact dialog", () => {
         assert.deepEqual(links, [`mailto:${email}`, github, linkedin]);
     });
 
+    test("the close button stays clear of the email block on phones", async () => {
+        for (const width of [320, 390]) {
+            await page.touch(width, 700);
+            await page.goto("/");
+            await page.eval(`document.querySelector(".mobileMenuButton").click()`);
+            await page.until(`!!document.querySelector(".mobileConnectNavButton")`);
+            await page.eval(`document.querySelector(".mobileConnectNavButton").click()`);
+            await page.until(`!!document.querySelector("[role=dialog]")`);
+            const gap = await page.eval(
+                `document.querySelector(".emailBlock").getBoundingClientRect().top - document.querySelector(".modalClose").getBoundingClientRect().bottom`
+            );
+            assert.ok(gap >= 6, `${width}px: gap ${gap}`);
+        }
+    });
+
     test("keeps Tab and Shift+Tab inside the dialog", async () => {
         await openFromConnect();
 

@@ -2194,6 +2194,18 @@ a {
     padding: 20px;
   }
 
+  .contactModal .eyebrow {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    margin-bottom: 16px;
+  }
+
+  .modalClose {
+    top: 16px;
+    right: 16px;
+  }
+
   .aboutProfileLayout {
     grid-template-columns: 1fr;
     gap: 18px;
