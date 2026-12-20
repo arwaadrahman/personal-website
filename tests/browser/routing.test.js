@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { after, before, describe, test } from "node:test";
 
-import { profile, projects, rotationItems } from "../../src/content/index.js";
+import { featuredProject, profile, projects, rotationItems } from "../../src/content/index.js";
 import { projectPath, publicRoutes, SITE_URL } from "../../src/content/routes.js";
 import { startSite } from "./harness.js";
 
@@ -73,11 +73,11 @@ describe("routing", () => {
     });
 
     test("internal links navigate without reloading the page", async () => {
-        const internal = rotationItems.find((item) => item.href.startsWith("/projects/"));
+        const internal = { href: projectPath(featuredProject.slug) };
 
         await page.goto("/");
         await page.eval("window.__marker = 1");
-        await clickLink(".rotationButton", internal.href);
+        await clickLink(".highlightTile", internal.href);
         assert.equal(await pathname(), internal.href);
         assert.equal(await page.eval("window.__marker"), 1);
 
@@ -101,14 +101,12 @@ describe("routing", () => {
     });
 
     test("following a link scrolls back to the top", async () => {
-        const internal = rotationItems.find((item) => item.href.startsWith("/projects/"));
-
         await page.goto("/about");
         await page.eval(`window.scrollTo({ top: 400, behavior: "instant" })`);
         await page.sleep(200);
         assert.ok((await page.eval("window.scrollY")) > 0);
 
-        await clickLink(".aboutRotationCard", internal.href);
+        await clickLink(".mainNav a", "/coursework");
         assert.equal(await page.eval("window.scrollY"), 0);
     });
 });

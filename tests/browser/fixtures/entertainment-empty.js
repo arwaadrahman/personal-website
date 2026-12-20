@@ -1,1 +1,1 @@
-export const entertainment = { tvShows: [], currentlyWatching: null, movies: [], music: [] };
+export const entertainment = { artists: [], movies: [], tvShows: [] };

@@ -13,7 +13,6 @@ import { buildLearning } from "./learningProgress.js";
 import { completedModules, milestones, solvedProblems } from "./progress.js";
 import { profile as profileRecord } from "./profile.js";
 import { projects as projectRecords } from "./projects.js";
-import { projectPath } from "./routes.js";
 import { syncSources } from "./sources.js";
 import { COURSE_STATUSES, LEARNING_STATUSES, PROJECT_STATUSES, TERMS } from "./statuses.js";
 import { visibleCourses } from "./terms.js";
@@ -99,16 +98,13 @@ export const rotationItems = currentRotation.map((item) => {
         return { ...item, coverStyle: "image" };
     }
 
-    const project = item.currentFocus ? currentFocusProject : null;
-    const statusType = project?.statusType ?? item.statusType;
-
     return {
         id: item.id,
         label: item.label,
-        value: project?.title ?? item.value,
-        href: project ? projectPath(project.slug) : item.href,
+        value: item.value,
+        href: item.href,
         coverStyle: "status",
-        coverLabel: PROJECT_STATUSES[statusType]?.label ?? statusType,
+        coverLabel: PROJECT_STATUSES[item.statusType]?.label ?? item.statusType,
     };
 });
 
@@ -125,8 +121,7 @@ export const recentCommits = synced({
 
 // Entertainment is curated, never synced straight to the page.
 export const favoriteGroups = [
-    { id: "tv", label: "TV shows", titles: entertainment.tvShows },
-    { id: "watching", label: "Currently watching", titles: [entertainment.currentlyWatching].filter(Boolean) },
+    { id: "artists", label: "Artists", titles: entertainment.artists },
     { id: "movies", label: "Movies", titles: entertainment.movies },
-    { id: "music", label: "Music", titles: entertainment.music },
+    { id: "tv", label: "TV shows", titles: entertainment.tvShows },
 ].filter((group) => group.titles.length);

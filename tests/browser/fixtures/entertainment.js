@@ -1,7 +1,6 @@
 // Synthetic favorites, for tests only.
 export const entertainment = {
-    tvShows: ["Synthetic Show With A Deliberately Long Title For Wrapping", "<b>Markup</b>"],
-    currentlyWatching: "Synthetic Current Show",
+    artists: ["Synthetic Artist"],
     movies: ["Synthetic Movie"],
-    music: ["Synthetic Artist"],
+    tvShows: ["Synthetic Show With A Deliberately Long Title For Wrapping", "<b>Markup</b>"],
 };

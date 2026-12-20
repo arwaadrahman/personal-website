@@ -30,7 +30,7 @@ describe("favorites", () => {
 
     test("shows every filled group as plain text", () =>
         about({ fixture: true }, async (page) => {
-            assert.deepEqual(await texts(page, "#favorites h3"), ["TV shows", "Currently watching", "Movies", "Music"]);
+            assert.deepEqual(await texts(page, "#favorites h3"), ["Artists", "Movies", "TV shows"]);
             assert.ok((await texts(page, ".favoritesList li")).includes("<b>Markup</b>"));
             assert.deepEqual(await texts(page, "#favorites b, #favorites a, #favorites img"), []);
         }));

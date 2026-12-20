@@ -135,10 +135,7 @@ describe("rendered content", () => {
         await page.goto("/about");
         const main = await page.eval(`document.querySelector("main").textContent`);
         assert.ok(main.includes(`Currently building${currentFocusProject.title}`));
-        assert.equal(
-            await page.eval(`document.querySelector('.aboutRotationCard[href="${projectPath("roome")}"] strong')?.textContent`),
-            "RooMe"
-        );
+        assert.deepEqual(await texts(".aboutRotationCard span"), rotationItems.map((item) => item.label));
     });
 
     test("the projects page leads with the showcases and lists the rest", async () => {

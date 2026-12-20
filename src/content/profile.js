@@ -5,7 +5,7 @@ export const profile = {
     name: "Arwaad Rahman",
     photo: { src: "/about/arwaad-profile.jpg", alt: "Arwaad Rahman", width: 436, height: 471 },
     intro: "I'm an Informatics student at the University of Washington, with additional studies in public policy. I am interested in using software, data, and thoughtful design to build tools that make real-world questions easier to understand.",
-    rotationIntro: "A rotating snapshot of what I am reading, listening to, watching, playing, building, and thinking about.",
+    rotationIntro: "A weekly snapshot of what I am listening to, watching and reading.",
     snapshot: [
         {
             id: "academic-direction",

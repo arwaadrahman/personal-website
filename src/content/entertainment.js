@@ -1,10 +1,9 @@
-// The only entertainment data the site publishes: titles and names the owner chose.
-// No ratings, dates, counts or ranks. An empty group is not shown.
-// How to update: docs/publishing.md.
+// Favorites: up to three each of artists, movies and TV shows, as plain titles the
+// owner confirmed. No ratings, dates, counts or ranks. An empty group is not shown.
+// The owner reviews it monthly (docs/publishing.md).
 
 export const entertainment = {
-    tvShows: ["Ted Lasso", "How I met your Mother", "Invincible"], // up to three
-    currentlyWatching: null, // one title, chosen by the owner
-    movies: [], // up to three
-    music: [], // up to three artists, chosen monthly
+    artists: [],
+    movies: [],
+    tvShows: ["Ted Lasso", "How I met your Mother", "Invincible"],
 };

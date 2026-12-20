@@ -1,55 +1,34 @@
-// Current interests ("Current Rotation"). Each item has a stable id so a later
-// automated source can target one slot without touching the others.
+// Current Rotation: one thing being listened to, watched and read. The owner reviews
+// it weekly (docs/publishing.md). Each item has a stable id.
 //
-// Three kinds of item:
+// Two kinds of item are supported:
 //   picture : id, label, value, href, coverLabel, cover { src, width, height }
-//   focus   : id, label, currentFocus: true (name, link and status come from the
-//             project marked currentFocus)
 //   status  : id, label, value, href, statusType
+// An item that is not confirmed is removed, not left to go stale.
 
 export const currentRotation = [
     {
-        id: "reading",
-        label: "On the shelf",
-        value: "Sunrise on the Reaping",
-        href: "https://www.goodreads.com/book/show/214331246.Sunrise_on_the_Reaping",
-        coverLabel: "Book",
-        cover: { src: "/current-rotation/sunrise-on-the-reaping.jpg", width: 640, height: 637 },
-    },
-    {
         id: "listening",
-        label: "In the headphones",
+        label: "Listening",
         value: "The Neighbourhood",
         href: "https://open.spotify.com/artist/77SW9BnxLY8rJ0RciFqkHh",
         coverLabel: "Music",
         cover: { src: "/current-rotation/the-neighbourhood.jpg", width: 900, height: 900 },
     },
     {
-        id: "building",
-        label: "Building",
-        currentFocus: true,
-    },
-    {
         id: "watching",
-        label: "On screen",
+        label: "Watching",
         value: "The Bear",
         href: "https://www.imdb.com/title/tt14452776/",
         coverLabel: "Show",
         cover: { src: "/current-rotation/the-bear.jpg", width: 1000, height: 1000 },
     },
     {
-        id: "playing",
-        label: "Playing",
-        value: "Uncharted: Legacy of Thieves Collection",
-        href: "https://www.playstation.com/en-us/games/uncharted-legacy-of-thieves-collection/",
-        coverLabel: "Game",
-        cover: { src: "/current-rotation/uncharted-4.jpg", width: 1920, height: 1915 },
-    },
-    {
-        id: "hyperfixation",
-        label: "Hyperfixating on",
-        value: "Website UI/UX Work",
-        href: "/about",
-        statusType: "in-progress",
+        id: "reading",
+        label: "Reading",
+        value: "Sunrise on the Reaping",
+        href: "https://www.goodreads.com/book/show/214331246.Sunrise_on_the_Reaping",
+        coverLabel: "Book",
+        cover: { src: "/current-rotation/sunrise-on-the-reaping.jpg", width: 640, height: 637 },
     },
 ];

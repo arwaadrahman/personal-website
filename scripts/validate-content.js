@@ -323,8 +323,6 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
             if (shape(item, where, { id: slug, label: text, value: text, href, coverLabel: text, cover: () => null })) {
                 shape(item.cover, `${where}.cover`, { src: publicFile, width: size, height: size });
             }
-        } else if (item?.currentFocus !== undefined) {
-            shape(item, where, { id: slug, label: text, currentFocus: isTrue });
         } else {
             shape(item, where, {
                 id: slug,
@@ -339,20 +337,19 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
         unique(input.currentRotation.map((item) => item?.id), "currentRotation.id");
     }
 
-    // ---- entertainment: a few chosen titles and nothing about them ----
+    // ---- favorites: a few chosen titles and nothing about them ----
     const title = (value) => (isSafeText(value, 200) ? null : "must be a short plain title");
     const titles = (value) =>
         Array.isArray(value) && value.length <= 3 && value.every((item) => !title(item))
             ? null
             : "must list at most three plain titles";
     const chosen = shape(input.entertainment, "entertainment", {
-        tvShows: titles,
-        currentlyWatching: (value) => (value === null ? null : title(value)),
+        artists: titles,
         movies: titles,
-        music: titles,
+        tvShows: titles,
     });
     if (chosen) {
-        for (const key of ["tvShows", "movies", "music"]) {
+        for (const key of ["artists", "movies", "tvShows"]) {
             if (Array.isArray(input.entertainment[key])) unique(input.entertainment[key], `entertainment.${key}`);
         }
     }

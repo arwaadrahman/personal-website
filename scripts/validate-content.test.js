@@ -50,13 +50,12 @@ rejects("an unknown course status", (c) => (course(c).statusType = "done"), /sta
 
 // cross-references
 rejects("a related project that does not exist", (c) => (c.courseworkCategories[0].relatedProjects = [{ slug: "nope" }]), /no project with slug "nope"/);
-rejects("a hand-written value on the current-focus rotation item", (c) => (c.currentRotation[2].value = "Old project"), /value: is not an allowed field/);
 rejects("a hand-written headline on the current-focus snapshot", (c) => (c.profile.snapshot[2].headline = "Old"), /headline: is not an allowed field/);
 rejects("two current-focus projects", (c) => (c.projects[0].currentFocus = true), /current focus \(found 2\)/);
 rejects("an outside service attached to a missing layer", (c) => (project(c).architecture.external[0].layer = "Cloud"), /no layer named "Cloud"/);
 rejects("a milestone with an impossible date", (c) => (project(c).milestones[0].date = "2026-02-30"), /real date/);
 rejects("an unknown field on a case study item", (c) => (project(c).caseStudy[1].items[0].metric = "99%"), /metric: is not an allowed field/);
-rejects("a link to a route that does not exist", (c) => (c.currentRotation[5].href = "/nope"), /not a public route or file/);
+rejects("a link to a route that does not exist", (c) => (c.currentRotation[0].href = "/nope"), /not a public route or file/);
 rejects("a missing image file", (c) => (c.currentRotation[0].cover.src = "/current-rotation/nope.jpg"), /file not found/);
 
 // structure
@@ -161,11 +160,11 @@ test("shows no progress until something is recorded, then counts only records", 
     assert.equal(python.topics[0].problems[1].url, "https://leetcode.com/problems/two-sum/");
 });
 
-// entertainment
+// favorites
 rejects("a fourth favorite show", (c) => c.entertainment.tvShows.push("Another"), /at most three/);
 rejects("a rating on a favorite", (c) => (c.entertainment.movies = [{ title: "A", rating: 5 }]), /plain titles/);
 rejects("an extra entertainment field", (c) => (c.entertainment.watched = ["A"]), /watched: is not an allowed field/);
-rejects("a repeated favorite", (c) => (c.entertainment.music = ["A", "a"]), /duplicate/);
+rejects("a repeated favorite", (c) => (c.entertainment.artists = ["A", "a"]), /duplicate/);
 
 test("only approved public feeds are kept in src/synced", () => {
     const files = fs.readdirSync(new URL("../src/synced", import.meta.url)).sort();
