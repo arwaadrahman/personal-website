@@ -3,7 +3,17 @@
 import assert from "node:assert/strict";
 import { after, before, describe, test } from "node:test";
 
-import { academics, featuredProject, profile, projects, rotationItems } from "../../src/content/index.js";
+import {
+    academics,
+    concludedTerms,
+    currentFocusProject,
+    featuredProject,
+    otherProjects,
+    profile,
+    projects,
+    rotationItems,
+    showcaseProjects,
+} from "../../src/content/index.js";
 import { projectPath } from "../../src/content/routes.js";
 import { PROJECT_STATUSES } from "../../src/content/statuses.js";
 import { projectStatusStyle } from "../../src/components/projectStatusStyle.js";
@@ -25,6 +35,10 @@ describe("rendered content", () => {
             frame: document.querySelector(".projectFrame").className,
             status: document.querySelector(".projectStatusBanner span").textContent,
             headings: [...document.querySelectorAll(".pageSection h2")].map((h) => h.textContent),
+            jumps: [...document.querySelectorAll(".jumpList a")].map((a) => a.getAttribute("href")),
+            ids: [...document.querySelectorAll("section.pageSection")].map((s) => "#" + s.id),
+            implemented: [...document.querySelectorAll(".feature-implemented li")].map((li) => li.textContent),
+            planned: [...document.querySelectorAll(".feature-planned li")].map((li) => li.textContent),
             text: document.querySelector("main").textContent,
         })`);
     };
@@ -71,7 +85,7 @@ describe("rendered content", () => {
     test("each project page shows its record, status style and status note", async () => {
         for (const project of projects) {
             const view = await projectView(project.slug);
-            const note = PROJECT_STATUSES[project.statusType].note;
+            const note = project.statusNote;
 
             assert.ok(view.text.includes(project.details), project.slug);
             assert.equal(view.status, project.status, project.slug);
@@ -95,7 +109,8 @@ describe("rendered content", () => {
     test("optional project fields render", async () => {
         const view = await projectView(fixtureProject.slug);
 
-        assert.deepEqual(view.headings, ["Implemented", "Planned", "Screenshots and diagrams", "Problem", "Development journal"]);
+        assert.deepEqual(view.headings, ["Problem", "Features", "Development journal", "Screenshots and diagrams"]);
+        assert.deepEqual([view.implemented, view.planned], [["Built thing"], ["Later thing"]]);
         assert.equal(await page.eval(`document.querySelector(".projectFigure img").alt`), "Fixture shot");
         assert.equal(await page.eval(`document.querySelector("time").dateTime`), "2026-01-02");
     });
@@ -109,5 +124,73 @@ describe("rendered content", () => {
         assert.deepEqual(link, ["_blank", "noreferrer"]);
         assert.ok(view.text.includes("<img src=x onerror=alert(1)>"));
         assert.equal(await page.eval(`document.querySelectorAll('.pageSection img[src="x"]').length`), 0);
+    });
+
+    test("Ion OS is the flagship and RooMe the current focus", async () => {
+        assert.equal(featuredProject.slug, "ion-os");
+        assert.equal(currentFocusProject.slug, "roome");
+
+        await page.goto("/about");
+        const main = await page.eval(`document.querySelector("main").textContent`);
+        assert.ok(main.includes(`Currently building${currentFocusProject.title}`));
+        assert.equal(
+            await page.eval(`document.querySelector('.aboutRotationCard[href="${projectPath("roome")}"] strong')?.textContent`),
+            "RooMe"
+        );
+    });
+
+    test("the projects page leads with the showcases and lists the rest", async () => {
+        await page.goto("/projects");
+
+        assert.deepEqual(await texts(".showcaseCard h2"), showcaseProjects.map((p) => p.title));
+        // The test build adds the fixture record to the smaller projects.
+        assert.deepEqual(await texts(".moreProjects strong"), [...otherProjects, fixtureProject].map((p) => p.title));
+        assert.deepEqual(await texts(".showcaseFlagship h2"), [featuredProject.title]);
+        assert.equal(
+            await page.eval(`document.querySelectorAll(".stackStrip li").length`),
+            featuredProject.architecture.layers.length
+        );
+    });
+
+    test("showcase pages keep implemented and planned features apart", async () => {
+        for (const project of showcaseProjects) {
+            const view = await projectView(project.slug);
+
+            assert.deepEqual(view.implemented, project.features.implemented ?? [], project.slug);
+            assert.deepEqual(view.planned, project.features.planned ?? [], project.slug);
+            assert.deepEqual(view.jumps, view.jumps.length ? view.ids : [], project.slug);
+        }
+
+        const roome = await projectView("roome");
+        assert.deepEqual(roome.implemented, []);
+    });
+
+    test("Ion OS shows its architecture, challenges and dated milestones", async () => {
+        const view = await projectView("ion-os");
+
+        assert.ok(view.jumps.includes("#system-architecture"));
+        assert.deepEqual(
+            await texts(".archLayer strong"),
+            featuredProject.architecture.layers.map((layer) => layer.name)
+        );
+        assert.deepEqual(
+            await texts(".archExternal strong"),
+            featuredProject.architecture.external.map((item) => item.name)
+        );
+        assert.equal(
+            await page.eval(`document.querySelectorAll(".timeline time").length`),
+            featuredProject.milestones.length
+        );
+        // No screenshots exist yet, so there is no empty media section.
+        assert.equal(await page.eval(`document.querySelectorAll(".projectFigure").length`), 0);
+    });
+
+    test("a concluded term does not claim completion", async () => {
+        await page.goto("/coursework");
+        const shown = await texts(".course-term-concluded em");
+
+        assert.equal(shown.length, concludedTerms.flatMap((term) => term.courses).length);
+        for (const label of shown) assert.match(label, /Term concluded$/);
+        assert.match((await texts(".termArchive")).join(""), /does not indicate a result/);
     });
 });

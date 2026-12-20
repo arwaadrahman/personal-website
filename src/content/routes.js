@@ -4,6 +4,7 @@ export const SITE_URL = "https://arwaadrahman.com";
 
 export const staticRoutes = [
     { path: "/", priority: "1.0" },
+    { path: "/projects", priority: "0.9" },
     { path: "/about", priority: "0.9" },
     { path: "/coursework", priority: "0.8" },
 ];

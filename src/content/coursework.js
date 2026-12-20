@@ -25,7 +25,7 @@ export const courseworkCategories = [
             { code: "INFO 300", name: "Research Methods", statusType: "planned" },
             { code: "INFO 330", name: "Databases and Data Modeling", statusType: "planned" },
         ],
-        relatedProjects: [{ label: "Personal Portfolio Website" }, { slug: "solitaire" }],
+        relatedProjects: [{ slug: "personal-website" }, { slug: "solitaire" }],
     },
     {
         slug: "public-policy",

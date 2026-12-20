@@ -4,17 +4,20 @@
 
 import { courseworkCategories } from "./coursework.js";
 import { currentRotation } from "./interests.js";
-import { profile } from "./profile.js";
+import { profile as profileRecord } from "./profile.js";
 import { projects as projectRecords } from "./projects.js";
 import { projectPath } from "./routes.js";
 import { COURSE_STATUSES, PROJECT_STATUSES, TERMS } from "./statuses.js";
 
-export { profile };
-
 export const projects = projectRecords.map((project) => ({
     ...project,
     status: PROJECT_STATUSES[project.statusType]?.label ?? project.statusType,
-    statusNote: PROJECT_STATUSES[project.statusType]?.note ?? null,
+    // The generic note is for projects with nothing more specific to say.
+    statusNote:
+        project.features || project.caseStudy
+            ? null
+            : (PROJECT_STATUSES[project.statusType]?.note ?? null),
+    highlight: project.featured ? "Flagship" : project.currentFocus ? "Current focus" : null,
 }));
 
 export function findProject(slug) {
@@ -22,6 +25,27 @@ export function findProject(slug) {
 }
 
 export const featuredProject = projects.find((project) => project.featured) ?? projects[0];
+
+export const currentFocusProject =
+    projects.find((project) => project.currentFocus) ?? featuredProject;
+
+export const showcaseProjects = projects.filter((project) => project.showcase);
+
+export const otherProjects = projects.filter((project) => !project.showcase);
+
+export const profile = {
+    ...profileRecord,
+    snapshot: profileRecord.snapshot.map((block) =>
+        block.currentFocus
+            ? {
+                  id: block.id,
+                  label: block.label,
+                  headline: currentFocusProject.title,
+                  body: currentFocusProject.summary,
+              }
+            : block
+    ),
+};
 
 export const academics = courseworkCategories.map((category) => ({
     ...category,
@@ -52,7 +76,7 @@ export const rotationItems = currentRotation.map((item) => {
         return { ...item, coverStyle: "image" };
     }
 
-    const project = item.projectSlug ? findProject(item.projectSlug) : null;
+    const project = item.currentFocus ? currentFocusProject : null;
     const statusType = project?.statusType ?? item.statusType;
 
     return {

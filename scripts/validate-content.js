@@ -41,6 +41,8 @@ const SENSITIVE = [
 const isText = (value) => typeof value === "string" && value.trim() !== "";
 const text = (value) => (isText(value) ? null : "must be a non-empty string");
 const flag = (value) => (typeof value === "boolean" ? null : "must be true or false");
+const isTrue = (value) => (value === true ? null : "must be true");
+const record = () => null; // shape is checked separately
 const slug = (value) => (isText(value) && SLUG.test(value) ? null : "must be a lowercase-hyphen slug");
 const size = (value) => (Number.isInteger(value) && value > 0 ? null : "must be a positive integer");
 const list = (value) => (Array.isArray(value) ? null : "must be an array");
@@ -157,7 +159,9 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
     if (profileOk) {
         shape(input.profile.photo, "profile.photo", { src: publicFile, alt: text, width: size, height: size });
         each(input.profile.snapshot, "profile.snapshot", (item, where) =>
-            shape(item, where, { id: slug, label: text, headline: text, body: text })
+            item?.currentFocus !== undefined
+                ? shape(item, where, { id: slug, label: text, currentFocus: isTrue })
+                : shape(item, where, { id: slug, label: text, headline: text, body: text })
         );
         unique((input.profile.snapshot ?? []).map?.((item) => item?.id) ?? [], "profile.snapshot.id");
         shape(input.profile.contact, "profile.contact", {
@@ -182,7 +186,20 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
                 details: text,
                 tools: (value) => textList(value) ?? (value.length ? null : "must not be empty"),
             },
-            { featured: flag, tileTags: textList, features: () => null, links: list, media: list, caseStudy: list, journal: list }
+            {
+                featured: flag,
+                currentFocus: flag,
+                showcase: flag,
+                stage: text,
+                tileTags: textList,
+                features: record,
+                architecture: record,
+                links: list,
+                media: list,
+                caseStudy: list,
+                milestones: list,
+                journal: list,
+            }
         );
         if (!ok) return;
 
@@ -195,6 +212,32 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
                 );
             }
         }
+        if (project.architecture !== undefined) {
+            const at = `${where}.architecture`;
+            const ok = shape(project.architecture, at, { summary: text, layers: list }, { external: list });
+            if (ok) {
+                each(project.architecture.layers, `${at}.layers`, (layer, layerAt) =>
+                    shape(layer, layerAt, { name: text, technology: text, responsibilities: textList }, { link: text })
+                );
+                const names = (Array.isArray(project.architecture.layers) ? project.architecture.layers : [])
+                    .map((layer) => layer?.name);
+                unique(names, `${at}.layers.name`);
+                if (project.architecture.external !== undefined) {
+                    each(project.architecture.external, `${at}.external`, (item, itemAt) =>
+                        shape(item, itemAt, {
+                            name: text,
+                            layer: (value) => (names.includes(value) ? null : `no layer named "${value}"`),
+                            detail: text,
+                        })
+                    );
+                }
+            }
+        }
+        if (project.milestones !== undefined) {
+            each(project.milestones, `${where}.milestones`, (entry, at) =>
+                shape(entry, at, { date: day, title: text, summary: text })
+            );
+        }
         if (project.links !== undefined) {
             each(project.links, `${where}.links`, (link, at) => shape(link, at, { label: text, url: href }));
         }
@@ -204,9 +247,14 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
             );
         }
         if (project.caseStudy !== undefined) {
-            each(project.caseStudy, `${where}.caseStudy`, (block, at) =>
-                shape(block, at, { heading: text, paragraphs: textList }, { bullets: textList })
-            );
+            each(project.caseStudy, `${where}.caseStudy`, (block, at) => {
+                const ok = shape(block, at, { heading: text, paragraphs: textList }, { bullets: textList, items: list });
+                if (ok && block.items !== undefined) {
+                    each(block.items, `${at}.items`, (item, itemAt) =>
+                        shape(item, itemAt, { title: text, text })
+                    );
+                }
+            });
         }
         if (project.journal !== undefined) {
             each(project.journal, `${where}.journal`, (entry, at) =>
@@ -218,6 +266,8 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
     unique(projectList.map((project) => project?.title), "projects.title");
     const featured = projectList.filter((project) => project?.featured === true).length;
     if (featured !== 1) fail("projects", `exactly one project must be featured (found ${featured})`);
+    const focus = projectList.filter((project) => project?.currentFocus === true).length;
+    if (focus !== 1) fail("projects", `exactly one project must be the current focus (found ${focus})`);
 
     // ---- coursework ----
     const courses = [];
@@ -262,12 +312,8 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
             if (shape(item, where, { id: slug, label: text, value: text, href, coverLabel: text, cover: () => null })) {
                 shape(item.cover, `${where}.cover`, { src: publicFile, width: size, height: size });
             }
-        } else if (item?.projectSlug !== undefined) {
-            shape(item, where, {
-                id: slug,
-                label: text,
-                projectSlug: (value) => (projectSlugs.has(value) ? null : `no project with slug "${value}"`),
-            });
+        } else if (item?.currentFocus !== undefined) {
+            shape(item, where, { id: slug, label: text, currentFocus: isTrue });
         } else {
             shape(item, where, {
                 id: slug,

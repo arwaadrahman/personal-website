@@ -3,7 +3,8 @@
 //
 // Three kinds of item:
 //   picture : id, label, value, href, coverLabel, cover { src, width, height }
-//   project : id, label, projectSlug        (name, link and status come from the project)
+//   focus   : id, label, currentFocus: true (name, link and status come from the
+//             project marked currentFocus)
 //   status  : id, label, value, href, statusType
 
 export const currentRotation = [
@@ -26,7 +27,7 @@ export const currentRotation = [
     {
         id: "building",
         label: "Building",
-        projectSlug: "history-timeline",
+        currentFocus: true,
     },
     {
         id: "watching",

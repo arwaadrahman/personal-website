@@ -2654,3 +2654,390 @@ a {
   color: var(--muted);
   line-height: 1.65;
 }
+
+/* ---- Tag lists marked up as lists ---- */
+
+ul.tagRow {
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- Project pages ---- */
+
+.projectStatusBanner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.stagePill {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.jumpList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.jumpList a {
+  padding: 7px 13px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.jumpList a:hover {
+  background: var(--cyan-solid);
+  color: #f0e6d6;
+}
+
+.projectPageInner .pageSection {
+  scroll-margin-top: 110px;
+}
+
+.pageSection h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.challengeGrid,
+.featureColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.challengeGrid > div,
+.featureColumn {
+  padding: 18px;
+  border: 2px solid currentColor;
+  border-radius: 12px;
+}
+
+.challengeGrid p {
+  margin: 0;
+}
+
+.featureColumns:has(> :only-child) {
+  grid-template-columns: 1fr;
+}
+
+.feature-implemented {
+  border-top: 8px solid var(--cyan);
+}
+
+.feature-planned {
+  border-style: dashed;
+}
+
+.sectionNote {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.timeline {
+  margin: 0;
+  padding: 0 0 0 22px;
+  border-left: 3px solid var(--cyan);
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+  padding-bottom: 18px;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: 4px;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: var(--cyan);
+}
+
+.timeline time {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--pink-text);
+}
+
+.timeline p {
+  margin: 0;
+}
+
+/* ---- Architecture diagram ---- */
+
+.archDiagram {
+  margin: 0;
+}
+
+.archLayers,
+.archLayers ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.archRow {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  column-gap: 26px;
+}
+
+.archLayer {
+  grid-column: 1;
+  padding: 16px 18px;
+  border: 2px solid currentColor;
+  border-radius: 12px;
+  background: var(--cream);
+}
+
+.archLayer strong,
+.archExternal strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.archTech {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--pink-text);
+}
+
+.archLayers .archLayer ul {
+  padding-left: 18px;
+  list-style: disc;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.archExternal {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  gap: 10px;
+  align-content: center;
+}
+
+.archExternal li {
+  position: relative;
+  padding: 10px 12px;
+  border: 2px dashed currentColor;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+/* Connector from an outside service to its layer. */
+.archExternal li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 28px;
+  border-top: 2px dashed currentColor;
+}
+
+.archLink {
+  grid-column: 1;
+  position: relative;
+  margin: 0;
+  padding: 9px 0 9px 34px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.archLink::before {
+  content: "↓";
+  position: absolute;
+  left: 12px;
+  font-size: 1.1rem;
+}
+
+.archDiagram figcaption {
+  margin-top: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ---- Projects overview ---- */
+
+.showcaseGrid {
+  max-width: 1120px;
+  margin: 22px auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.showcaseCard {
+  width: 100%;
+  margin: 0;
+  padding: 30px;
+}
+
+.showcaseCard h2 {
+  margin: 0 0 10px;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+.showcaseSummary {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.showcaseFlagship {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 32px;
+  border-top: 10px solid var(--cyan);
+}
+
+.showcaseFlagship h2 {
+  font-size: clamp(3rem, 7vw, 5.6rem);
+}
+
+.cardStatus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 16px;
+}
+
+.cardStatus > span:first-child {
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.showcaseAside h3 {
+  margin: 18px 0 8px;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pink-text);
+}
+
+.stackStrip {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.stackStrip li {
+  padding: 9px 13px;
+  border: 2px solid currentColor;
+  border-radius: 9px;
+  background: var(--cream);
+}
+
+.stackStrip strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.stackStrip span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.moreProjects h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  letter-spacing: -0.04em;
+}
+
+.moreProjects ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.moreProjects li + li {
+  border-top: 2px solid var(--shadow);
+}
+
+.moreProjects a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 14px;
+  padding: 14px 4px;
+}
+
+.moreProjects a:hover strong {
+  text-decoration: underline;
+}
+
+.moreProjects a > span:last-child {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.moreStatus {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 900px) {
+  .showcaseGrid,
+  .showcaseFlagship,
+  .challengeGrid,
+  .featureColumns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .showcaseGrid {
+    margin: 14px auto;
+    gap: 14px;
+  }
+
+  .showcaseCard {
+    padding: 22px;
+  }
+
+  .archRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .archExternal {
+    grid-column: 1;
+    grid-row: auto;
+    margin: 8px 0 0 24px;
+  }
+
+  .archExternal li::before {
+    width: 24px;
+  }
+}

@@ -9,6 +9,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import ProjectPage from "./pages/ProjectPage";
 import CourseworkPage from "./pages/CourseworkPage";
 import AboutPage from "./pages/AboutPage";
+import ProjectsPage from "./pages/ProjectsPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { staticRoutes } from "./content/routes";
 import useTheme from "./hooks/useTheme";
@@ -17,6 +18,7 @@ import "./App.css";
 // One entry per path in content/routes.js, which also feeds sitemap.xml.
 const STATIC_PAGES = {
   "/": <HomeDashboard />,
+  "/projects": <ProjectsPage />,
   "/about": <AboutPage />,
   "/coursework": <CourseworkPage />,
 };

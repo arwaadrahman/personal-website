@@ -3,7 +3,7 @@ import { after, before, beforeEach, describe, test } from "node:test";
 
 import { IS_VISIBLE, startSite } from "./harness.js";
 
-const ROUTES = ["/", "/about", "/coursework", "/projects/policy-analysis"];
+const ROUTES = ["/", "/about", "/coursework", "/projects", "/projects/ion-os"];
 
 // [label, page, text selector, background selector, element to hover, minimum ratio]
 const CONTRAST = [
@@ -18,6 +18,9 @@ const CONTRAST = [
     ["snapshot label", "/about", ".aboutSnapshotGrid span", ".aboutSnapshotGrid div"],
     ["rotation card label", "/about", ".aboutRotationCard > div:last-child span", ".aboutRotationCard"],
     ["page button", "/projects/policy-analysis", ".pageButton", ".pageButton"],
+    ["architecture technology label", "/projects/ion-os", ".archTech", ".archLayer"],
+    ["milestone date", "/projects/ion-os", ".timeline time", ".projectPageInner"],
+    ["concluded course code", "/coursework", ".course-term-concluded strong", ".course-term-concluded"],
 ];
 
 describe("accessibility", () => {
@@ -48,7 +51,7 @@ describe("accessibility", () => {
                 await page.goto(route);
                 const seen = new Set();
 
-                for (let i = 0; i < 40; i++) {
+                for (let i = 0; i < 60; i++) {
                     await page.key("Tab");
                     const stop = await page.eval(`(() => {
                         const el = document.activeElement;

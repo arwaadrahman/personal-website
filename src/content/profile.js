@@ -22,8 +22,8 @@ export const profile = {
         {
             id: "currently-building",
             label: "Currently building",
-            headline: "Project-based software and data work",
-            body: "I am developing projects that strengthen my engineering skills while connecting software, analysis, visual storytelling, and policy.",
+            // Headline and body come from the project marked currentFocus.
+            currentFocus: true,
         },
         {
             id: "currently-learning",

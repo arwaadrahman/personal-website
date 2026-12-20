@@ -66,7 +66,7 @@ function HomeDashboard() {
                         {featuredProject.status}
                     </div>
                     <div className="highlightLabel weeklyHighlightLabel">
-                        Highlight of the week
+                        Flagship project
                     </div>
 
                     <div className="tileBaseContent highlightContent">
