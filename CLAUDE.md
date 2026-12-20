@@ -17,6 +17,18 @@
 - Fetch relevant remote Git references before making assumptions about production or repository history.
 - Never merge to main or deploy to production without explicit authorization.
 
+## Git workflow
+
+- Create small, meaningful commits after completing and validating coherent units of work.
+- Use descriptive Conventional Commit messages.
+- Keep unrelated changes in separate commits.
+- Inspect staged changes before committing.
+- Never commit credentials, private data, generated build artifacts or backup files.
+- Push validated milestones to the designated development branch when authorized.
+- Never merge into main or deploy to production without explicit owner approval.
+- Never fabricate contributions, backdate commits or make meaningless commits solely to increase contribution counts.
+- Report commit hashes and summaries after every implementation phase.
+
 ## Project identity and execution guard
 
 The owner operates multiple Claude Code instances simultaneously, including instances for Personal Website, RooMe, Ion OS and potentially other projects. Prompts intended for another project may accidentally be pasted into this session.
