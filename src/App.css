@@ -3014,6 +3014,34 @@ ul.tagRow span {
   margin: 0;
 }
 
+.learningCard h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.learningList {
+  padding-left: 1.2rem;
+}
+
+.learningList li {
+  margin-bottom: 0.4rem;
+}
+
+.learningList a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.learningCard .learningProgress {
+  font-weight: 700;
+}
+
+.learningProgress progress {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+}
+
 .learningStatus {
   display: inline-block;
   padding: 7px 12px;

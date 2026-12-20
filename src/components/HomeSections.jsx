@@ -38,6 +38,7 @@ function HomeSections() {
                         <li key={entry.id}>
                             <span className="homeSectionKicker">{entry.status}</span>
                             <h3>{entry.title}</h3>
+                            {entry.progress && <p>{entry.progress}</p>}
                         </li>
                     ))}
                 </ul>

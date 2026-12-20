@@ -1,3 +1,4 @@
+import LearningDetail from "../components/LearningDetail";
 import { learning } from "../content";
 
 const DETAILS = [
@@ -41,9 +42,24 @@ function LearningPage() {
                             ))}
                         </dl>
 
+                        {entry.progress && (
+                            <p className="learningProgress">
+                                {entry.progress}
+                                {entry.solved > 0 && (
+                                    <progress
+                                        max={entry.problemTarget}
+                                        value={entry.solved}
+                                        aria-label={entry.progress}
+                                    />
+                                )}
+                            </p>
+                        )}
+
+                        <LearningDetail goal={entry} />
+
                         {entry.url && (
                             <a className="pageButton" href={entry.url} target="_blank" rel="noreferrer">
-                                Course page
+                                {entry.urlLabel ?? "Course page"}
                             </a>
                         )}
                     </article>
