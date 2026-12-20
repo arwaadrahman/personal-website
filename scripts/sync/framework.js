@@ -16,6 +16,7 @@ export async function fetchText(
         maxBytes = 2_000_000,
         accept = "*/*",
         allowNotFound = false,
+        readStatuses = [],
         method = "GET",
         headers = {},
         body: payload,
@@ -40,7 +41,7 @@ export async function fetchText(
             (response.status === 403 && response.headers.get("x-ratelimit-remaining") === "0");
 
         if (limited) throw new SyncError("rate limited; try again later");
-        if (!response.ok) throw new SyncError(`HTTP ${response.status}`);
+        if (!response.ok && !readStatuses.includes(response.status)) throw new SyncError(`HTTP ${response.status}`);
 
         const chunks = [];
         let size = 0;
@@ -79,15 +80,29 @@ export async function runSource(
     const result = { source: source.name, warnings: [] };
 
     // A source that was never set up is not a failure.
-    if (source.configured && !source.configured(env)) return { ...result, status: "not configured" };
+    if (source.configured && !source.configured(env, config)) return { ...result, status: "not configured" };
+
+    // A source may forbid writing while still allowing a dry run.
+    const blocked = !dryRun && source.blocked?.(config);
+    if (blocked) return { ...result, status: blocked };
 
     try {
         const previous = readFeed(file, source.name, config);
+        // A monthly source is left alone, unasked, once it has this month's records.
+        const month = (value) => new Date(value).toISOString().slice(0, 7);
+        if (source.monthly && previous?.items.length && month(previous.updatedAt) === month(now)) {
+            return { ...result, status: "not due", count: previous.items.length };
+        }
+
         const { items, warnings = [], mayEmpty = false } = await source.collect({ config, fetchImpl, now, env });
         result.warnings = warnings;
         result.count = items.length;
 
-        if (previous?.updatedAt && JSON.stringify(previous.items) === JSON.stringify(items)) {
+        // A new month restamps a monthly source even if the ranking is the same,
+        // because the date is part of what it says. An empty answer with nothing to
+        // replace is not written, so the source stays due.
+        const same = JSON.stringify(previous?.items ?? []) === JSON.stringify(items);
+        if (source.monthly ? same && !items.length : same && previous?.updatedAt) {
             return { ...result, status: "unchanged" };
         }
 

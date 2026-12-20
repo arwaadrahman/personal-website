@@ -7,7 +7,7 @@ export function buildReport(previous, results, now = new Date()) {
     const report = { ...previous };
 
     for (const { source, status, error } of results) {
-        const succeeded = status !== "failed" && status !== "not configured";
+        const succeeded = ["updated", "unchanged", "would update"].includes(status);
 
         report[source] = {
             lastAttempt: now.toISOString(),

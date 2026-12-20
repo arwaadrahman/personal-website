@@ -1,6 +1,8 @@
 // The public-field allowlist for src/synced/*.json. The sync job checks data
 // against it before writing, and the build checks the files again.
 
+import { MUSIC_PROVIDERS } from "./musicProvider.js";
+
 export const SCHEMA_VERSION = 1;
 export const MAX_ITEMS = 25;
 
@@ -35,6 +37,13 @@ export const isInstant = (value) =>
 export const BLOCKED_REPOSITORIES = /\/ion[-_]?os$/i;
 
 export const SCHEMAS = {
+    music: {
+        fields: {
+            rank: (value) => Number.isInteger(value) && value >= 1 && value <= MAX_ITEMS,
+            name: (value) => isSafeText(value, 200),
+            url: (value, item, config) => Boolean(MUSIC_PROVIDERS[config?.provider]?.artistUrl.test(value)),
+        },
+    },
     favorites: {
         optional: ["genre"],
         fields: {

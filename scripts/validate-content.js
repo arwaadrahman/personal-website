@@ -13,6 +13,7 @@ import { profile } from "../src/content/profile.js";
 import { projects } from "../src/content/projects.js";
 import { publicRoutes, SITE_URL, staticRoutes } from "../src/content/routes.js";
 import favoritesFeed from "../src/synced/favorites.json" with { type: "json" };
+import musicFeed from "../src/synced/music.json" with { type: "json" };
 import githubFeed from "../src/synced/github.json" with { type: "json" };
 import letterboxdFeed from "../src/synced/letterboxd.json" with { type: "json" };
 import { syncSources } from "../src/content/sources.js";
@@ -30,7 +31,7 @@ export const content = {
     independentLearning,
     experience,
     syncSources,
-    synced: { letterboxd: letterboxdFeed, github: githubFeed, favorites: favoritesFeed },
+    synced: { letterboxd: letterboxdFeed, github: githubFeed, favorites: favoritesFeed, music: musicFeed },
     staticRoutes,
     siteUrl: SITE_URL,
 };
