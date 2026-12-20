@@ -2,6 +2,7 @@
 // where automatically synced data would be combined with curated content later
 // (see src/synced/README.md).
 
+import favoritesFeed from "../synced/favorites.json" with { type: "json" };
 import githubFeed from "../synced/github.json" with { type: "json" };
 import letterboxdFeed from "../synced/letterboxd.json" with { type: "json" };
 import { courseworkCategories } from "./coursework.js";
@@ -117,3 +118,4 @@ export const recentCommits = synced({
     ...githubFeed,
     items: githubFeed.items.filter((item) => syncSources.github.repositories.includes(item.repo)),
 });
+export const favoriteShows = synced(favoritesFeed);

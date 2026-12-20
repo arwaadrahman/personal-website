@@ -24,9 +24,11 @@ function SyncedFeed({ id, title, feed, emptyText, itemKey, renderItem, source })
 
             <p className="syncedMeta">
                 {updatedAt && <>Last changed <time dateTime={updatedAt}>{formatDay(updatedAt)}</time>. </>}
-                <a href={source.url} target="_blank" rel="noreferrer">
-                    {source.label}
-                </a>
+                {source && (
+                    <a href={source.url} target="_blank" rel="noreferrer">
+                        {source.label}
+                    </a>
+                )}
             </p>
         </section>
     );

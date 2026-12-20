@@ -1,0 +1,10 @@
+{
+    "source": "favorites",
+    "schemaVersion": 1,
+    "updatedAt": "2026-01-01T00:00:00Z",
+    "items": [
+        { "rank": 1, "title": "Synthetic Show With A Deliberately Long Title For Wrapping", "genre": "Drama, Comedy", "rating": 9.5 },
+        { "rank": 2, "title": "<b>Markup</b>", "rating": 8 },
+        { "rank": 2, "title": "Tied Show", "rating": 8 }
+    ]
+}

@@ -56,6 +56,7 @@ function fixtureContent() {
                 "./projects.js": "projects.js",
                 "../synced/letterboxd.json": "letterboxd.json",
                 "../synced/github.json": "github.json",
+                "../synced/favorites.json": "favorites.json",
             }[source];
 
             return swapped ? path.join(ROOT, "tests/browser/fixtures", swapped) : null;

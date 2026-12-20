@@ -216,6 +216,22 @@ describe("rendered content", () => {
         assert.deepEqual(await texts("#recent-development .syncedNote"), ["Not available right now."]);
     });
 
+    test("favorites show ranks, ties and optional genres as plain text", async () => {
+        await page.goto("/about");
+
+        assert.deepEqual(await texts("#favorite-shows li > span:first-child"), [
+            "1. Synthetic Show With A Deliberately Long Title For Wrapping",
+            "2. <b>Markup</b>",
+            "2. Tied Show",
+        ]);
+        assert.deepEqual(await texts("#favorite-shows .syncedDetail"), [
+            "Drama, Comedy · My rating 9.5",
+            "My rating 8",
+            "My rating 8",
+        ]);
+        assert.equal(await page.eval(`document.querySelectorAll("#favorite-shows b, #favorite-shows a").length`), 0);
+    });
+
     test("a concluded term does not claim completion", async () => {
         await page.goto("/coursework");
         const shown = await texts(".course-term-concluded em");
