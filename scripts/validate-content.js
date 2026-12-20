@@ -12,7 +12,7 @@ import { independentLearning } from "../src/content/learning.js";
 import { profile } from "../src/content/profile.js";
 import { projects } from "../src/content/projects.js";
 import { publicRoutes, SITE_URL, staticRoutes } from "../src/content/routes.js";
-import { COURSE_STATUSES, PROJECT_STATUSES } from "../src/content/statuses.js";
+import { COURSE_STATUSES, LEARNING_STATUSES, PROJECT_STATUSES, TERMS } from "../src/content/statuses.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const PUBLIC_DIR = path.join(ROOT, "public");
@@ -232,8 +232,12 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
         if (!ok) return;
 
         each(category.courses, `${where}.courses`, (course, at) => {
-            if (shape(course, at, { code: text, name: text, statusType: oneOf(Object.keys(COURSE_STATUSES)) })) {
+            const required = { code: text, name: text, statusType: oneOf(Object.keys(COURSE_STATUSES)) };
+            if (shape(course, at, required, { term: oneOf(Object.keys(TERMS)) })) {
                 courses.push(course);
+                if (course.statusType === "term-concluded" && course.term === undefined) {
+                    fail(`${at}.term`, "is required for a concluded term");
+                }
             }
         });
         each(category.relatedProjects, `${where}.relatedProjects`, (entry, at) => {
@@ -286,7 +290,7 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
         const ok = shape(
             entry,
             where,
-            { id: slug, title: text, statusType: oneOf(Object.keys(COURSE_STATUSES)) },
+            { id: slug, title: text, statusType: oneOf(Object.keys(LEARNING_STATUSES)) },
             { provider: text, url: httpsUrl, summary: text }
         );
         if (ok && courseKeys.has(String(entry.title).trim().toLowerCase())) {

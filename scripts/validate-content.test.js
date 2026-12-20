@@ -61,6 +61,11 @@ rejects("university coursework listed as independent learning", (c) => c.indepen
 rejects("an impossible journal date", (c) => (project(c).journal = [{ date: "2026-02-30", title: "t", paragraphs: ["p"] }]), /real date/);
 rejects("an end date before the start date", (c) => c.experience.push({ ...role, startDate: "2026-05", endDate: "2026-01" }), /is before startDate/);
 
+// academic terms
+rejects("a concluded course with no term", (c) => delete c.courseworkCategories[0].courses.find((x) => x.term).term, /term: is required/);
+rejects("an unknown term", (c) => (course(c).term = "spring-1999"), /term: must be one of/);
+rejects("a learning status borrowed from courses", (c) => (c.independentLearning = [{ id: "a", title: "A", statusType: "term-concluded" }]), /statusType/);
+
 // privacy and security
 rejects("a grade on a course record", (c) => (course(c).grade = "4.0"), /grade: is not an allowed field/);
 rejects("a phone field on the profile", (c) => (c.profile.phone = "x"), /phone: is not an allowed field/);

@@ -1,4 +1,4 @@
-import { academics } from "../content";
+import { academics, concludedTerms } from "../content";
 
 function CourseworkPage() {
     return (
@@ -46,6 +46,27 @@ function CourseworkPage() {
                     </article>
                 ))}
             </section>
+
+            {concludedTerms.map((term) => (
+                <section className="pagePanel termArchive" key={term.id} id={term.id}>
+                    <p className="eyebrow">Past term</p>
+
+                    <h2>{term.label}</h2>
+
+                    <p>
+                        This quarter has ended. “Term concluded” records that the term is over;
+                        it does not indicate a result.
+                    </p>
+
+                    <ul className="pageList">
+                        {term.courses.map((course) => (
+                            <li key={course.code}>
+                                {course.code}: {course.name}
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            ))}
         </main>
     );
 }

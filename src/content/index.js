@@ -7,7 +7,7 @@ import { currentRotation } from "./interests.js";
 import { profile } from "./profile.js";
 import { projects as projectRecords } from "./projects.js";
 import { projectPath } from "./routes.js";
-import { COURSE_STATUSES, PROJECT_STATUSES } from "./statuses.js";
+import { COURSE_STATUSES, PROJECT_STATUSES, TERMS } from "./statuses.js";
 
 export { profile };
 
@@ -25,14 +25,27 @@ export const featuredProject = projects.find((project) => project.featured) ?? p
 
 export const academics = courseworkCategories.map((category) => ({
     ...category,
-    courses: category.courses.map((course) => ({
-        ...course,
-        status: COURSE_STATUSES[course.statusType]?.label ?? course.statusType,
-    })),
+    courses: category.courses.map((course) => {
+        const status = COURSE_STATUSES[course.statusType]?.label ?? course.statusType;
+        const term = TERMS[course.term]?.label;
+
+        return { ...course, status: term ? `${term} · ${status}` : status };
+    }),
     relatedProjects: category.relatedProjects.map(
         (entry) => entry.label ?? findProject(entry.slug)?.title ?? entry.slug
     ),
 }));
+
+// Terms that have ended, each with the courses recorded against it.
+export const concludedTerms = Object.entries(TERMS)
+    .map(([id, term]) => ({
+        id,
+        label: term.label,
+        courses: courseworkCategories
+            .flatMap((category) => category.courses)
+            .filter((course) => course.term === id && course.statusType !== "in-progress"),
+    }))
+    .filter((term) => term.courses.length > 0);
 
 export const rotationItems = currentRotation.map((item) => {
     if (item.cover) {

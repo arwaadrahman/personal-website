@@ -20,7 +20,20 @@ export const PROJECT_STATUSES = {
     archived: { label: "Archived" },
 };
 
+// "term-concluded" means the quarter is over. It says nothing about a result: use
+// "completed" only once the owner confirms the course was completed.
 export const COURSE_STATUSES = {
+    completed: { label: "Completed" },
+    "in-progress": { label: "In progress" },
+    "term-concluded": { label: "Term concluded" },
+    planned: { label: "Planned" },
+};
+
+export const TERMS = {
+    "autumn-2026": { label: "Autumn 2026" },
+};
+
+export const LEARNING_STATUSES = {
     completed: { label: "Completed" },
     "in-progress": { label: "In progress" },
     planned: { label: "Planned" },

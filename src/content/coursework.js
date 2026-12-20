@@ -1,7 +1,7 @@
 // University coursework only. Independent study belongs in learning.js.
 //
-// Course fields: code, name, statusType (see statuses.js). Grades, GPA and
-// other fields are rejected by validation on purpose.
+// Course fields: code, name, statusType and (required for "term-concluded") term;
+// see statuses.js. Grades, GPA and other fields are rejected by validation on purpose.
 // relatedProjects entries are either { slug } (a project record) or { label }
 // (work that has no project page).
 
@@ -15,7 +15,7 @@ export const courseworkCategories = [
             { code: "CSE 121", name: "Introduction to Computer Programming I", statusType: "completed" },
             { code: "CSE 122", name: "Introduction to Computer Programming II", statusType: "completed" },
             { code: "CSE 123", name: "Introduction to Computer Programming III", statusType: "completed" },
-            { code: "CSE 373", name: "Data Structures and Algorithms", statusType: "in-progress" },
+            { code: "CSE 373", name: "Data Structures and Algorithms", statusType: "term-concluded", term: "autumn-2026" },
             { code: "CSE 351", name: "The Hardware/Software Interface", statusType: "planned" },
             { code: "CSE 311", name: "Foundations of Computing I", statusType: "planned" },
             { code: "CSE 331", name: "Software Design and Implementation", statusType: "planned" },
@@ -35,7 +35,7 @@ export const courseworkCategories = [
         courses: [
             { code: "AP GOV", name: "AP Government and Politics", statusType: "completed" },
             { code: "PUBPOL 201", name: "Introduction to Public Policy", statusType: "completed" },
-            { code: "PUBPOL 313", name: "Evidence-Based Policy Implementation", statusType: "in-progress" },
+            { code: "PUBPOL 313", name: "Evidence-Based Policy Implementation", statusType: "term-concluded", term: "autumn-2026" },
             { code: "PUBPOL 301", name: "Truth, Evidence, and Public Policy", statusType: "planned" },
             { code: "PUBPOL 303", name: "Methods of Policy Inquiry", statusType: "planned" },
         ],
@@ -50,7 +50,7 @@ export const courseworkCategories = [
             { code: "AP CALC BC", name: "AP Calculus BC", statusType: "completed" },
             { code: "AP STATS", name: "AP Statistics", statusType: "completed" },
             { code: "MATH 126", name: "Calculus with Analytic Geometry III", statusType: "completed" },
-            { code: "MATH 208", name: "Matrix Algebra with Applications", statusType: "in-progress" },
+            { code: "MATH 208", name: "Matrix Algebra with Applications", statusType: "term-concluded", term: "autumn-2026" },
         ],
         relatedProjects: [],
     },
@@ -61,6 +61,7 @@ export const courseworkCategories = [
         courses: [
             { code: "HSTAA 231", name: "Race and American History", statusType: "completed" },
             { code: "CHID 320", name: "Seminar in Public Writing: Writing for Social Good", statusType: "completed" },
+            { code: "BE 200", name: "Introduction to Built Environments", statusType: "term-concluded", term: "autumn-2026" },
         ],
         relatedProjects: [],
     },

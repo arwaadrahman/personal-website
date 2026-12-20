@@ -2625,3 +2625,32 @@ a {
     transition-delay: 0s !important;
   }
 }
+
+/* ---- Concluded terms ---- */
+
+.course-term-concluded {
+  background: #e9e2f6;
+  border: 2px dashed var(--purple);
+  color: #151722;
+}
+
+.themeDark .course-term-concluded {
+  background: #1f1a33;
+  border-color: #a795e8;
+  color: var(--ink);
+}
+
+.termArchive {
+  margin-top: 22px;
+}
+
+.termArchive h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  letter-spacing: -0.04em;
+}
+
+.termArchive p {
+  color: var(--muted);
+  line-height: 1.65;
+}
