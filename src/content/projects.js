@@ -43,11 +43,10 @@ export const projects = [
                 "A ⌘K command palette that searches destinations and organizer records locally",
                 "Ion Core, a read-only 3D view of how organizer records relate",
                 "A packaged local service that requires authentication on every request",
-                "Read-only Google Calendar sync across multiple accounts, with cached events available offline",
+                "Google Calendar events from multiple accounts, synced to the Mac and readable offline",
                 "Day, 3 Day, Week, Next 7 Days and Month calendar views, with free gaps shown in Today",
             ],
             planned: [
-                "Creating and editing Google Calendar events from Ion (Phase 2C), still being finished",
                 "AI assistance whose proposed changes apply only after approval",
                 "Task scheduling, focus sessions, and daily and weekly reviews",
                 "Local Markdown knowledge notes and search over them",
@@ -93,7 +92,7 @@ export const projects = [
             ],
             external: [
                 { name: "macOS Keychain", layer: "Native core", detail: "Stores Google refresh tokens" },
-                { name: "Google Calendar", layer: "Native core", detail: "HTTPS, read-only sync" },
+                { name: "Google Calendar", layer: "Native core", detail: "HTTPS, event sync" },
             ],
         },
         caseStudy: [
