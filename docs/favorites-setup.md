@@ -35,7 +35,7 @@ export GOOGLE_ACCESS_TOKEN="$(curl -s -X POST \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   -H "Content-Type: application/json" \
   -d '{"scope":["https://www.googleapis.com/auth/spreadsheets.readonly"],"lifetime":"600s"}' \
-  "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/$SA:generateAccessToken" \
+  "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${SA}:generateAccessToken" \
   | python3 -c 'import json,sys; print(json.load(sys.stdin)["accessToken"])')"
 npm run sync -- --source=favorites
 git diff src/synced/favorites.json
