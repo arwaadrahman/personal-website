@@ -1,0 +1,6 @@
+{
+    "source": "letterboxd",
+    "schemaVersion": 1,
+    "updatedAt": "2020-01-01T00:00:00Z",
+    "items": [{ "title": "<img src=x onerror=alert(1)>", "watchedDate": "2020-01-01", "rating": 3.5, "url": "https://letterboxd.com/arwhutt/film/x/" }]
+}

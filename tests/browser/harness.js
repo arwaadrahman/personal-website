@@ -44,17 +44,21 @@ function withTimeout(promise, what) {
     return Promise.race([promise, limit]).finally(() => clearTimeout(timer));
 }
 
-// Swaps in the fixture project list for the content layer only.
+// Swaps in the fixture projects and synced feeds for the content layer only.
 function fixtureContent() {
     return {
         name: "test-fixture-content",
         enforce: "pre",
         resolveId(source, importer) {
-            if (source === "./projects.js" && importer?.endsWith("/src/content/index.js")) {
-                return path.join(ROOT, "tests/browser/fixtures/projects.js");
-            }
+            if (!importer?.endsWith("/src/content/index.js")) return null;
 
-            return null;
+            const swapped = {
+                "./projects.js": "projects.js",
+                "../synced/letterboxd.json": "letterboxd.json",
+                "../synced/github.json": "github.json",
+            }[source];
+
+            return swapped ? path.join(ROOT, "tests/browser/fixtures", swapped) : null;
         },
     };
 }

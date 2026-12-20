@@ -196,6 +196,26 @@ describe("rendered content", () => {
         }
     });
 
+    test("an old synced feed says so and renders its text inertly", async () => {
+        await page.goto("/about");
+
+        assert.equal(await page.eval(`document.querySelector("#recent-films").dataset.state`), "stale");
+        assert.match((await texts("#recent-films .syncedMeta")).join(""), /may be out of date/);
+        assert.deepEqual(await texts("#recent-films li a"), ["<img src=x onerror=alert(1)>"]);
+        assert.equal(await page.eval(`document.querySelectorAll("#recent-films img").length`), 0);
+        assert.equal(
+            await page.eval(`document.querySelector("#recent-films .filmRating").getAttribute("aria-label")`),
+            "Rated 3.5 out of 5"
+        );
+    });
+
+    test("a feed that never synced shows an unavailable state", async () => {
+        await page.goto("/projects");
+
+        assert.equal(await page.eval(`document.querySelector("#recent-development").dataset.state`), "unavailable");
+        assert.deepEqual(await texts("#recent-development .syncedNote"), ["Not available right now."]);
+    });
+
     test("a concluded term does not claim completion", async () => {
         await page.goto("/coursework");
         const shown = await texts(".course-term-concluded em");
