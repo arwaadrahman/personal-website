@@ -1,7 +1,8 @@
-// The "TV Shows" tab of the owner's private Favorites sheet, read with a service
-// account limited to the read-only Sheets scope. Only the three columns below are
-// requested. The sheet ID and key come from the environment and are never written
-// or printed. Setup: docs/favorites-setup.md.
+// The "TV Shows" tab of the owner's private Favorites sheet, read as a service
+// account with the read-only Sheets scope, using either a short-lived access token
+// (keyless) or a JSON key. Only the three columns below are requested. The sheet ID
+// and credential come from the environment and are never written or printed.
+// Setup: docs/favorites-setup.md.
 
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -85,21 +86,28 @@ export const favorites = {
     name: "favorites",
 
     configured: (env) =>
-        Boolean(env.FAVORITES_SHEET_ID && (env.GOOGLE_SERVICE_ACCOUNT_KEY || env.GOOGLE_SERVICE_ACCOUNT_KEY_FILE)),
+        Boolean(
+            env.FAVORITES_SHEET_ID &&
+                (env.GOOGLE_ACCESS_TOKEN || env.GOOGLE_SERVICE_ACCOUNT_KEY || env.GOOGLE_SERVICE_ACCOUNT_KEY_FILE)
+        ),
 
     async collect({ config, fetchImpl, now, env = process.env }) {
         const id = env.FAVORITES_SHEET_ID;
         if (!/^[A-Za-z0-9_-]{20,100}$/.test(id)) throw new SyncError("FAVORITES_SHEET_ID is not a sheet ID");
 
-        const token = await getJson(TOKEN_URL, {
-            fetchImpl,
-            method: "POST",
-            body: new URLSearchParams({
-                grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-                assertion: signedAssertion(env, now),
-            }),
-        });
-        const headers = { authorization: `Bearer ${token.access_token}` };
+        const accessToken =
+            env.GOOGLE_ACCESS_TOKEN ||
+            (
+                await getJson(TOKEN_URL, {
+                    fetchImpl,
+                    method: "POST",
+                    body: new URLSearchParams({
+                        grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+                        assertion: signedAssertion(env, now),
+                    }),
+                })
+            ).access_token;
+        const headers = { authorization: `Bearer ${accessToken}` };
         const tab = `'${config.sheetName.replaceAll("'", "''")}'`;
         const read = (path) => getJson(`${API}/${id}/values${path}`, { fetchImpl, headers });
 

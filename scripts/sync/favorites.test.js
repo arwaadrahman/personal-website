@@ -107,6 +107,15 @@ describe("adapter", () => {
         assert.deepEqual(Object.keys(JSON.parse(saved).items[0]), ["rank", "title", "rating"]);
     });
 
+    test("uses a short-lived access token without any key", async () => {
+        const asked = [];
+        const keyless = { FAVORITES_SHEET_ID: ID, GOOGLE_ACCESS_TOKEN: "short-lived" };
+
+        assert.equal((await run(sheetApi(sample, asked), { env: keyless })).status, "updated");
+        assert.ok(asked.every(({ url }) => !url.includes("oauth2")));
+        assert.equal(asked[0].options.headers.authorization, "Bearer short-lived");
+    });
+
     test("is skipped, not failed, without credentials", async () => {
         const result = await run(() => assert.fail("must not fetch"), { env: {} });
         assert.equal(result.status, "not configured");
