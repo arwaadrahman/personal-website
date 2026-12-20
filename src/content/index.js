@@ -12,7 +12,6 @@ import { completedModules, milestones, solvedProblems } from "./progress.js";
 import { profile as profileRecord } from "./profile.js";
 import { projects as projectRecords } from "./projects.js";
 import { COURSE_STATUSES, LEARNING_STATUSES, PROJECT_STATUSES, TERMS } from "./statuses.js";
-import { visibleCourses } from "./terms.js";
 
 export const projects = projectRecords.map((project) => ({
     ...project,
@@ -54,15 +53,14 @@ export const profile = {
 
 export const academics = courseworkCategories.map((category) => ({
     ...category,
-    courses: visibleCourses(category.courses).map((course) => {
-        const status = COURSE_STATUSES[course.statusType]?.label ?? course.statusType;
-        const term = TERMS[course.term]?.label;
+    courses: [...category.courses]
+        .sort((a, b) => a.priority - b.priority)
+        .map((course) => {
+            const status = COURSE_STATUSES[course.statusType]?.label ?? course.statusType;
+            const term = TERMS[course.term]?.label;
 
-        if (!term) return { ...course, status };
-
-        const parts = course.statusType === "planned" ? [status, term] : [term, status];
-        return { ...course, status: parts.join(" · ") };
-    }),
+            return { ...course, status: term ? `${term} · ${status}` : status };
+        }),
     relatedProjects: category.relatedProjects.map(
         (entry) => entry.label ?? findProject(entry.slug)?.title ?? entry.slug
     ),

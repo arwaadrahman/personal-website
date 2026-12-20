@@ -282,14 +282,14 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
             details: text,
             courses: list,
             relatedProjects: list,
-        });
+        }, { plannedInterests: text });
         if (!ok) return;
 
         each(category.courses, `${where}.courses`, (course, at) => {
             const required = { code: text, name: text, statusType: oneOf(Object.keys(COURSE_STATUSES)) };
             if (shape(course, at, { ...required, priority: size }, { term: oneOf(Object.keys(TERMS)) })) {
                 courses.push(course);
-                if (["planned", "term-concluded"].includes(course.statusType) && course.term === undefined) {
+                if (course.statusType === "term-concluded" && course.term === undefined) {
                     fail(`${at}.term`, `is required for a ${course.statusType} course`);
                 }
             }
@@ -484,14 +484,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (errors.length) {
         console.error(`Content validation failed (${errors.length}):\n  ${errors.join("\n  ")}`);
         process.exit(1);
-    }
-
-    // A warning, not an error: a passing date must not block a deployment.
-    const today = new Date().toISOString().slice(0, 10);
-    for (const course of content.courseworkCategories.flatMap((category) => category.courses)) {
-        if (course.statusType === "planned" && TERMS[course.term].ends < today) {
-            console.warn(`Hidden until its status is confirmed: ${course.code} (${TERMS[course.term].label}).`);
-        }
     }
 
     console.log("Content validation passed.");

@@ -21,24 +21,17 @@ export const PROJECT_STATUSES = {
 };
 
 // "term-concluded" means the quarter is over. It says nothing about a result: use
-// "completed" only once the owner confirms the course was completed.
+// "completed" only once the owner confirms the course was completed. Planned
+// courses are deliberately not a status: they are not published.
 export const COURSE_STATUSES = {
     completed: { label: "Completed" },
     "in-progress": { label: "In progress" },
     "term-concluded": { label: "Term concluded" },
-    planned: { label: "Planned" },
 };
 
-// Academic-year quarters, oldest first. "ends" is the last day of final exams; it
-// only decides which planned courses are shown, never whether one was completed.
-// 2026-27 dates are from the UW academic calendar; later ones are estimates.
+// Quarters that a concluded course can refer to. Add one only when it has ended.
 export const TERMS = {
-    "autumn-2026": { label: "Autumn 2026", ends: "2026-12-18" },
-    "winter-2027": { label: "Winter 2027", ends: "2027-03-19" },
-    "spring-2027": { label: "Spring 2027", ends: "2027-06-11" },
-    "autumn-2027": { label: "Autumn 2027", ends: "2027-12-17" },
-    "winter-2028": { label: "Winter 2028", ends: "2028-03-17" },
-    "spring-2028": { label: "Spring 2028", ends: "2028-06-09" },
+    "autumn-2026": { label: "Autumn 2026" },
 };
 
 export const LEARNING_STATUSES = {

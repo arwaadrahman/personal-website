@@ -1,10 +1,10 @@
 // University coursework only. Independent study belongs in learning.js.
 //
 // Course fields: code, name, statusType, priority (lower is listed first, unique in
-// its category) and term (required for "planned" and "term-concluded"); see
-// statuses.js. Planned courses show only while their term is one of the next two
-// (terms.js). Change statusType to "completed" only once the owner confirms it.
-// Grades, GPA and other fields are rejected by validation on purpose.
+// its category) and term (required for "term-concluded"); see statuses.js. Change
+// statusType to "completed" only once the owner confirms it. Future courses and
+// quarters are not published: describe them in the category's plannedInterests
+// instead. Grades, GPA and other fields are rejected by validation on purpose.
 // relatedProjects entries are either { slug } (a project record) or { label }
 // (work that has no project page).
 
@@ -16,15 +16,12 @@ export const courseworkCategories = [
             "Coursework focused on data structures, algorithms, data science, databases, programming fundamentals, and professional practice in human-centered technology.",
         courses: [
             { code: "CSE 373", name: "Data Structures and Algorithms", statusType: "term-concluded", term: "autumn-2026", priority: 10 },
-            { code: "INFO 370", name: "Core Methods in Data Science", statusType: "planned", term: "spring-2027", priority: 20 },
-            { code: "INFO 201", name: "Foundational Skills for Data Science", statusType: "planned", term: "winter-2027", priority: 30 },
-            { code: "INFO 330", name: "Databases and Data Modeling", statusType: "planned", term: "spring-2027", priority: 40 },
-            { code: "INFO 280", name: "Professional Practices in Informatics", statusType: "planned", term: "spring-2027", priority: 50 },
             { code: "CSE 123", name: "Introduction to Computer Programming III", statusType: "completed", priority: 60 },
             { code: "CSE 122", name: "Introduction to Computer Programming II", statusType: "completed", priority: 70 },
             { code: "INFO 200", name: "Intellectual Foundations of Informatics", statusType: "completed", priority: 80 },
             { code: "CSE 121", name: "Introduction to Computer Programming I", statusType: "completed", priority: 90 },
         ],
+        plannedInterests: "Data science methods, databases and data modeling, and professional practice in informatics.",
         relatedProjects: [{ slug: "personal-website" }, { slug: "solitaire" }],
     },
     {
@@ -34,12 +31,10 @@ export const courseworkCategories = [
             "Coursework focused on policy analysis, evidence, government, and social impact.",
         courses: [
             { code: "PUBPOL 313", name: "Evidence-Based Policy Implementation", statusType: "term-concluded", term: "autumn-2026", priority: 10 },
-            { code: "PUBPOL 303", name: "Methods of Policy Inquiry", statusType: "planned", term: "winter-2027", priority: 20 },
-            { code: "PUBPOL 402", name: "Ethics, Leadership, and Policy Implementation", statusType: "planned", term: "winter-2027", priority: 30 },
-            { code: "PUBPOL 302", name: "Public Service Leadership", statusType: "planned", term: "spring-2027", priority: 40 },
             { code: "PUBPOL 201", name: "Introduction to Public Policy", statusType: "completed", priority: 50 },
             { code: "AP GOV", name: "AP Government and Politics", statusType: "completed", priority: 60 },
         ],
+        plannedInterests: "Policy research methods, public service leadership, and ethics in policy implementation.",
         relatedProjects: [{ slug: "policy-analysis" }],
     },
     {

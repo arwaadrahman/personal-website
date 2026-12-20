@@ -34,6 +34,14 @@ function CourseworkPage() {
                             ))}
                         </div>
 
+                        {item.plannedInterests && (
+                            <div className="relatedList">
+                                <strong>Planned interests</strong>
+
+                                <span>{item.plannedInterests}</span>
+                            </div>
+                        )}
+
                         {item.relatedProjects.length > 0 && (
                             <div className="relatedList">
                                 <strong>Related projects</strong>
