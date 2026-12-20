@@ -164,7 +164,7 @@ describe("rendered content", () => {
         assert.deepEqual(roome.implemented, []);
     });
 
-    test("Ion OS shows its architecture, challenges and dated milestones", async () => {
+    test("Ion OS shows its architecture and challenges, with no dated milestones or credential details", async () => {
         const view = await projectView("ion-os");
 
         assert.ok(view.jumps.includes("#system-architecture"));
@@ -176,9 +176,10 @@ describe("rendered content", () => {
             await texts(".archExternal strong"),
             featuredProject.architecture.external.map((item) => item.name)
         );
-        assert.equal(
-            await page.eval(`document.querySelectorAll(".timeline time").length`),
-            featuredProject.milestones.length
+        assert.equal(await page.eval(`document.querySelectorAll(".timeline, time").length`), 0);
+        assert.doesNotMatch(
+            await page.eval(`document.querySelector("main").textContent`),
+            /keychain|credential|token|PKCE|127\.0\.0\.1|authenticat|refresh token/i
         );
         // No screenshots exist yet, so there is no empty media section.
         assert.equal(await page.eval(`document.querySelectorAll(".projectFigure").length`), 0);

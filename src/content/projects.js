@@ -101,7 +101,7 @@ export const projects = [
                 items: [
                     {
                         title: "Syncing without losing local data",
-                        text: "Each calendar syncs incrementally with its own token. When Google expires a token, Ion runs a full sync and keeps the fields it owns, such as categories. Cached events stay readable offline.",
+                        text: "Each calendar syncs incrementally. When Google invalidates that sync state, Ion runs a full sync and keeps the fields it owns, such as categories. Cached events stay readable offline.",
                     },
                     {
                         title: "Getting recurrence and time zones right",

@@ -19,7 +19,6 @@ const CONTRAST = [
     ["rotation card label", "/about", ".aboutRotationCard > div:last-child span", ".aboutRotationCard"],
     ["page button", "/projects/policy-analysis", ".pageButton", ".pageButton"],
     ["architecture technology label", "/projects/ion-os", ".archTech", ".archLayer"],
-    ["milestone date", "/projects/ion-os", ".timeline time", ".projectPageInner"],
     ["learning detail label", "/learning", ".learningCard dt", ".learningCard"],
     ["concluded course code", "/coursework", ".course-term-concluded strong", ".course-term-concluded"],
 ];
