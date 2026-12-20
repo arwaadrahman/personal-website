@@ -3,6 +3,7 @@
 // (see src/synced/README.md).
 
 import { courseworkCategories } from "./coursework.js";
+import { experience as experienceRecords } from "./experience.js";
 import { currentRotation } from "./interests.js";
 import { independentLearning } from "./learning.js";
 import { profile as profileRecord } from "./profile.js";
@@ -65,6 +66,8 @@ export const learning = independentLearning.map((entry) => ({
     ...entry,
     status: LEARNING_STATUSES[entry.statusType]?.label ?? entry.statusType,
 }));
+
+export const experience = experienceRecords;
 
 // Terms that have ended, each with the courses recorded against it.
 export const concludedTerms = Object.entries(TERMS)

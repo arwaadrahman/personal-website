@@ -3121,3 +3121,35 @@ ul.tagRow {
     padding: 22px;
   }
 }
+
+/* ---- Leadership and experience ---- */
+
+.experienceList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.experienceList li {
+  padding: 18px 20px;
+  border: 2px solid currentColor;
+  border-left-width: 10px;
+  border-radius: 12px;
+}
+
+.experienceList h3 {
+  margin: 0 0 4px;
+  font-size: 1.3rem;
+}
+
+.experienceList p {
+  margin: 0;
+}
+
+.experienceHighlight {
+  margin-top: 8px !important;
+  font-weight: 800;
+  color: var(--pink-text) !important;
+}

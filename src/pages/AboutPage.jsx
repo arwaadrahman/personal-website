@@ -1,4 +1,4 @@
-import { profile, rotationItems } from "../content";
+import { experience, profile, rotationItems } from "../content";
 import ItemLink from "../components/ItemLink";
 
 function AboutPage() {
@@ -72,6 +72,28 @@ function AboutPage() {
                         </div>
                     ))}
                 </div>
+
+                {experience.length > 0 && (
+                    <section className="pageSection" id="leadership">
+                        <h2>Leadership and experience</h2>
+
+                        <ul className="experienceList">
+                            {experience.map((entry) => (
+                                <li key={entry.id}>
+                                    <h3>
+                                        {entry.role}, {entry.organization}
+                                    </h3>
+                                    <p>{entry.summary}</p>
+                                    {entry.highlights?.map((highlight) => (
+                                        <p className="experienceHighlight" key={highlight}>
+                                            {highlight}
+                                        </p>
+                                    ))}
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                )}
 
                 <div className="pageSection">
                     <h2>More about me</h2>

@@ -4,13 +4,13 @@
 export const profile = {
     name: "Arwaad Rahman",
     photo: { src: "/about/arwaad-profile.jpg", alt: "Arwaad Rahman", width: 436, height: 471 },
-    intro: "I am a University of Washington student focused on computing, informatics, and public policy. I am interested in using software, data, and thoughtful design to build tools that make real-world questions easier to understand.",
+    intro: "I have been admitted to Informatics at the University of Washington, and I study public policy alongside it. I am interested in using software, data, and thoughtful design to build tools that make real-world questions easier to understand.",
     rotationIntro: "A rotating snapshot of what I am reading, listening to, watching, playing, building, and thinking about.",
     snapshot: [
         {
             id: "academic-direction",
             label: "Academic direction",
-            headline: "Computing, Informatics, and Public Policy",
+            headline: "Informatics and Public Policy",
             body: "I am building a foundation across programming, data, systems, public-interest technology, and policy analysis.",
         },
         {
@@ -27,9 +27,9 @@ export const profile = {
         },
         {
             id: "currently-learning",
-            label: "Currently learning",
-            headline: "Python, React, data structures, and linear algebra",
-            body: "I am strengthening the technical base I need for analytics, machine learning, web development, and project-based work.",
+            label: "Learning next",
+            headline: "Machine learning and Python problem-solving",
+            body: "Over winter break I plan to start supervised learning and work through structured practice problems, building toward analytics and machine learning work.",
         },
     ],
     more: "Outside of coursework and projects, I am into sports, games, TV, design, photography, and reading. I like building things that feel useful, personal, and visually intentional.",

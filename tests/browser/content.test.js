@@ -7,6 +7,7 @@ import {
     academics,
     concludedTerms,
     currentFocusProject,
+    experience,
     featuredProject,
     learning,
     otherProjects,
@@ -203,5 +204,18 @@ describe("rendered content", () => {
         const main = await page.eval(`document.querySelector("main").textContent`);
         assert.ok(main.includes("25 practice problems"));
         assert.doesNotMatch(main, /\d+\s*%|certificate/i);
+    });
+
+    test("the About page shows leadership from the experience records", async () => {
+        await page.goto("/about");
+
+        assert.deepEqual(
+            await texts("#leadership h3"),
+            experience.map((entry) => `${entry.role}, ${entry.organization}`)
+        );
+        assert.deepEqual(
+            await texts("#leadership .experienceHighlight"),
+            experience.flatMap((entry) => entry.highlights ?? [])
+        );
     });
 });
