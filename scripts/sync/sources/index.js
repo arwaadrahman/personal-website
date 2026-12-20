@@ -1,3 +1,4 @@
-// The sources that `npm run sync` runs.
+import { letterboxd } from "./letterboxd.js";
 
-export const sources = [];
+// The sources that `npm run sync` runs.
+export const sources = [letterboxd];

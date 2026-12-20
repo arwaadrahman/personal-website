@@ -3182,3 +3182,51 @@ ul.tagRow span {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---- Synced activity ---- */
+
+.syncedList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 10px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.syncedList li {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+  padding: 14px;
+  border: 2px solid rgba(21, 23, 34, 0.18);
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+
+.themeDark .syncedList li {
+  border-color: rgba(240, 230, 214, 0.22);
+}
+
+.syncedList li > a,
+.syncedList li > span:first-child {
+  color: inherit;
+  font-weight: 800;
+}
+
+.syncedDetail,
+.syncedMeta,
+.syncedNote {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.filmRating {
+  margin-left: 8px;
+  color: var(--pink-text);
+}
+
+.syncedMeta a {
+  color: inherit;
+}

@@ -2,13 +2,16 @@
 // where automatically synced data would be combined with curated content later
 // (see src/synced/README.md).
 
+import letterboxdFeed from "../synced/letterboxd.json" with { type: "json" };
 import { courseworkCategories } from "./coursework.js";
 import { experience as experienceRecords } from "./experience.js";
+import { feedState } from "./feedState.js";
 import { currentRotation } from "./interests.js";
 import { independentLearning } from "./learning.js";
 import { profile as profileRecord } from "./profile.js";
 import { projects as projectRecords } from "./projects.js";
 import { projectPath } from "./routes.js";
+import { syncSources } from "./sources.js";
 import { COURSE_STATUSES, LEARNING_STATUSES, PROJECT_STATUSES, TERMS } from "./statuses.js";
 import { visibleCourses } from "./terms.js";
 
@@ -101,3 +104,10 @@ export const rotationItems = currentRotation.map((item) => {
         coverLabel: PROJECT_STATUSES[statusType]?.label ?? statusType,
     };
 });
+
+export { syncSources };
+
+// Synced records, kept apart from the curated content above.
+const synced = (feed) => ({ ...feed, state: feedState(feed) });
+
+export const recentFilms = synced(letterboxdFeed);

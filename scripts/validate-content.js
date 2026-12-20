@@ -12,6 +12,7 @@ import { independentLearning } from "../src/content/learning.js";
 import { profile } from "../src/content/profile.js";
 import { projects } from "../src/content/projects.js";
 import { publicRoutes, SITE_URL, staticRoutes } from "../src/content/routes.js";
+import letterboxdFeed from "../src/synced/letterboxd.json" with { type: "json" };
 import { syncSources } from "../src/content/sources.js";
 import { feedErrors } from "../src/content/syncedSchema.js";
 import { COURSE_STATUSES, LEARNING_STATUSES, PROJECT_STATUSES, TERMS } from "../src/content/statuses.js";
@@ -27,7 +28,7 @@ export const content = {
     independentLearning,
     experience,
     syncSources,
-    synced: {},
+    synced: { letterboxd: letterboxdFeed },
     staticRoutes,
     siteUrl: SITE_URL,
 };

@@ -31,7 +31,19 @@ export const isInstant = (value) =>
 
 // One entry per source: the fields an item may have, each with its check.
 // Fields listed in `optional` may be absent. `config` is from sources.js.
-export const SCHEMAS = {};
+export const SCHEMAS = {
+    letterboxd: {
+        optional: ["year", "rating", "url"],
+        fields: {
+            title: (value) => isSafeText(value, 200),
+            year: (value) => Number.isInteger(value) && value >= 1870 && value <= 2100,
+            watchedDate: isDay,
+            rating: (value) => value >= 0.5 && value <= 5 && Number.isInteger(value * 2),
+            url: (value, item, config) =>
+                new RegExp(`^https://letterboxd\\.com/${config?.username}/film/[a-z0-9-]+/(\\d+/)?$`).test(value),
+        },
+    },
+};
 
 export function itemErrors(source, item, config) {
     const schema = SCHEMAS[source];

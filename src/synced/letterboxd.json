@@ -1,0 +1,42 @@
+{
+    "source": "letterboxd",
+    "schemaVersion": 1,
+    "updatedAt": "2026-12-20T05:22:48.842Z",
+    "items": [
+        {
+            "title": "The Man with the Bag",
+            "year": 2026,
+            "watchedDate": "2026-12-19",
+            "rating": 3,
+            "url": "https://letterboxd.com/arwhutt/film/the-man-with-the-bag/"
+        },
+        {
+            "title": "Avengers: Doomsday",
+            "year": 2026,
+            "watchedDate": "2026-12-17",
+            "rating": 4,
+            "url": "https://letterboxd.com/arwhutt/film/avengers-doomsday/"
+        },
+        {
+            "title": "Dune: Part Two",
+            "year": 2024,
+            "watchedDate": "2026-12-12",
+            "rating": 4.5,
+            "url": "https://letterboxd.com/arwhutt/film/dune-part-two/"
+        },
+        {
+            "title": "Divergent",
+            "year": 2014,
+            "watchedDate": "2026-12-09",
+            "rating": 3,
+            "url": "https://letterboxd.com/arwhutt/film/divergent/"
+        },
+        {
+            "title": "Sinners",
+            "year": 2025,
+            "watchedDate": "2026-12-06",
+            "rating": 4,
+            "url": "https://letterboxd.com/arwhutt/film/sinners-2025/"
+        }
+    ]
+}
