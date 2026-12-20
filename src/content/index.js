@@ -2,6 +2,7 @@
 // where automatically synced data would be combined with curated content later
 // (see src/synced/README.md).
 
+import githubFeed from "../synced/github.json" with { type: "json" };
 import letterboxdFeed from "../synced/letterboxd.json" with { type: "json" };
 import { courseworkCategories } from "./coursework.js";
 import { experience as experienceRecords } from "./experience.js";
@@ -111,3 +112,8 @@ export { syncSources };
 const synced = (feed) => ({ ...feed, state: feedState(feed) });
 
 export const recentFilms = synced(letterboxdFeed);
+// Filtered again so a repository taken off the allowlist disappears at once.
+export const recentCommits = synced({
+    ...githubFeed,
+    items: githubFeed.items.filter((item) => syncSources.github.repositories.includes(item.repo)),
+});

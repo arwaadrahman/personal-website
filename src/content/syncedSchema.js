@@ -31,7 +31,20 @@ export const isInstant = (value) =>
 
 // One entry per source: the fields an item may have, each with its check.
 // Fields listed in `optional` may be absent. `config` is from sources.js.
+// Never shown, whatever the allowlist says.
+export const BLOCKED_REPOSITORIES = /\/ion[-_]?os$/i;
+
 export const SCHEMAS = {
+    github: {
+        fields: {
+            repo: (value, item, config) =>
+                Boolean(config?.repositories.includes(value)) && !BLOCKED_REPOSITORIES.test(value),
+            sha: (value) => /^[0-9a-f]{7}$/.test(value),
+            title: (value) => isSafeText(value, 120),
+            date: isInstant,
+            url: (value, item) => value === `https://github.com/${item.repo}/commit/${item.sha}`,
+        },
+    },
     letterboxd: {
         optional: ["year", "rating", "url"],
         fields: {

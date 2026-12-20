@@ -3,4 +3,9 @@
 
 export const syncSources = {
     letterboxd: { username: "arwhutt" },
+    github: {
+        username: "arwaadrahman",
+        // Add a repository here only if every commit subject in it may be shown.
+        repositories: ["arwaadrahman/personal-website"],
+    },
 };

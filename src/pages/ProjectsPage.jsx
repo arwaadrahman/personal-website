@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import RecentCommits from "../components/RecentCommits";
 import { projectStatusStyle } from "../components/projectStatusStyle";
 import { otherProjects, showcaseProjects } from "../content";
 import { projectPath } from "../content/routes";
@@ -111,6 +112,10 @@ function ProjectsPage() {
                     ))}
                 </ul>
             </section>
+
+            <div className="pagePanel syncedPanel">
+                <RecentCommits />
+            </div>
         </main>
     );
 }

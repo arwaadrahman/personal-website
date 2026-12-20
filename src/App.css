@@ -3230,3 +3230,13 @@ ul.tagRow span {
 .syncedMeta a {
   color: inherit;
 }
+
+.syncedPanel {
+  margin-top: 22px;
+}
+
+.syncedPanel .pageSection {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
