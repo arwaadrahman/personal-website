@@ -1,0 +1,85 @@
+// Negative tests: each case breaks a copy of the real content and expects rejection.
+
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { publicRoutes } from "../src/content/routes.js";
+import { buildSitemap } from "./sitemap.js";
+import { content, validateContent } from "./validate-content.js";
+
+function rejects(name, mutate, expected) {
+    test(`rejects ${name}`, () => {
+        const copy = structuredClone(content);
+        mutate(copy);
+        const errors = validateContent(copy);
+        assert.ok(
+            errors.some((error) => expected.test(error)),
+            `expected an error matching ${expected}, got:\n${errors.join("\n") || "(none)"}`
+        );
+    });
+}
+
+const project = (copy) => copy.projects[0];
+const course = (copy) => copy.courseworkCategories[0].courses[0];
+const entry = { id: "x", title: "A course I took online", statusType: "planned" };
+const role = { id: "x", kind: "leadership", organization: "Org", role: "Role", summary: "Summary" };
+
+test("accepts the real content", () => {
+    assert.deepEqual(validateContent(content), []);
+});
+
+// required fields
+rejects("a missing project title", (c) => delete project(c).title, /title: is required/);
+rejects("a blank summary", (c) => (project(c).summary = "  "), /summary: must be a non-empty string/);
+rejects("an empty tool list", (c) => (project(c).tools = []), /tools: must not be empty/);
+rejects("a missing course name", (c) => delete course(c).name, /name: is required/);
+
+// slugs and duplicates
+rejects("an uppercase slug", (c) => (project(c).slug = "Policy Analysis"), /slug: must be a lowercase/);
+rejects("a duplicate project slug", (c) => c.projects.push({ ...project(c), featured: false, title: "Other" }), /projects.slug: duplicate/);
+rejects("a duplicate project title", (c) => c.projects.push({ ...project(c), featured: false, slug: "other" }), /projects.title: duplicate/);
+rejects("a duplicate course across categories", (c) => c.courseworkCategories[1].courses.push({ ...course(c) }), /courses.code: duplicate/);
+rejects("a duplicate rotation id", (c) => c.currentRotation.push({ ...c.currentRotation[0] }), /currentRotation.id: duplicate/);
+
+// status values
+rejects("a misspelled project status", (c) => (project(c).statusType = "in progress"), /statusType: must be one of/);
+rejects("an unknown course status", (c) => (course(c).statusType = "done"), /statusType: must be one of/);
+
+// cross-references
+rejects("a related project that does not exist", (c) => (c.courseworkCategories[0].relatedProjects = [{ slug: "nope" }]), /no project with slug "nope"/);
+rejects("a rotation item pointing at a missing project", (c) => (c.currentRotation[2].projectSlug = "nope"), /no project with slug "nope"/);
+rejects("a link to a route that does not exist", (c) => (c.currentRotation[5].href = "/nope"), /not a public route or file/);
+rejects("a missing image file", (c) => (c.currentRotation[0].cover.src = "/current-rotation/nope.jpg"), /file not found/);
+
+// structure
+rejects("two featured projects", (c) => (c.projects[1].featured = true), /exactly one project must be featured \(found 2\)/);
+rejects("no featured project", (c) => delete project(c).featured, /found 0/);
+rejects("a missing coursework category", (c) => c.courseworkCategories.pop(), /missing category "other-humanities"/);
+rejects("a feature listed as both implemented and planned", (c) => (project(c).features = { implemented: ["Charts"], planned: ["charts"] }), /features: duplicate/);
+rejects("university coursework listed as independent learning", (c) => c.independentLearning.push({ ...entry, title: "CSE 121" }), /already listed as university coursework/);
+rejects("an impossible journal date", (c) => (project(c).journal = [{ date: "2026-02-30", title: "t", paragraphs: ["p"] }]), /real date/);
+rejects("an end date before the start date", (c) => c.experience.push({ ...role, startDate: "2026-05", endDate: "2026-01" }), /is before startDate/);
+
+// privacy and security
+rejects("a grade on a course record", (c) => (course(c).grade = "4.0"), /grade: is not an allowed field/);
+rejects("a phone field on the profile", (c) => (c.profile.phone = "x"), /phone: is not an allowed field/);
+rejects("a phone number inside text", (c) => (c.profile.more = "Call 206-555-0134"), /phone number/);
+rejects("a second email address", (c) => (c.profile.more = "Write to someone@example.org"), /email address other than/);
+rejects("something shaped like an access token", (c) => (project(c).details = `ghp_${"a".repeat(36)}`), /token or key/);
+rejects("a javascript: link", (c) => (project(c).links = [{ label: "x", url: "javascript:alert(1)" }]), /https/);
+rejects("a plain http link", (c) => (project(c).links = [{ label: "x", url: "http://example.com" }]), /https/);
+rejects("a protocol-relative link", (c) => (project(c).links = [{ label: "x", url: "//example.com" }]), /https/);
+rejects("a URL carrying credentials", (c) => (project(c).links = [{ label: "x", url: "https://u:p@example.com" }]), /without credentials/);
+rejects("a media path escaping public/", (c) => (project(c).media = [{ src: "/../package.json", alt: "a", width: 1, height: 1 }]), /inside public/);
+
+test("sitemap lists every static route and every project once", () => {
+    const routes = publicRoutes(content.projects);
+    const xml = buildSitemap(content.siteUrl, routes);
+    const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+
+    assert.equal(locations.length, content.staticRoutes.length + content.projects.length);
+    assert.equal(new Set(locations).size, locations.length);
+    for (const item of content.projects) {
+        assert.ok(locations.includes(`${content.siteUrl}/projects/${item.slug}`));
+    }
+});
