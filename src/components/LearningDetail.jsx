@@ -1,9 +1,3 @@
-const DAY = { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" };
-
-function Day({ value }) {
-    return <time dateTime={value}>{new Date(value).toLocaleDateString("en-US", DAY)}</time>;
-}
-
 function External({ href, children }) {
     return (
         <a href={href} target="_blank" rel="noreferrer">
@@ -35,7 +29,7 @@ function LearningDetail({ goal }) {
                                         <ul>
                                             {course.completed.map((module) => (
                                                 <li key={module.id}>
-                                                    {module.title}, <Day value={module.completedOn} />
+                                                    {module.title}
                                                     {module.learned && `. Learned: ${module.learned.join(", ")}`}
                                                 </li>
                                             ))}
@@ -58,8 +52,7 @@ function LearningDetail({ goal }) {
                                 <ul>
                                     {topic.problems.map((problem) => (
                                         <li key={problem.slug}>
-                                            <External href={problem.url}>{problem.title}</External>,{" "}
-                                            <Day value={problem.solvedOn} />
+                                            <External href={problem.url}>{problem.title}</External>
                                         </li>
                                     ))}
                                 </ul>
@@ -81,9 +74,7 @@ function LearningDetail({ goal }) {
                     <h3>Milestones</h3>
                     <ul className="learningList">
                         {goal.milestones.map((entry) => (
-                            <li key={`${entry.date} ${entry.title}`}>
-                                {entry.title}, <Day value={entry.date} />
-                            </li>
+                            <li key={entry.title}>{entry.title}</li>
                         ))}
                     </ul>
                 </>

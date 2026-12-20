@@ -1,11 +1,12 @@
 // What has actually been done. Add a record only for work you completed yourself.
-// Everything here is public. How to update: docs/learning-progress.md.
+// Everything here is public, so records carry no dates. How to update:
+// docs/learning-progress.md.
 
-// { slug: "two-sum", title: "Two Sum", topic: "arrays-hashing", solvedOn: "2027-01-02" }
+// { slug: "two-sum", title: "Two Sum", topic: "arrays-hashing" }
 export const solvedProblems = [];
 
-// { module: "supervised-1", completedOn: "2027-01-02", learned: ["Cost functions"] }
+// { module: "supervised-1", learned: ["Cost functions"] }
 export const completedModules = [];
 
-// { goal: "machine-learning-specialization", date: "2027-01-02", title: "..." }
+// { goal: "machine-learning-specialization", title: "..." }
 export const milestones = [];

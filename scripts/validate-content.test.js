@@ -121,14 +121,15 @@ test("the build step fails on invalid content and passes on the real content", (
 });
 
 // learning progress
-const solved = { slug: "two-sum", title: "Two Sum", topic: "arrays-hashing", solvedOn: "2026-01-02" };
-const done = { module: "supervised-1", completedOn: "2026-01-02" };
+const solved = { slug: "two-sum", title: "Two Sum", topic: "arrays-hashing" };
+const done = { module: "supervised-1" };
 const problems = (...records) => (c) => (c.progress.solvedProblems = records);
 
 rejects("a problem recorded twice", problems(solved, solved), /duplicate "two-sum"/);
 rejects("a problem under an unknown topic", problems({ ...solved, topic: "graphs" }), /no topic/);
-rejects("a problem solved in the future", problems({ ...solved, solvedOn: "2999-01-01" }), /in the future/);
-rejects("an impossible date", problems({ ...solved, solvedOn: "2026-02-30" }), /real date/);
+rejects("a solved date on a problem", problems({ ...solved, solvedOn: "2026-01-02" }), /solvedOn: is not an allowed field/);
+rejects("a completion date on a module", (c) => (c.progress.completedModules = [{ ...done, completedOn: "2026-01-02" }]), /completedOn: is not an allowed field/);
+rejects("a date on a milestone", (c) => (c.progress.milestones = [{ goal: "python-problem-solving", title: "T", date: "2026-01-02" }]), /date: is not an allowed field/);
 rejects("a username on a problem", problems({ ...solved, username: "someone" }), /username: is not an allowed field/);
 rejects("a module that is not in the curriculum", (c) => (c.progress.completedModules = [{ ...done, module: "x-1" }]), /no module/);
 rejects("a milestone for an unknown goal", (c) => (c.progress.milestones = [{ goal: "x", date: "2026-01-02", title: "T" }]), /no goal/);
@@ -149,7 +150,7 @@ test("shows no progress until something is recorded, then counts only records", 
     const empty = buildLearning(content.independentLearning, none);
     assert.deepEqual(empty.map((goal) => goal.progress), [null, null]);
 
-    const later = { ...solved, slug: "valid-anagram", solvedOn: "2026-01-03" };
+    const later = { ...solved, slug: "valid-anagram" };
     const [ml, python] = buildLearning(content.independentLearning, {
         ...none,
         solvedProblems: [solved, later],
@@ -157,8 +158,8 @@ test("shows no progress until something is recorded, then counts only records", 
     });
     assert.equal(ml.progress, "1 of 10 modules completed");
     assert.equal(python.progress, "2 of 25 problems solved");
-    assert.deepEqual(python.topics[0].problems.map((p) => p.slug), ["valid-anagram", "two-sum"]);
-    assert.equal(python.topics[0].problems[1].url, "https://leetcode.com/problems/two-sum/");
+    assert.deepEqual(python.topics[0].problems.map((p) => p.slug), ["two-sum", "valid-anagram"]);
+    assert.equal(python.topics[0].problems[0].url, "https://leetcode.com/problems/two-sum/");
 });
 
 // favorites

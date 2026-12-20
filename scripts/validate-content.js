@@ -403,9 +403,6 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
     unique(moduleIds, "independentLearning.modules.id");
     unique(topicIds, "independentLearning.topics.id");
 
-    // A day of slack, since the build may run in an earlier time zone than the record.
-    const latest = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
-    const pastDay = (value) => day(value) ?? (value > latest ? "is in the future" : null);
     const known = (ids, what) => (value) => (ids.includes(value) ? null : `no ${what} with id "${value}"`);
 
     const progressOk = shape(input.progress, "progress", {
@@ -418,15 +415,15 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
     const solved = Array.isArray(input.progress.solvedProblems) ? input.progress.solvedProblems : [];
     const finished = Array.isArray(input.progress.completedModules) ? input.progress.completedModules : [];
     each(solved, "progress.solvedProblems", (problem, at) =>
-        shape(problem, at, { slug, title: text, topic: known(topicIds, "topic"), solvedOn: pastDay })
+        shape(problem, at, { slug, title: text, topic: known(topicIds, "topic") })
     );
     unique(solved.map((problem) => problem?.slug), "progress.solvedProblems.slug");
     each(finished, "progress.completedModules", (record, at) =>
-        shape(record, at, { module: known(moduleIds, "module"), completedOn: pastDay }, { learned: textList })
+        shape(record, at, { module: known(moduleIds, "module") }, { learned: textList })
     );
     unique(finished.map((record) => record?.module), "progress.completedModules.module");
     each(input.progress.milestones, "progress.milestones", (entry, at) =>
-        shape(entry, at, { goal: known(goals.map((goal) => goal.id), "goal"), date: pastDay, title: text })
+        shape(entry, at, { goal: known(goals.map((goal) => goal.id), "goal"), title: text })
     );
 
     // A goal's status may not contradict its records.

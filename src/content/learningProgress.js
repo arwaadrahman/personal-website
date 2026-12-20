@@ -1,7 +1,6 @@
 // Joins the curriculum with the progress records. The page renders only this
-// shape, so records from a future integration need no UI change.
-
-const newestFirst = (key) => (a, b) => b[key].localeCompare(a[key]);
+// shape, so records from a future integration need no UI change. Records are listed
+// in the order they were written; none carries a date.
 
 export function buildLearning(goals, { solvedProblems, completedModules, milestones }) {
     return goals.map((goal) => {
@@ -17,8 +16,7 @@ export function buildLearning(goals, { solvedProblems, completedModules, milesto
         const topicIds = new Set((goal.topics ?? []).map((topic) => topic.id));
         const problems = solvedProblems
             .filter((problem) => topicIds.has(problem.topic))
-            .map((problem) => ({ ...problem, url: `https://leetcode.com/problems/${problem.slug}/` }))
-            .sort(newestFirst("solvedOn"));
+            .map((problem) => ({ ...problem, url: `https://leetcode.com/problems/${problem.slug}/` }));
         const topics = (goal.topics ?? []).map((topic) => ({
             ...topic,
             problems: problems.filter((problem) => problem.topic === topic.id),
@@ -39,7 +37,7 @@ export function buildLearning(goals, { solvedProblems, completedModules, milesto
             topics,
             progress,
             solved: problems.length,
-            milestones: milestones.filter((entry) => entry.goal === goal.id).sort(newestFirst("date")),
+            milestones: milestones.filter((entry) => entry.goal === goal.id),
         };
     });
 }

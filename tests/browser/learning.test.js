@@ -37,8 +37,10 @@ describe("learning progress", () => {
             const view = await text(page, ".learningGrid");
 
             assert.match(view, /1 of 3 modules completed/);
-            assert.match(view, /Introduction to Machine Learning, Jan 2, 2026\. Learned: Synthetic concept/);
+            assert.match(view, /Introduction to Machine Learning\. Learned: Synthetic concept/);
             assert.match(view, /Synthetic milestone/);
+            assert.doesNotMatch(await text(page, ".learningList"), /20\d\d|Jan|Feb|Dec/);
+            assert.equal(await page.eval(`document.querySelectorAll(".learningCard time").length`), 0);
             assert.match(view, /<b>Markup<\/b>/);
             assert.equal(await page.eval(`document.querySelectorAll(".learningCard b").length`), 0);
             assert.deepEqual(
