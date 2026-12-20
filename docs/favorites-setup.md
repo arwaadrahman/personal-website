@@ -6,8 +6,8 @@ owner should do these steps. Until then the source reports "not configured".
 ## What the account can reach
 
 It gets Viewer access to the one spreadsheet, so it could read every tab in it. The
-sync asks only for the header row of the "TV Shows" tab and its `Content`, `Genre`
-and `Personal Rating` columns. Keep anything sensitive in a different file.
+sync asks only for the header row of the "TV Shows" tab and its `Content` and
+`Personal Rating` columns. Keep anything sensitive in a different file.
 
 ## Common steps
 
@@ -38,7 +38,7 @@ export GOOGLE_ACCESS_TOKEN="$(curl -s -X POST \
   "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${SA}:generateAccessToken" \
   | python3 -c 'import json,sys; print(json.load(sys.stdin)["accessToken"])')"
 npm run sync -- --source=favorites
-git diff src/synced/favorites.json
+cat private/review/favorites.json   # private draft; see publishing.md
 unset GOOGLE_ACCESS_TOKEN
 ```
 
@@ -66,12 +66,13 @@ gcloud iam service-accounts add-iam-policy-binding "$SA" --project="$PROJECT_ID"
   --member="principalSet://iam.googleapis.com/projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/github/attribute.repository_id/$REPO_ID"
 ```
 
-The condition admits only this repository's `main` branch. When scheduling is
-authorized, the workflow needs these changes (not made yet):
+The condition admits only this repository's `main` branch. The workflow only checks
+that the sheet can be read; it saves and publishes nothing. If scheduling is ever
+authorized, it needs these changes (not made yet):
 
 ```yaml
 permissions:
-    contents: write
+    contents: read
     id-token: write # lets the job request its identity token
 
 # before the sync step
@@ -98,18 +99,18 @@ Create a JSON key for the service account and save it outside this repository.
 export GOOGLE_SERVICE_ACCOUNT_KEY_FILE="$HOME/path/outside/the/repo/key.json"
 export FAVORITES_SHEET_ID="paste-the-id"
 npm run sync -- --source=favorites
-git diff src/synced/favorites.json
+cat private/review/favorites.json   # private draft; see publishing.md
 ```
 
 For scheduled runs, add the Actions secrets `GOOGLE_SERVICE_ACCOUNT_KEY` (the whole
 file) and `FAVORITES_SHEET_ID`.
 
-## Before committing
+## Before publishing
 
-Read the diff: everything in it becomes public. To keep a title off the site, add it
-to `hidden` in `src/content/sources.js` and run the sync again. Once scheduling is
-enabled, rating changes publish without review. This repository's workflow logs are
-public; the sync prints only counts, column names and error types.
+The sync writes a private draft. Choose what to show as described in
+`publishing.md`; ratings and genres are never published. To keep a title out of the
+draft, add it to `hidden` in `src/content/sources.js`. This repository's workflow
+logs are public; the sync prints only counts, column names and error types.
 
 ## Revoking
 

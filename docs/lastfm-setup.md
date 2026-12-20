@@ -1,7 +1,8 @@
-# Setting up In rotation (Last.fm)
+# Last.fm (disabled)
 
-The About page can list your five most-listened-to artists. It stays hidden, and the
-sync writes nothing, until the steps below are done.
+Last.fm is not in use and the site has no view for its data. Music on the About page
+is chosen by hand (`publishing.md`). These notes are kept in case that changes; the
+sync would write only a private draft.
 
 ## Before you start
 
@@ -22,19 +23,8 @@ yourself; this is not legal advice.
 3. Request approval (below). Wait for a written yes.
 4. Record its date as `music.writtenApproval` in `src/content/sources.js`, for
    example `writtenApproval: "2027-01-15"`, and follow any conditions attached.
-5. Preview, then write:
-
-```bash
-read -rs LASTFM_API_KEY && export LASTFM_API_KEY     # not saved in shell history
-export LASTFM_USERNAME="your-username"
-npm run sync -- --source=music --dry-run             # works before approval
-npm run sync -- --source=music
-git diff src/synced/music.json                       # review before committing
-```
-
-For the GitHub Actions workflow, add repository secrets named `LASTFM_API_KEY` and
-`LASTFM_USERNAME`. Vercel needs neither. Never use a `VITE_` prefix or commit them.
-The workflow stays disabled unless the variable `SYNC_ENABLED` is `true`.
+5. Preview with `npm run sync -- --source=music --dry-run`. The variables are
+   `LASTFM_API_KEY` and `LASTFM_USERNAME`; never use a `VITE_` prefix or commit them.
 
 ## Approval request
 
@@ -58,26 +48,7 @@ The terms name no address for approvals. The API introduction publishes
 If the answer to the first is no, do not commit the file; the storage design has to
 change first.
 
-## How it behaves
+## If it is ever used
 
-- Uses Last.fm's rolling `1month` period, not a calendar month, and says so.
-- Fetches once per UTC calendar month. Later runs report "not due".
-- A failed or empty response keeps the previous snapshot.
-- The section is hidden once the snapshot is over 70 days old. This is checked in
-  the visitor's browser, so the old file is still in the built site.
-- The new file reaches the site only when committed and deployed.
-
-## Privacy
-
-- Only rank, artist name and artist link are saved. No username, play counts,
-  timestamps, track history or raw responses.
-- Git history keeps every committed snapshot, a month-by-month record of your taste.
-- Your username is not published by this site. If your Last.fm profile is public,
-  anyone who knows the username can see your listening there.
-- Check each new list before committing; an artist name can say something personal.
-
-## Turning it off
-
-Set `writtenApproval` back to `null`, restore `src/synced/music.json` to an empty
-`items` list with `"updatedAt": null`, deploy, and remove the two secrets. The terms
-require deleting stored data if your API access ends.
+Check the terms again first. Showing a ranked list would need a new view and a new
+decision about storing it in a public repository.
