@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 
 import { syncSources } from "../../src/content/sources.js";
 import { runSource } from "./framework.js";
+import { writeReport } from "./report.js";
 import { sources } from "./sources/index.js";
 
 const args = process.argv.slice(2);
@@ -34,5 +35,7 @@ for (const { source, status, count, error, warnings } of results) {
     console.log(`${source}: ${status}${error ? ` (${error})` : ` (${count} records)`}`);
     for (const warning of warnings) console.log(`  warning: ${warning}`);
 }
+
+if (!args.includes("--dry-run")) writeReport(path.resolve(dir, "../../.sync-status.json"), results);
 
 process.exitCode = results.some((result) => result.status === "failed") ? 1 : 0;

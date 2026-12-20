@@ -5,7 +5,9 @@ Written by `npm run sync`, one file per source. Do not edit by hand.
 - `npm run sync -- --dry-run` fetches and validates without writing.
 - `--source=name` runs one source. `--allow-empty` accepts a source that is now empty.
 - A file changes only when its records change, so `updatedAt` is the last change,
-  not the last check. The site calls a feed stale 60 days after that.
+  not the last check. Unchanged records are never labelled out of date.
+- Health (last attempt, last success, error) goes to the ignored
+  `.sync-status.json` and, in GitHub Actions, the run summary.
 - A failed source keeps its earlier file and the command exits with an error.
 
 `src/content/` is curated and changes only with owner approval. This folder is for

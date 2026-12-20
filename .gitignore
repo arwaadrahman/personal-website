@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Local sync health report
+.sync-status.json
+
 # Environment files and credentials (never commit real values).
 # Sanitized examples such as .env.example are allowed; they must contain
 # placeholder values only.

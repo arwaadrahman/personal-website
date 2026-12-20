@@ -1,5 +1,5 @@
-// A list filled by the sync job. It says plainly when there is nothing to show or
-// the records may be old. The data ships with the page, so there is no loading state.
+// A list filled by the sync job. It says plainly when there is nothing to show.
+// The data ships with the page, so there is no loading state.
 
 const DAY = { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" };
 const formatDay = (value) => new Date(value).toLocaleDateString("en-US", DAY);
@@ -24,7 +24,6 @@ function SyncedFeed({ id, title, feed, emptyText, itemKey, renderItem, source })
 
             <p className="syncedMeta">
                 {updatedAt && <>Last changed <time dateTime={updatedAt}>{formatDay(updatedAt)}</time>. </>}
-                {state === "stale" && <strong>This may be out of date. </strong>}
                 <a href={source.url} target="_blank" rel="noreferrer">
                     {source.label}
                 </a>

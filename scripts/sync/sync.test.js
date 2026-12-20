@@ -9,6 +9,7 @@ import { afterEach, beforeEach, describe, test } from "node:test";
 import { feedState } from "../../src/content/feedState.js";
 import { syncSources } from "../../src/content/sources.js";
 import { fetchText, runSource } from "./framework.js";
+import { buildReport } from "./report.js";
 import { github } from "./sources/github.js";
 import { letterboxd, parseFeed } from "./sources/letterboxd.js";
 
@@ -171,13 +172,22 @@ describe("github", () => {
     }
 });
 
-test("a feed is unavailable, empty, ready or stale", () => {
-    const feed = { updatedAt: "2026-05-01T00:00:00Z", items: [{}] };
-
+test("a feed is unavailable, empty or ready, however old", () => {
     assert.equal(feedState({ updatedAt: null, items: [] }), "unavailable");
-    assert.equal(feedState({ ...feed, items: [] }, FIRST), "empty");
-    assert.equal(feedState(feed, new Date("2026-06-29T00:00:00Z")), "ready");
-    assert.equal(feedState(feed, new Date("2026-07-02T00:00:00Z")), "stale");
+    assert.equal(feedState({ updatedAt: "2020-01-01T00:00:00Z", items: [] }), "empty");
+    assert.equal(feedState({ updatedAt: "2020-01-01T00:00:00Z", items: [{}] }), "ready");
+});
+
+test("health records the last success separately from data changes", () => {
+    const ok = buildReport({}, [{ source: "github", status: "unchanged" }], FIRST);
+    const failed = buildReport(ok, [{ source: "github", status: "failed", error: "HTTP 500" }], LATER);
+
+    assert.deepEqual(failed.github, {
+        lastAttempt: LATER.toISOString(),
+        lastSuccess: FIRST.toISOString(),
+        status: "failed",
+        error: "HTTP 500",
+    });
 });
 
 test("the scheduled workflow stays gated", () => {

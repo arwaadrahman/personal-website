@@ -196,11 +196,11 @@ describe("rendered content", () => {
         }
     });
 
-    test("an old synced feed says so and renders its text inertly", async () => {
+    test("an old synced feed is not called stale and renders its text inertly", async () => {
         await page.goto("/about");
 
-        assert.equal(await page.eval(`document.querySelector("#recent-films").dataset.state`), "stale");
-        assert.match((await texts("#recent-films .syncedMeta")).join(""), /may be out of date/);
+        assert.equal(await page.eval(`document.querySelector("#recent-films").dataset.state`), "ready");
+        assert.doesNotMatch((await texts("#recent-films")).join(""), /out of date|stale/i);
         assert.deepEqual(await texts("#recent-films li a"), ["<img src=x onerror=alert(1)>"]);
         assert.equal(await page.eval(`document.querySelectorAll("#recent-films img").length`), 0);
         assert.equal(

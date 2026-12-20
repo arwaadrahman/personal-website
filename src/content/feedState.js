@@ -1,12 +1,8 @@
-// What to say about a synced feed. Worked out in the browser, so a feed can turn
-// stale without a new deployment.
+// What to say about a synced feed. Age is not a fault: records that have not
+// changed are still current. Whether syncing works is an operational matter
+// (scripts/sync/report.js) and is never published.
 
-export const STALE_AFTER_DAYS = 60;
-
-export function feedState(feed, now = new Date()) {
+export function feedState(feed) {
     if (!feed?.updatedAt) return "unavailable";
-    if (!feed.items.length) return "empty";
-
-    const age = now.getTime() - Date.parse(feed.updatedAt);
-    return age > STALE_AFTER_DAYS * 86_400_000 ? "stale" : "ready";
+    return feed.items.length ? "ready" : "empty";
 }
