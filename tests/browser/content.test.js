@@ -205,7 +205,7 @@ describe("rendered content", () => {
         assert.match((await texts(".termArchive")).join(""), /does not indicate a result/);
     });
 
-    test("the learning page shows goals as planned, with no invented progress", async () => {
+    test("the learning page shows each goal's status, with no invented progress", async () => {
         await page.goto("/learning");
 
         assert.deepEqual(await texts(".learningCard h2"), learning.map((entry) => entry.title));

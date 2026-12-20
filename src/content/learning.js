@@ -10,7 +10,7 @@ export const independentLearning = [
     {
         id: "machine-learning-specialization",
         title: "Machine Learning Specialization",
-        statusType: "planned",
+        statusType: "in-progress",
         period: "Winter break 2026",
         provider: "Andrew Ng · DeepLearning.AI and Stanford Online, on Coursera",
         url: "https://www.coursera.org/specializations/machine-learning-introduction",
@@ -19,7 +19,7 @@ export const independentLearning = [
     {
         id: "python-problem-solving",
         title: "Python algorithmic problem-solving",
-        statusType: "planned",
+        statusType: "in-progress",
         period: "Winter break 2026",
         summary: "Structured LeetCode practice to build problem-solving habits in Python.",
         target: "25 practice problems over winter break",

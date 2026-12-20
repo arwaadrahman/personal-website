@@ -27,9 +27,9 @@ export const profile = {
         },
         {
             id: "currently-learning",
-            label: "Learning next",
+            label: "Currently learning",
             headline: "Machine learning and Python problem-solving",
-            body: "Over winter break I plan to start supervised learning and work through structured practice problems, building toward analytics and machine learning work.",
+            body: "Over winter break I am working on supervised learning and structured practice problems, building toward analytics and machine learning work.",
         },
     ],
     more: "Outside of coursework and projects, I am into sports, games, TV, design, photography, and reading. I like building things that feel useful, personal, and visually intentional.",

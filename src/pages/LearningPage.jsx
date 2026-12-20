@@ -15,8 +15,8 @@ function LearningPage() {
                 <h1>Learning</h1>
 
                 <p className="pageLead">
-                    Independent study, kept separate from my university coursework. Entries
-                    marked planned are goals, not progress.
+                    Independent study, kept separate from my university coursework. An entry
+                    marked in progress has been started, not finished.
                 </p>
             </section>
 
