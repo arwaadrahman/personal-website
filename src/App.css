@@ -1178,7 +1178,7 @@ a {
 
 .modalLinks {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -1207,22 +1207,6 @@ a {
 .linkedinModal:hover {
   background: #0a66c2;
   color: #ffffff;
-}
-
-.themeDark .resumeModal {
-  border-color: #f0e6d6;
-  color: #f0e6d6;
-}
-
-.resumeModal:hover {
-  background: var(--pink);
-  color: var(--cream-light);
-}
-
-.themeDark .resumeModal:hover {
-  background: var(--pink);
-  color: #f0e6d6;
-  border-color: #f0e6d6;
 }
 
 /* Pages */
@@ -2357,18 +2341,6 @@ a {
   .linkedinModal {
     background: #0a66c2;
     color: #ffffff;
-  }
-
-  .resumeModal {
-    background: var(--pink);
-    color: #f0e6d6;
-    border-color: #151722;
-  }
-
-  .themeDark .resumeModal {
-    background: var(--pink);
-    color: #f0e6d6;
-    border-color: #f0e6d6;
   }
 
   /* Final centering fix for Current Rotation in-progress stickers */

@@ -101,15 +101,6 @@ function ContactModal({ isOpen, onClose }) {
                     >
                         LinkedIn
                     </a>
-
-                    <a
-                        className="modalButton resumeModal"
-                        href={profile.contact.resume}
-                        target="_blank"
-                        rel="noreferrer"
-                    >
-                        Resume
-                    </a>
                 </div>
             </section>
         </div>

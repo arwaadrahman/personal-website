@@ -37,6 +37,5 @@ export const profile = {
         email: "arwaadar@gmail.com",
         github: "https://github.com/arwaadrahman",
         linkedin: "https://www.linkedin.com/in/arwaad/",
-        resume: "/Arwaad_Rahman_Resume.pdf",
     },
 };

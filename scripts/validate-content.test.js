@@ -77,6 +77,7 @@ rejects("an insecure course link", (c) => (c.independentLearning[0].url = "http:
 
 // privacy and security
 rejects("a grade on a course record", (c) => (course(c).grade = "4.0"), /grade: is not an allowed field/);
+rejects("a résumé link while the download is withdrawn", (c) => (c.profile.contact.resume = "/favicon.png"), /resume: is not an allowed field/);
 rejects("a phone field on the profile", (c) => (c.profile.phone = "x"), /phone: is not an allowed field/);
 rejects("a phone number inside text", (c) => (c.profile.more = "Call 206-555-0134"), /phone number/);
 rejects("a second email address", (c) => (c.profile.more = "Write to someone@example.org"), /email address other than/);

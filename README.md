@@ -42,7 +42,7 @@ src/
 ├── App.jsx       # Application shell, routes, theme, and modal state
 └── App.css       # Global visual system and responsive styling
 
-public/            # Static assets, resume, favicon, sitemap, and robots.txt
+public/            # Static assets, favicon, sitemap, and robots.txt
 ```
 
 ## Run locally

@@ -168,7 +168,6 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
             email: (value) => (/^[^\s@?&]+@[^\s@?&]+\.[a-z]{2,}$/i.test(value) ? null : "must be a plain email address"),
             github: httpsUrl,
             linkedin: httpsUrl,
-            resume: publicFile,
         });
     }
 

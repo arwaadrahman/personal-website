@@ -54,22 +54,22 @@ describe("contact dialog", () => {
         const links = await page.eval(
             `[...document.querySelectorAll("[role=dialog] a")].map((a) => a.getAttribute("href"))`
         );
-        const { email, github, linkedin, resume } = profile.contact;
+        const { email, github, linkedin } = profile.contact;
 
-        assert.deepEqual(links, [`mailto:${email}`, github, linkedin, resume]);
+        assert.deepEqual(links, [`mailto:${email}`, github, linkedin]);
     });
 
     test("keeps Tab and Shift+Tab inside the dialog", async () => {
         await openFromConnect();
 
         const order = [await focused()];
-        for (let i = 0; i < 5; i++) {
+        for (let i = 0; i < 4; i++) {
             await page.key("Tab");
             order.push(await focused());
         }
 
-        assert.equal(order[5], order[0]);
-        assert.equal(new Set(order).size, 5);
+        assert.equal(order[4], order[0]);
+        assert.equal(new Set(order).size, 4);
         assert.ok(
             await page.eval(
                 `document.querySelector("[role=dialog]").contains(document.activeElement)`
@@ -77,7 +77,7 @@ describe("contact dialog", () => {
         );
 
         await page.key("Tab", { shift: true });
-        assert.equal(await focused(), order[4]);
+        assert.equal(await focused(), order[3]);
     });
 
     test("Escape closes it and restores focus", async () => {
