@@ -1,0 +1,219 @@
+import assert from "node:assert/strict";
+import { after, before, beforeEach, describe, test } from "node:test";
+
+import { IS_VISIBLE, startSite } from "./harness.js";
+
+const ROUTES = ["/", "/about", "/coursework", "/projects/policy-analysis"];
+
+// [label, page, text selector, background selector, element to hover, minimum ratio]
+const CONTRAST = [
+    ["About name on teal", "/", ".aboutMainLink h1", ".aboutTile", ".aboutTile", 3],
+    ["About kicker on teal", "/", ".aboutTile .tileKicker", ".aboutTile", ".aboutTile"],
+    ["highlight label", "/", ".weeklyHighlightLabel", ".weeklyHighlightLabel", ".highlightTile"],
+    ["highlight tag", "/", ".highlightTile .tagRow span", ".highlightTile .tagRow span", ".highlightTile"],
+    ["See more button", "/", ".tileCTA", ".tileCTA", ".highlightTile"],
+    ["In rotation badge", "/", ".aboutMiniLabel", ".aboutMiniLabel"],
+    ["nav hover", "/", ".mainNav a", ".mainNav a", ".mainNav a"],
+    ["completed course code", "/coursework", ".course-completed strong", ".course-completed"],
+    ["snapshot label", "/about", ".aboutSnapshotGrid span", ".aboutSnapshotGrid div"],
+    ["rotation card label", "/about", ".aboutRotationCard > div:last-child span", ".aboutRotationCard"],
+    ["page button", "/projects/policy-analysis", ".pageButton", ".pageButton"],
+];
+
+describe("accessibility", () => {
+    let site;
+    let page;
+
+    before(async () => {
+        site = await startSite();
+        page = site.page;
+        await page.send("DOM.enable");
+        await page.send("CSS.enable");
+    });
+    after(() => site?.close());
+
+    beforeEach(async () => {
+        await page.desktop();
+        await page.emulate({ "prefers-color-scheme": "light", "prefers-reduced-motion": "no-preference" });
+        await page.move(5, 700);
+    });
+
+    for (const [width, height] of [[1440, 900], [1024, 768], [390, 844]]) {
+        test(`at ${width}px every keyboard stop is visible with a focus ring`, async () => {
+            // Reduced motion removes transitions, so state can be read straight away.
+            await page.emulate({ "prefers-reduced-motion": "reduce" });
+            await page.desktop(width, height);
+
+            for (const route of ROUTES) {
+                await page.goto(route);
+                const seen = new Set();
+
+                for (let i = 0; i < 40; i++) {
+                    await page.key("Tab");
+                    const stop = await page.eval(`(() => {
+                        const el = document.activeElement;
+                        if (!el || el === document.body) return null;
+                        const style = getComputedStyle(el);
+                        return {
+                            id: (el.getAttribute("aria-label") || el.textContent.trim()) + "|" + el.className,
+                            visible: (${IS_VISIBLE})(el),
+                            outline: style.outlineStyle + " " + style.outlineWidth,
+                        };
+                    })()`);
+
+                    if (!stop || seen.has(stop.id)) break;
+                    seen.add(stop.id);
+                    assert.ok(stop.visible, `${route}: ${stop.id} is hidden while focused`);
+                    assert.equal(stop.outline, "solid 3px", `${route}: ${stop.id}`);
+                }
+
+                assert.ok(seen.size > 2, `${route}: only ${seen.size} keyboard stops`);
+            }
+        });
+    }
+
+    test("content shown on hover is also shown on keyboard focus", async () => {
+        await page.goto("/");
+        assert.equal(await page.visible(".rotationPanel"), false);
+        assert.equal(await page.visible(".highlightReveal p"), false);
+
+        await page.eval(`document.querySelector(".aboutMainLink").focus({ focusVisible: true })`);
+        await page.sleep(500);
+        assert.ok(await page.visible(".rotationPanel"));
+
+        await page.goto("/");
+        for (let i = 0; i < 20; i++) {
+            await page.key("Tab");
+            if (await page.eval(`document.activeElement.classList.contains("highlightTile")`)) break;
+        }
+        await page.sleep(500);
+        assert.ok(await page.visible(".highlightReveal p"));
+        assert.ok(await page.visible(".tileCTA"));
+    });
+
+    for (const [width, height] of [[1366, 1024], [1024, 768]]) {
+        test(`touch at ${width}px: hover content is shown and there is no custom cursor`, async () => {
+            await page.touch(width, height);
+            await page.goto("/");
+
+            for (const selector of [".rotationPanel", ".highlightReveal p"]) {
+                await page.eval(
+                    `document.querySelector("${selector}").scrollIntoView({ block: "center", behavior: "instant" })`
+                );
+                assert.ok(await page.visible(selector), selector);
+            }
+
+            assert.equal(await page.eval(`!!document.querySelector(".cursorRing")`), false);
+        });
+    }
+
+    test("the custom cursor appears only after the mouse moves", async () => {
+        await page.goto("/about");
+        assert.equal(await page.eval(`!!document.querySelector(".cursorRing")`), false);
+        await page.move(300, 400);
+        await page.sleep(100);
+        assert.equal(await page.eval(`!!document.querySelector(".cursorRing")`), true);
+    });
+
+    test("reduced motion stops animations and transitions", async () => {
+        const motion = () =>
+            page.eval(`({
+                bubble: getComputedStyle(document.querySelector(".gradientBubble")).animationName,
+                ribbon: getComputedStyle(document.querySelector(".softRibbon")).animationName,
+                grid: getComputedStyle(document.querySelector(".appShell"), "::before").animationName,
+                streak: getComputedStyle(document.querySelector(".shootingStreak")).display,
+                transition: parseFloat(getComputedStyle(document.querySelector(".homeTile")).transitionDuration),
+            })`);
+
+        await page.goto("/");
+        assert.equal((await motion()).bubble, "bubbleFloat");
+        assert.equal((await motion()).streak, "block");
+
+        await page.emulate({ "prefers-reduced-motion": "reduce" });
+        await page.goto("/");
+        const { transition, ...rest } = await motion();
+        assert.deepEqual(rest, { bubble: "none", ribbon: "none", grid: "none", streak: "none" });
+        assert.ok(transition < 0.001);
+    });
+
+    for (const theme of ["light", "dark"]) {
+        test(`text contrast meets WCAG AA in the ${theme} theme`, async () => {
+            await page.emulate({ "prefers-color-scheme": theme, "prefers-reduced-motion": "reduce" });
+
+            const checks = [...CONTRAST];
+            if (theme === "dark") checks.push(["active theme button", "/", ".modeButton", ".modeButton"]);
+
+            for (const [label, route, text, background, hover, minimum = 4.5] of checks) {
+                await page.goto(route);
+
+                if (hover) {
+                    const { root } = await page.send("DOM.getDocument", { depth: -1 });
+                    const { nodeId } = await page.send("DOM.querySelector", { nodeId: root.nodeId, selector: hover });
+                    await page.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: ["hover"] });
+                    await page.sleep(100);
+                }
+
+                const ratio = await page.eval(`(() => {
+                    const parse = (color) => color.match(/[\\d.]+/g).map(Number);
+                    const luminance = (rgb) => rgb.slice(0, 3)
+                        .map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4))
+                        .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+                    const text = document.querySelector('${text}');
+                    let surface = document.querySelector('${background}');
+                    while (surface && (parse(getComputedStyle(surface).backgroundColor)[3] ?? 1) === 0) {
+                        surface = surface.parentElement;
+                    }
+                    const a = luminance(parse(getComputedStyle(text).color));
+                    const b = luminance(parse(getComputedStyle(surface).backgroundColor));
+                    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+                })()`);
+
+                assert.ok(ratio >= minimum, `${label}: ${ratio.toFixed(2)}:1, needs ${minimum}:1`);
+            }
+        });
+    }
+
+    test("the fixed header does not cover page content on load", async () => {
+        for (const width of [901, 1024, 1080, 1200, 1440]) {
+            await page.desktop(width, 768);
+
+            for (const route of ROUTES) {
+                await page.goto(route);
+                const gap = await page.eval(`(() => {
+                    const header = document.querySelector("header").getBoundingClientRect();
+                    const first = document.querySelector("main :is(.homeTile, .pagePanel, section, article)");
+                    return Math.round(first.getBoundingClientRect().top - header.bottom);
+                })()`);
+
+                assert.ok(gap >= 0, `${route} at ${width}px: header overlaps content by ${-gap}px`);
+            }
+        }
+    });
+
+    test("About images declare their real size and the layout does not shift", async () => {
+        await page.goto("/about");
+        await page.eval(`Promise.all([...document.images].map((image) => {
+            image.loading = "eager";
+            return image.decode();
+        }))`);
+
+        const images = await page.eval(`[...document.images].map((image) => ({
+            src: image.getAttribute("src"),
+            declared: image.getAttribute("width") + "x" + image.getAttribute("height"),
+            natural: image.naturalWidth + "x" + image.naturalHeight,
+        }))`);
+
+        assert.ok(images.length > 0);
+        for (const image of images) assert.equal(image.declared, image.natural, image.src);
+
+        const shift = await page.eval(`new Promise((done) => {
+            let total = 0;
+            new PerformanceObserver((list) => {
+                for (const entry of list.getEntries()) total += entry.value;
+            }).observe({ type: "layout-shift", buffered: true });
+            setTimeout(() => done(total), 600);
+        })`);
+
+        assert.ok(shift < 0.05, `cumulative layout shift ${shift}`);
+    });
+});

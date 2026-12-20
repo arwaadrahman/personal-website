@@ -6,6 +6,7 @@ import { test } from "node:test";
 import { publicRoutes } from "../src/content/routes.js";
 import { buildSitemap } from "./sitemap.js";
 import { content, validateContent } from "./validate-content.js";
+import contentPlugin from "./vite-plugin-content.js";
 
 function rejects(name, mutate, expected) {
     test(`rejects ${name}`, () => {
@@ -82,4 +83,20 @@ test("sitemap lists every static route and every project once", () => {
     for (const item of content.projects) {
         assert.ok(locations.includes(`${content.siteUrl}/projects/${item.slug}`));
     }
+});
+
+test("the build step fails on invalid content and passes on the real content", () => {
+    const run = (input) => {
+        const context = {
+            error(message) {
+                throw new Error(message);
+            },
+        };
+        contentPlugin(input).buildStart.call(context);
+    };
+    const broken = structuredClone(content);
+    broken.projects[0].statusType = "shipped";
+
+    assert.throws(() => run(broken), /Content validation failed/);
+    assert.doesNotThrow(() => run(content));
 });

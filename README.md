@@ -59,6 +59,12 @@ npm run build
 npm run preview
 ```
 
+Before committing, run the checks (see [tests/README.md](tests/README.md)):
+
+```bash
+npm run test:all
+```
+
 ## Design direction
 
 The visual direction evolved through several iterations before settling on the current dashboard interface. I wanted the site to feel less like a template and more like a personal system: strong tile hierarchy, compact navigation, clear status labels, and motion that adds personality without becoming the main content.
