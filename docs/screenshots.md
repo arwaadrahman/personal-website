@@ -11,8 +11,7 @@ synthetic data for every capture.
    real ones, stop: it is using your own data directory.
 3. Create invented areas, projects and tasks. For calendar views, connect only a
    throwaway Google account holding invented events.
-4. Leave Finance closed.
-5. Suggested shots: Home with Ion Core, Today, the command palette, the week view.
+4. Capture only these views: Home with Ion Core, Today, the command palette, the week view.
 
 ## RooMe
 
