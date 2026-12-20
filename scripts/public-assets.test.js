@@ -14,3 +14,14 @@ test("public/ holds no documents", () => {
 
     assert.deepEqual(documents, [], "publishing a document needs the owner's approval");
 });
+
+test("the site icon and profile photo carry no embedded metadata", () => {
+    const read = (file) => fs.readFileSync(path.join(PUBLIC_DIR, file));
+
+    for (const chunk of ["eXIf", "iTXt", "tEXt", "zTXt"]) {
+        assert.equal(read("favicon.png").includes(chunk), false, `favicon.png has a ${chunk} chunk`);
+    }
+    for (const block of ["Exif\0\0", "ns.adobe.com/xap", "Photoshop 3.0"]) {
+        assert.equal(read("about/arwaad-profile.jpg").includes(block), false, `profile photo has ${block}`);
+    }
+});
