@@ -12,13 +12,13 @@ export const currentRotation = [
         id: "listening",
         label: "Listening",
         value: "The 1975",
-        href: "https://open.spotify.com/search/The%201975",
+        href: "https://open.spotify.com/artist/3mIj9lX2MWuHmhNCA7LSCW",
     },
     {
         id: "watching",
         label: "Watching",
         value: "Star Wars: The Clone Wars",
-        href: "https://www.imdb.com/find/?q=Star+Wars%3A+The+Clone+Wars",
+        href: "https://www.imdb.com/title/tt0458290/",
     },
     {
         id: "reading",
