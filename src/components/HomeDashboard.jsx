@@ -61,13 +61,14 @@ function HomeDashboard() {
                 </article>
 
                 <Link className="homeTile highlightTile" to={projectPath(featuredProject.slug)}>
-                    <div
-                        className={`projectMiniStatus ${projectStatusStyle(featuredProject.statusType).label}`}
-                    >
-                        {featuredProject.status}
-                    </div>
-                    <div className="highlightLabel weeklyHighlightLabel">
-                        Flagship project
+                    <div className="tileBadges">
+                        <span className="highlightLabel weeklyHighlightLabel">Flagship</span>
+                        <span
+                            className={`projectMiniStatus ${projectStatusStyle(featuredProject.statusType).label}`}
+                        >
+                            <span className="statusDot" aria-hidden="true" />
+                            {featuredProject.status}
+                        </span>
                     </div>
 
                     <div className="tileBaseContent highlightContent">

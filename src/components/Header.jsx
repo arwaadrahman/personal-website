@@ -3,7 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { profile, showcaseProjects } from "../content";
 import { projectPath } from "../content/routes";
 
-function Header({ theme, onThemeToggle, onContactOpen }) {
+function Header({ theme, onThemeToggle, isSystemTheme, onUseSystemTheme, onContactOpen }) {
     const [isProjectsOpen, setIsProjectsOpen] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isHeaderHidden, setIsHeaderHidden] = useState(false);
@@ -213,6 +213,17 @@ function Header({ theme, onThemeToggle, onContactOpen }) {
                     ☾
                 </button>
 
+                <button
+                    className="actionButton systemThemeButton"
+                    type="button"
+                    onClick={onUseSystemTheme}
+                    aria-pressed={isSystemTheme}
+                    aria-label="Use system appearance"
+                    title="Use system appearance"
+                >
+                    Auto
+                </button>
+
                 <button className="actionButton connectButton" type="button" onClick={openContact}>
                     Connect
                 </button>
@@ -227,7 +238,11 @@ function Header({ theme, onThemeToggle, onContactOpen }) {
                 aria-expanded={isMobileMenuOpen}
                 onClick={() => setIsMobileMenuOpen((current) => !current)}
             >
-                Menu
+                <span className="hamburger" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                </span>
             </button>
         </header>
     );

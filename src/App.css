@@ -3254,3 +3254,772 @@ ul.tagRow span {
   font-weight: 800;
 }
 
+
+/* =====================================================================
+   UI Phase 1: shared container, floating navigation, compact badges,
+   small cursor and lighter secondary surfaces. Later rules refine the
+   structure above; colours and typography are unchanged.
+   ===================================================================== */
+
+.appShell {
+  --container: 1280px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --gap: clamp(14px, 2vw, 24px);
+  --radius-hero: 16px;
+  --radius-card: 12px;
+  --card-pad: clamp(18px, 2.4vw, 28px);
+  --line: color-mix(in srgb, currentColor 16%, transparent);
+  --surface-soft: color-mix(in srgb, var(--cream-light) 72%, transparent);
+  --surface-hover: color-mix(in srgb, var(--ink) 9%, transparent);
+  --header-top: 14px;
+  --header-height: 60px;
+}
+
+@media (min-width: 1680px) {
+  .appShell {
+    --container: 1480px;
+  }
+}
+
+/* One content width and one pair of gutters for the header, the homepage and pages. */
+.header,
+.homeTiles,
+.homeMore,
+.pagePanel,
+.projectFrame,
+.courseworkGrid,
+.showcaseGrid,
+.learningGrid {
+  width: min(var(--container), calc(100% - 2 * var(--gutter)));
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.homePage,
+.contentPage {
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: calc(var(--header-top) + var(--header-height) + 28px);
+}
+
+.homePage {
+  align-items: stretch;
+  padding-bottom: 40px;
+}
+
+.contentPage {
+  padding-bottom: 64px;
+}
+
+/* ---- Header: floating controls, no enclosing outline ---- */
+
+.header {
+  top: var(--header-top);
+  min-height: var(--header-height);
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.namePlate {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+
+.namePlate:hover {
+  background: var(--ink);
+  color: var(--cream-light);
+  transform: translateY(-1px);
+}
+
+/* The links sit on one soft shared surface; no outlines. */
+.mainNav {
+  justify-self: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+}
+
+.mainNav a,
+.navDropdown button {
+  position: relative;
+  min-height: 36px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+}
+
+.mainNav a:hover,
+.navDropdown button:hover,
+.themeDark .mainNav a:hover,
+.themeDark .navDropdown button:hover {
+  transform: none;
+  border: 0;
+  background: var(--surface-hover);
+  color: inherit;
+}
+
+/* Current page: a filled pill plus a small underline mark, so it never relies on colour alone. */
+.mainNav a.active,
+.mainNav a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--cream-light);
+}
+
+.mainNav a.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: translateX(-50%);
+  opacity: 0.8;
+}
+
+.dropdownMenu {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  top: calc(100% + 10px);
+}
+
+.dropdownMenu a {
+  min-height: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.dropdownMenu a:hover {
+  background: var(--surface-hover);
+  color: inherit;
+}
+
+.dropdownMenu a.active::after {
+  display: none;
+}
+
+.navActions {
+  gap: 6px;
+}
+
+.actionButton,
+.mobileMenuButton {
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 0;
+  background: var(--surface-soft);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+.actionButton:hover {
+  transform: none;
+  background: var(--surface-hover);
+  color: inherit;
+}
+
+.modeButton:hover,
+.modeButtonActive {
+  background: var(--cyan-solid);
+  color: #f0e6d6;
+}
+
+.systemThemeButton[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--cream-light);
+}
+
+.systemThemeButton[aria-pressed="true"]:hover {
+  background: var(--ink);
+  color: var(--cream-light);
+}
+
+.connectButton {
+  background: var(--pink);
+  color: #f0e6d6;
+}
+
+.connectButton:hover {
+  background: var(--pink-dark);
+  color: #f0e6d6;
+}
+
+/* Hamburger: three lines that become a cross while the menu is open. */
+.hamburger {
+  display: grid;
+  gap: 4px;
+  width: 18px;
+}
+
+.hamburger span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.mobileMenuButton[aria-expanded="true"] .hamburger span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.mobileMenuButton[aria-expanded="true"] .hamburger span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobileMenuButton[aria-expanded="true"] .hamburger span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Between phone and wide desktop the header stays on one row, only tighter. */
+@media (min-width: 901px) and (max-width: 1080px) {
+  .header {
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+  }
+
+  .namePlate {
+    padding: 0 12px;
+    font-size: 0.85rem;
+  }
+
+  .mainNav {
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+  }
+
+  .mainNav a,
+  .navDropdown button {
+    padding: 8px 10px;
+  }
+
+  .actionButton {
+    padding: 8px 11px;
+  }
+
+  .namePlate,
+  .mainNav,
+  .navActions {
+    justify-self: auto;
+  }
+
+  .mainNav {
+    justify-self: center;
+  }
+
+  .navActions {
+    justify-self: end;
+  }
+
+  .homePage,
+  .contentPage {
+    padding-top: calc(var(--header-top) + var(--header-height) + 28px);
+  }
+}
+
+/* ---- Homepage: shared edges, shorter hero cards ---- */
+
+.homeTiles {
+  height: clamp(460px, calc(100vh - 230px), 640px);
+  min-height: 0;
+  gap: var(--gap);
+}
+
+.homeTile {
+  border-radius: var(--radius-hero);
+}
+
+.aboutMainLink,
+.tileBaseContent {
+  padding: var(--card-pad);
+}
+
+.aboutMiniLabel {
+  top: var(--card-pad);
+  right: var(--card-pad);
+}
+
+.rotationPanel {
+  left: var(--card-pad);
+  right: var(--card-pad);
+  bottom: var(--card-pad);
+}
+
+.aboutMainLink h1,
+.tileBaseContent h2 {
+  font-size: clamp(3.2rem, 6vw, 6.4rem);
+}
+
+.highlightContent {
+  padding-top: 84px;
+  padding-bottom: var(--card-pad);
+}
+
+.aboutTile:is(:hover, :focus-within) .aboutIdentity {
+  transform: translateY(-250px);
+}
+
+@media (min-width: 1081px) and (hover: none) {
+  .aboutTile .aboutIdentity {
+    transform: translateY(-250px);
+  }
+}
+
+@media (min-width: 1500px) {
+  .header {
+    top: var(--header-top);
+    min-height: var(--header-height);
+    padding: 0;
+  }
+
+  .homeTiles {
+    height: clamp(500px, calc(100vh - 240px), 700px);
+    gap: var(--gap);
+  }
+
+  .aboutMainLink h1,
+  .tileBaseContent h2 {
+    font-size: clamp(4.4rem, 6vw, 7rem);
+  }
+}
+
+@media (max-width: 1080px) {
+  .homeTiles {
+    height: auto;
+  }
+
+  .homeTile {
+    min-height: 380px;
+  }
+
+  .aboutMainLink {
+    min-height: 260px;
+  }
+
+  .rotationPanel {
+    margin: 0 var(--card-pad) var(--card-pad);
+  }
+
+  .aboutTile:is(:hover, :focus-within) .aboutIdentity {
+    transform: none;
+  }
+}
+
+/* ---- Project badges: compact, never overlapping ---- */
+
+.tileBadges {
+  position: absolute;
+  top: var(--card-pad);
+  left: var(--card-pad);
+  right: var(--card-pad);
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  pointer-events: none;
+}
+
+.tileBadges .highlightLabel,
+.tileBadges .projectMiniStatus {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 6px 11px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-shadow: none;
+}
+
+.tileBadges .projectMiniStatus {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--ink);
+  background-image: none;
+}
+
+.highlightTile:is(:hover, :focus-within) .tileBadges .projectMiniStatus {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.statusDot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.statusInProgressLabel .statusDot {
+  background: #e0a800;
+}
+
+.statusPlannedLabel .statusDot {
+  background: var(--cyan);
+}
+
+.tileBadges .projectMiniStatus.statusInProgressLabel,
+.tileBadges .projectMiniStatus.statusPlannedLabel,
+.tileBadges .projectMiniStatus.statusNeutralLabel {
+  color: var(--ink);
+  border: 0;
+}
+
+.highlightTile:is(:hover, :focus-within) .tileBadges .projectMiniStatus.statusInProgressLabel,
+.highlightTile:is(:hover, :focus-within) .tileBadges .projectMiniStatus.statusPlannedLabel,
+.highlightTile:is(:hover, :focus-within) .tileBadges .projectMiniStatus.statusNeutralLabel {
+  color: #ffffff;
+}
+
+@media (max-width: 420px) {
+  .tileBadges .highlightLabel,
+  .tileBadges .projectMiniStatus {
+    padding: 5px 9px;
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* ---- Lighter secondary surfaces: one hairline, no hard offset shadow ---- */
+
+.pagePanel,
+.courseworkCard,
+.projectPageInner,
+.aboutInfoCard,
+.aboutRotationCard,
+.featureColumn,
+.archLayer,
+.experienceList li,
+.homeSection,
+.homeProjectList a,
+.syncedList li,
+.stackStrip li,
+.learningStatus,
+.statusCoverFrame,
+.projectFigure img,
+.emailBlock,
+.profilePhotoSlot {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+.themeDark .pagePanel,
+.themeDark .courseworkCard {
+  box-shadow: none;
+}
+
+.projectFrame {
+  box-shadow: none;
+}
+
+.tagRow span,
+.stagePill,
+.jumpList a,
+.relatedList span,
+.coursePill,
+.pageButton {
+  border-width: 1px;
+  border-color: var(--line);
+}
+
+.pageButton:hover {
+  border-color: transparent;
+}
+
+.pagePanel {
+  padding: clamp(20px, 3.4vw, 40px);
+}
+
+.courseworkGrid,
+.showcaseGrid,
+.learningGrid {
+  gap: var(--gap);
+}
+
+.homeMore {
+  margin-top: var(--gap);
+  gap: var(--gap);
+}
+
+.homeSection {
+  padding: var(--card-pad);
+}
+
+/* ---- Custom cursor: a small dot and ring replacing the arrow ---- */
+
+.cursorDot,
+.cursorRing {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 999;
+  will-change: transform;
+}
+
+.cursorDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pink-text);
+}
+
+.cursorRing {
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  opacity: 0.75;
+  transition: width 0.12s ease, height 0.12s ease, margin 0.12s ease, background-color 0.12s ease;
+}
+
+.cursorRing.cursorHover {
+  width: 28px;
+  height: 28px;
+  background: color-mix(in srgb, var(--cyan) 22%, transparent);
+  border-color: var(--cyan-dark);
+}
+
+/* Hide the arrow only while the custom cursor is live. Text entry keeps the system caret. */
+html.hasCustomCursor,
+html.hasCustomCursor * {
+  cursor: none !important;
+}
+
+html.hasCustomCursor.cursorNative,
+html.hasCustomCursor.cursorNative * {
+  cursor: auto !important;
+}
+
+html.hasCustomCursor.cursorNative :is(input, textarea, select, [contenteditable="true"]) {
+  cursor: text !important;
+}
+
+html.cursorNative .cursorDot,
+html.cursorNative .cursorRing {
+  opacity: 0;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursorDot,
+  .cursorRing {
+    transition: none;
+  }
+}
+
+/* ---- Phone and small tablet: hamburger menu, softer controls ---- */
+
+@media (max-width: 900px) {
+  .header {
+    position: sticky;
+    top: 8px;
+    left: auto;
+    transform: none;
+    width: calc(100% - 2 * var(--gutter));
+    margin: 8px auto 0;
+    min-height: 52px;
+    padding: 0;
+    grid-template-columns: auto 1fr auto auto;
+    gap: 8px;
+  }
+
+  .header:has(.mainNav.mobileOpen) {
+    padding-bottom: 10px;
+  }
+
+  .mobileHomeButton {
+    border: 0;
+    background: var(--surface-soft);
+    min-height: 40px;
+  }
+
+  .mobileMenuButton {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+  }
+
+  .mobileMenuButton .hamburger {
+    margin: 0 auto;
+  }
+
+  .mainNav {
+    margin-top: 4px;
+    padding: 8px;
+    border-radius: var(--radius-card);
+    background: color-mix(in srgb, var(--cream-light) 94%, transparent);
+    border: 1px solid var(--line);
+    gap: 4px;
+  }
+
+  .mainNav a,
+  .navDropdown button,
+  .mobileConnectNavButton,
+  .themeDark .mainNav a,
+  .themeDark .navDropdown button,
+  .themeDark .mobileConnectNavButton {
+    min-height: 44px;
+    border: 0;
+    border-radius: 10px;
+    font-weight: 800;
+  }
+
+  .mobileConnectNavButton {
+    background: var(--pink);
+    color: #f0e6d6;
+  }
+
+  .mainNav a.active::after {
+    display: none;
+  }
+
+  .dropdownMenu a,
+  .themeDark .dropdownMenu a {
+    width: 100%;
+    min-height: 40px;
+    border: 0;
+    border-radius: 8px;
+    text-align: center;
+    opacity: 1;
+  }
+
+  .homePage,
+  .contentPage {
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 14px;
+  }
+
+  .homeTiles {
+    gap: var(--gap);
+  }
+
+  .homeTile {
+    min-height: 0;
+  }
+
+  .highlightTile {
+    min-height: 320px;
+  }
+
+  .highlightContent {
+    padding-top: 72px;
+  }
+
+  .tileBadges {
+    top: 18px;
+    left: 18px;
+    right: 18px;
+  }
+
+  .systemThemeButton {
+    min-height: 38px;
+    padding: 0 10px;
+    font-size: 0.7rem;
+  }
+}
+
+/* Narrow phones: the row holds name, Home, theme, Auto and menu without spilling. */
+@media (max-width: 480px) {
+  .header {
+    gap: 6px;
+  }
+
+  .namePlate {
+    min-height: 40px;
+    padding: 0 10px;
+    font-size: 0.74rem;
+  }
+
+  .mobileHomeButton {
+    padding: 0 10px;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+  }
+
+  .modeButton {
+    min-width: 40px;
+  }
+
+  .systemThemeButton {
+    padding: 0 8px;
+  }
+
+  .mobileMenuButton {
+    min-width: 42px;
+    padding: 0 10px;
+  }
+}
+
+/* Cards without artwork keep their text at the top instead of stretching to the cover's height. */
+.aboutRotationCard {
+  align-content: start;
+}
+
+@media (max-width: 1080px) {
+  .rotationPanel {
+    left: auto;
+    right: auto;
+    bottom: auto;
+  }
+}
+
+/* A panel inside a grid or another panel fills its cell; only top-level blocks use the page width. */
+.showcaseGrid .pagePanel,
+.courseworkGrid .pagePanel,
+.learningGrid .pagePanel,
+.pagePanel .pagePanel,
+.projectFrame .pagePanel {
+  width: 100%;
+}
+
+/* Very narrow screens: Home moves into the menu so the top row still fits. */
+@media (max-width: 359px) {
+  .mobileHomeButton {
+    display: none;
+  }
+
+  .mainNav > a:first-child {
+    display: flex;
+  }
+
+  .header {
+    grid-template-columns: 1fr auto auto;
+  }
+
+  .navActions {
+    grid-column: 2;
+  }
+
+  .mobileMenuButton {
+    grid-column: 3;
+  }
+}
