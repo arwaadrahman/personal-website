@@ -2,7 +2,10 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 // The custom cursor is only for a precise pointer that can hover (mouse, trackpad).
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
-const INTERACTIVE = "a, button, summary, [role='button'], .homeTile";
+// closest() walks up from whatever is under the pointer, so an icon, span or image
+// inside a link or button counts as that link or button.
+const INTERACTIVE =
+    "a[href], button, summary, label, select, [role='button'], [role='link'], [role='menuitem'], [tabindex]:not([tabindex='-1'])";
 // Text entry keeps the native caret/I-beam, so the custom cursor steps aside there.
 const NATIVE = "input, textarea, select, [contenteditable='true']";
 
@@ -28,6 +31,8 @@ function CustomCursor() {
     const dot = useRef(null);
     const ring = useRef(null);
     const last = useRef(null);
+    // Set when the cursor could not be drawn; the native cursor then stays for good.
+    const failed = useRef(false);
 
     // The elements mount after the first move; put them where the pointer is.
     useEffect(() => {
@@ -62,21 +67,56 @@ function CustomCursor() {
             root.classList.toggle("hasCustomCursor", on);
         }
 
-        function handleMove(event) {
-            // A hybrid device can have a fine pointer and still be touched.
-            if (event.pointerType === "touch" || event.pointerType === "pen") {
-                show(false);
-                return;
-            }
-
-            show(true);
-            place(event.clientX, event.clientY);
-
-            const target = event.target instanceof Element ? event.target : null;
+        function describe(target) {
             const native = Boolean(target?.closest(NATIVE));
 
             root.classList.toggle("cursorNative", native);
             ring.current?.classList.toggle("cursorHover", Boolean(target?.closest(INTERACTIVE)));
+        }
+
+        // The arrow is hidden only if the replacement is really on screen. If a style
+        // or an extension hides it, give the native cursor back.
+        function verifyDrawn() {
+            const el = ring.current;
+
+            if (el && (getComputedStyle(el).display === "none" || el.offsetWidth === 0)) {
+                failed.current = true;
+                show(false);
+            }
+        }
+
+        function handleMove(event) {
+            // A hybrid device can have a fine pointer and still be touched.
+            if (failed.current || event.pointerType === "touch" || event.pointerType === "pen") {
+                show(false);
+                return;
+            }
+
+            const first = !root.classList.contains("hasCustomCursor");
+
+            show(true);
+            place(event.clientX, event.clientY);
+            describe(event.target instanceof Element ? event.target : null);
+
+            if (first) {
+                requestAnimationFrame(() => requestAnimationFrame(verifyDrawn));
+            }
+        }
+
+        // Content can move under a still pointer (scrolling); keep the hover state true.
+        let scrolling = false;
+
+        function handleScroll() {
+            if (scrolling || !last.current || !root.classList.contains("hasCustomCursor")) {
+                return;
+            }
+
+            scrolling = true;
+            requestAnimationFrame(() => {
+                scrolling = false;
+                const [x, y] = last.current;
+                describe(document.elementFromPoint(x, y));
+            });
         }
 
         function handleLeave() {
@@ -87,8 +127,10 @@ function CustomCursor() {
         window.addEventListener("pointerdown", handleMove);
         root.addEventListener("pointerleave", handleLeave);
         window.addEventListener("blur", handleLeave);
+        window.addEventListener("scroll", handleScroll, { passive: true });
 
         return () => {
+            window.removeEventListener("scroll", handleScroll);
             window.removeEventListener("pointermove", handleMove);
             window.removeEventListener("pointerdown", handleMove);
             root.removeEventListener("pointerleave", handleLeave);
