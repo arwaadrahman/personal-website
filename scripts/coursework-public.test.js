@@ -9,14 +9,14 @@ import { academics } from "../src/content/index.js";
 
 const all = courseworkCategories.flatMap((category) => category.courses);
 const shown = academics.flatMap((category) => category.courses.map((course) => course.code));
-const hiddenCodes = ["CSE 122", "INFO 200", "CSE 121", "PUBPOL 201", "AP GOV", "MATH 208", "MATH 126", "AP STATS", "AP CALC BC", "CHID 320", "HSTAA 231", "BE 200"];
+const hiddenCodes = ["CSE 122", "INFO 200", "CSE 121", "AP GOV", "MATH 208", "MATH 126", "AP STATS", "AP CALC BC", "CHID 320", "HSTAA 231", "BE 200"];
 
 test("only the chosen completed courses and the planned ones are shown", () => {
     assert.deepEqual(
         academics.map((category) => [category.slug, category.courses.map((course) => course.code).sort()]),
         [
             ["computing", ["CSE 123", "CSE 373", "INFO 201", "INFO 280", "INFO 330", "INFO 370"]],
-            ["public-policy", ["PUBPOL 302", "PUBPOL 303", "PUBPOL 313", "PUBPOL 402"]],
+            ["public-policy", ["PUBPOL 201", "PUBPOL 302", "PUBPOL 303", "PUBPOL 313", "PUBPOL 402"]],
         ]
     );
 });

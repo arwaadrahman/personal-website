@@ -38,7 +38,7 @@ export const courseworkCategories = [
             "Coursework focused on policy analysis, evidence, government, and social impact.",
         courses: [
             { code: "PUBPOL 313", name: "Evidence-Based Policy Implementation", statusType: "completed", priority: 10 },
-            { code: "PUBPOL 201", name: "Introduction to Public Policy", statusType: "completed", priority: 50, hidden: true },
+            { code: "PUBPOL 201", name: "Introduction to Public Policy", statusType: "completed", priority: 50 },
             { code: "AP GOV", name: "AP Government and Politics", statusType: "completed", priority: 60, hidden: true },
             { code: "PUBPOL 303", name: "Methods of Policy Inquiry", statusType: "planned", term: "winter-2027", priority: 20 },
             { code: "PUBPOL 402", name: "Ethics, Leadership, and Policy Implementation", statusType: "planned", term: "winter-2027", priority: 30 },
