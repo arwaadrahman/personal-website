@@ -26,7 +26,7 @@ const STATIC_PAGES = {
 };
 
 function App() {
-  const [theme, toggleTheme] = useTheme();
+  const [theme, toggleTheme, isSystemTheme, followSystemTheme] = useTheme();
   const [isContactOpen, setIsContactOpen] = useState(false);
 
   // Stable identities: ContactModal re-runs its focus management whenever onClose
@@ -45,6 +45,8 @@ function App() {
         <Header
           theme={theme}
           onThemeToggle={toggleTheme}
+          isSystemTheme={isSystemTheme}
+          onUseSystemTheme={followSystemTheme}
           onContactOpen={openContact}
         />
 

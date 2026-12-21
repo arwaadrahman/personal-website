@@ -4,3 +4,13 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+/* Painted before the app renders; index.html sets data-theme before first paint. */
+html {
+  background: #050710;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  background: #d9cfbf;
+  color-scheme: light;
+}

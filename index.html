@@ -3,6 +3,22 @@
 
 <head>
   <meta charset="UTF-8" />
+  <meta name="color-scheme" content="dark light" />
+  <script>
+    // Runs before first paint so the page never flashes the wrong theme. An explicit
+    // choice wins; otherwise follow the system; dark when the browser cannot say.
+    (function () {
+      var theme = "dark";
+      try {
+        var stored = localStorage.getItem("theme");
+        if (stored === "light" || stored === "dark") theme = stored;
+        else if (window.matchMedia) theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      } catch (e) {
+        if (window.matchMedia) theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta

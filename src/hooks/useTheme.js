@@ -21,9 +21,18 @@ function writeStoredTheme(theme) {
     }
 }
 
+function clearStoredTheme() {
+    try {
+        window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+        // Nothing stored means nothing to clear.
+    }
+}
+
+// Dark is the fallback when the browser cannot say what the system prefers.
 function getSystemTheme() {
     if (typeof window.matchMedia !== "function") {
-        return "light";
+        return "dark";
     }
 
     return window.matchMedia(DARK_QUERY).matches ? "dark" : "light";
@@ -36,6 +45,7 @@ function getSystemTheme() {
  */
 function useTheme() {
     const [theme, setTheme] = useState(() => readStoredTheme() ?? getSystemTheme());
+    const [isSystem, setIsSystem] = useState(() => readStoredTheme() === null);
 
     useEffect(() => {
         if (typeof window.matchMedia !== "function") {
@@ -61,10 +71,23 @@ function useTheme() {
         const next = theme === "light" ? "dark" : "light";
 
         setTheme(next);
+        setIsSystem(false);
         writeStoredTheme(next);
     }, [theme]);
 
-    return [theme, toggleTheme];
+    const followSystemTheme = useCallback(() => {
+        clearStoredTheme();
+        setIsSystem(true);
+        setTheme(getSystemTheme());
+    }, []);
+
+    // Mirror the resolved theme on <html> so the page background and form controls
+    // match before and after React renders (index.html sets the first value).
+    useEffect(() => {
+        document.documentElement.dataset.theme = theme;
+    }, [theme]);
+
+    return [theme, toggleTheme, isSystem, followSystemTheme];
 }
 
 export default useTheme;
