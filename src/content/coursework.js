@@ -19,7 +19,7 @@ export const courseworkCategories = [
         details:
             "Coursework focused on data structures, algorithms, data science, databases, programming fundamentals, and professional practice in human-centered technology.",
         courses: [
-            { code: "CSE 373", name: "Data Structures and Algorithms", statusType: "term-concluded", term: "autumn-2026", priority: 10 },
+            { code: "CSE 373", name: "Data Structures and Algorithms", statusType: "completed", priority: 10 },
             { code: "CSE 123", name: "Introduction to Computer Programming III", statusType: "completed", priority: 60 },
             { code: "CSE 122", name: "Introduction to Computer Programming II", statusType: "completed", priority: 70, hidden: true },
             { code: "INFO 200", name: "Intellectual Foundations of Informatics", statusType: "completed", priority: 80, hidden: true },
@@ -37,7 +37,7 @@ export const courseworkCategories = [
         details:
             "Coursework focused on policy analysis, evidence, government, and social impact.",
         courses: [
-            { code: "PUBPOL 313", name: "Evidence-Based Policy Implementation", statusType: "term-concluded", term: "autumn-2026", priority: 10 },
+            { code: "PUBPOL 313", name: "Evidence-Based Policy Implementation", statusType: "completed", priority: 10 },
             { code: "PUBPOL 201", name: "Introduction to Public Policy", statusType: "completed", priority: 50, hidden: true },
             { code: "AP GOV", name: "AP Government and Politics", statusType: "completed", priority: 60, hidden: true },
             { code: "PUBPOL 303", name: "Methods of Policy Inquiry", statusType: "planned", term: "winter-2027", priority: 20 },

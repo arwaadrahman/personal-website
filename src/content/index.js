@@ -55,8 +55,8 @@ export const profile = {
 };
 
 // What the Coursework page shows: courses with "hidden: true" are left out, and
-// the rest are grouped by status. "term-concluded" counts as completed here; the
-// card still says "Term concluded" because that is all the record claims.
+// the rest are grouped by status. "term-concluded" counts as completed here, but
+// its card still says "Term concluded" because that is all that record claims.
 export const COURSE_GROUPS = [
     { id: "current", label: "Current", types: ["in-progress"] },
     { id: "completed", label: "Completed", types: ["completed", "term-concluded"] },

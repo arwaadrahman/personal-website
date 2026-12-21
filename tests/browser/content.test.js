@@ -193,12 +193,23 @@ describe("rendered content", () => {
         }
     });
 
-    test("a concluded term does not claim completion", async () => {
-        await page.goto("/coursework");
-        const shown = await texts(".course-term-concluded .tag");
+    test("the About intro names both fields of study without calling one additional", async () => {
+        await page.goto("/about");
+        const body = await page.eval(`document.body.innerText`);
+        assert.ok(body.includes("I'm an Informatics and Public Policy student at the University of Washington."));
+        assert.ok(!/additional studies/i.test(body));
+    });
 
-        assert.ok(shown.length > 0);
-        for (const label of shown) assert.match(label, /Term concluded$/);
+    test("the confirmed-complete courses are labelled Completed", async () => {
+        await page.goto("/coursework");
+        for (const code of ["CSE 373", "PUBPOL 313"]) {
+            const label = await page.eval(`(() => {
+                const pill = [...document.querySelectorAll(".coursePill")].find((p) => p.querySelector("strong")?.textContent === ${JSON.stringify(code)});
+                return pill?.querySelector(".tag")?.textContent.trim();
+            })()`);
+            assert.equal(label, "Completed", code);
+        }
+        assert.equal((await texts(".coursePill .tag")).filter((t) => /concluded/i.test(t)).length, 0);
     });
 
     test("the learning page shows each goal's status, with no invented progress", async () => {
