@@ -3,7 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { profile, showcaseProjects } from "../content";
 import { projectPath } from "../content/routes";
 
-function Header({ theme, onThemeToggle, isSystemTheme, onUseSystemTheme, onContactOpen }) {
+function Header({ theme, onThemeToggle, onContactOpen }) {
     const [isProjectsOpen, setIsProjectsOpen] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isHeaderHidden, setIsHeaderHidden] = useState(false);
@@ -205,23 +205,31 @@ function Header({ theme, onThemeToggle, isSystemTheme, onUseSystemTheme, onConta
 
             <div className="navActions">
                 <button
-                    className={`actionButton modeButton ${theme === "dark" ? "modeButtonActive" : ""}`}
+                    className="actionButton modeButton"
                     type="button"
                     onClick={onThemeToggle}
                     aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
                 >
-                    ☾
-                </button>
-
-                <button
-                    className="actionButton systemThemeButton"
-                    type="button"
-                    onClick={onUseSystemTheme}
-                    aria-pressed={isSystemTheme}
-                    aria-label="Use system appearance"
-                    title="Use system appearance"
-                >
-                    Auto
+                    <svg
+                        className="modeIcon"
+                        data-icon={theme === "dark" ? "sun" : "moon"}
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        {theme === "dark" ? (
+                            <>
+                                <circle cx="12" cy="12" r="4" />
+                                <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                            </>
+                        ) : (
+                            <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" />
+                        )}
+                    </svg>
                 </button>
 
                 <button className="actionButton connectButton" type="button" onClick={openContact}>

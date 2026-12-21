@@ -76,25 +76,24 @@ describe("theme persistence", () => {
         assert.equal(await theme(), "dark");
     });
 
-    test("sets the theme on <html> and returns to the system setting on request", async () => {
+    test("one moon/sun button switches themes, with a matching label and icon", async () => {
         const root = () => page.eval(`document.documentElement.dataset.theme`);
-        const pressed = () => page.eval(`document.querySelector(".systemThemeButton").getAttribute("aria-pressed")`);
+        const button = () =>
+            page.eval(`(() => {
+                const el = document.querySelector(".modeButton");
+                return { label: el.getAttribute("aria-label"), icon: el.querySelector("svg").dataset.icon };
+            })()`);
 
+        assert.equal(await page.eval(`document.querySelectorAll(".modeButton").length`), 1);
+        assert.equal(await page.eval(`!!document.querySelector(".systemThemeButton")`), false);
         assert.equal(await root(), "light");
-        assert.equal(await pressed(), "true");
+        assert.deepEqual(await button(), { label: "Switch to dark mode", icon: "moon" });
 
         await toggle();
         assert.equal(await root(), "dark");
-        assert.equal(await pressed(), "false");
+        assert.deepEqual(await button(), { label: "Switch to light mode", icon: "sun" });
 
-        await system("dark");
-        await page.eval(`document.querySelector(".systemThemeButton").click()`);
-        await becomes("dark");
-        assert.equal(await stored(), null);
-        assert.equal(await pressed(), "true");
-
-        await system("light");
-        await becomes("light");
+        await toggle();
         assert.equal(await root(), "light");
     });
 
