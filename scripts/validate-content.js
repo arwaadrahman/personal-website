@@ -379,7 +379,7 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
         if (!ok) return;
         if (entry.courses !== undefined) {
             each(entry.courses, `${where}.courses`, (course, at) => {
-                if (shape(course, at, { id: slug, title: text, url: httpsUrl, modules: list })) {
+                if (shape(course, at, { id: slug, title: text, modules: list }, { url: httpsUrl })) {
                     each(course.modules, `${at}.modules`, (module, moduleAt) =>
                         shape(module, moduleAt, { id: slug, title: text })
                     );

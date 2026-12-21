@@ -4,17 +4,17 @@
 // Entry fields:
 //   required: id (slug), title, statusType ("completed" | "in-progress" | "planned")
 //   optional: provider, url (https://), urlLabel, summary, focus, target, period,
-//             courses [{ id, title, url, modules [{ id, title }] }],
+//             courses [{ id, title, modules [{ id, title }] }],
 //             topics [{ id, title }], problemTarget (number of problems)
 //
 // Record a status only once it is true. Certificates are not tracked.
 
-// Course and module titles as published on Coursera.
+// Course and module titles as published on Coursera. The courses are plain text:
+// the specialization has one link, to its DeepLearning.AI page (the entry's url).
 const mlCourses = [
     {
         id: "supervised",
         title: "Supervised Machine Learning: Regression and Classification",
-        url: "https://www.coursera.org/learn/machine-learning",
         modules: [
             { id: "supervised-1", title: "Introduction to Machine Learning" },
             { id: "supervised-2", title: "Regression with multiple input variables" },
@@ -24,7 +24,6 @@ const mlCourses = [
     {
         id: "advanced",
         title: "Advanced Learning Algorithms",
-        url: "https://www.coursera.org/learn/advanced-learning-algorithms",
         modules: [
             { id: "advanced-1", title: "Neural Networks" },
             { id: "advanced-2", title: "Neural network training" },
@@ -35,7 +34,6 @@ const mlCourses = [
     {
         id: "unsupervised",
         title: "Unsupervised Learning, Recommenders, Reinforcement Learning",
-        url: "https://www.coursera.org/learn/unsupervised-learning-recommenders-reinforcement-learning",
         modules: [
             { id: "unsupervised-1", title: "Unsupervised learning" },
             { id: "unsupervised-2", title: "Recommender systems" },
@@ -51,7 +49,7 @@ export const independentLearning = [
         statusType: "in-progress",
         period: "Winter break 2026",
         provider: "Andrew Ng · DeepLearning.AI and Stanford Online, on Coursera",
-        url: "https://www.coursera.org/specializations/machine-learning-introduction",
+        url: "https://www.deeplearning.ai/specializations/machine-learning",
         urlLabel: "Official specialization",
         focus: "Supervised regression and classification first",
         courses: mlCourses,

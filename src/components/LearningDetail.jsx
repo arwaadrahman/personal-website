@@ -20,7 +20,7 @@ function LearningDetail({ goal }) {
                     <ol className="learningList">
                         {goal.courses.map((course) => (
                             <li key={course.id}>
-                                <External href={course.url}>{course.title}</External>
+                                {course.url ? <External href={course.url}>{course.title}</External> : course.title}
                                 {course.completed.length > 0 && (
                                     <>
                                         <p>

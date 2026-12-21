@@ -340,14 +340,14 @@ describe("Coursework, Projects and Learning pages", () => {
             {
                 area: "Public Policy Coursework",
                 groups: [
-                    { label: "Completed", courses: ["PUBPOL 313"] },
+                    { label: "Completed", courses: ["PUBPOL 313", "PUBPOL 201"] },
                     { label: "Planned", courses: ["PUBPOL 303", "PUBPOL 402", "PUBPOL 302"] },
                 ],
             },
         ]);
 
         const text = await page.eval(`document.querySelector("main").textContent`);
-        for (const hidden of ["CSE 122", "CSE 121", "INFO 200", "PUBPOL 201", "AP GOV", "MATH", "AP STATS", "AP CALC", "CHID", "HSTAA", "BE 200"]) {
+        for (const hidden of ["CSE 122", "CSE 121", "INFO 200", "AP GOV", "MATH", "AP STATS", "AP CALC", "CHID", "HSTAA", "BE 200"]) {
             assert.ok(!text.includes(hidden), `${hidden} is hidden`);
         }
         assert.ok(!(await page.eval(`!!document.querySelector(".courseGroup-current")`)), "no invented current course");
@@ -364,46 +364,39 @@ describe("Learning links, links and buttons", () => {
     });
     after(() => site?.close());
 
-    test("the Machine Learning Specialization links go to Andrew Ng's specialization and its three courses", async () => {
+    test("the Machine Learning Specialization has one link, to its DeepLearning.AI page, and plain-text course names", async () => {
         await page.desktop(1280, 800);
         await page.goto("/learning");
-        const hrefs = await page.eval(`(() => {
+        const view = await page.eval(`(() => {
             const card = document.querySelector(".learningCard");
-            return [...card.querySelectorAll("a")].map((a) => a.href);
-        })()`);
-
-        assert.deepEqual(hrefs, [
-            "https://www.coursera.org/learn/machine-learning",
-            "https://www.coursera.org/learn/advanced-learning-algorithms",
-            "https://www.coursera.org/learn/unsupervised-learning-recommenders-reinforcement-learning",
-            "https://www.coursera.org/specializations/machine-learning-introduction",
-        ]);
-    });
-
-    test("course links share the site's inline link style and the button has room", async () => {
-        await page.desktop(1280, 800);
-        await page.goto("/");
-        const reference = await page.eval(`(() => {
-            const s = getComputedStyle(document.querySelector(".homeSection header a"));
-            return [s.textDecorationLine, s.textDecorationThickness, s.textUnderlineOffset, s.fontWeight].join("|");
-        })()`);
-
-        await page.goto("/learning");
-        const result = await page.eval(`(() => {
-            const link = document.querySelector(".learningList a");
-            const s = getComputedStyle(link);
-            const list = document.querySelector(".learningCard .learningList").getBoundingClientRect();
-            const button = document.querySelector(".learningCourseButton").getBoundingClientRect();
             return {
-                style: [s.textDecorationLine, s.textDecorationThickness, s.textUnderlineOffset, s.fontWeight].join("|"),
-                accent: s.textDecorationColor !== s.color,
-                gap: Math.round(button.top - list.bottom),
+                hrefs: [...card.querySelectorAll("a")].map((a) => a.href),
+                button: card.querySelector(".learningCourseButton")?.href,
+                courses: [...card.querySelectorAll(".learningList > li")].map((li) => li.firstChild.textContent.trim()),
+                linkedCourses: card.querySelectorAll(".learningList a").length,
             };
         })()`);
 
-        assert.equal(result.style, reference);
-        assert.ok(result.accent, "underline uses the accent colour");
-        assert.ok(result.gap >= 32, `${result.gap}px between the list and the button`);
+        assert.deepEqual(view.hrefs, ["https://www.deeplearning.ai/specializations/machine-learning"]);
+        assert.equal(view.button, "https://www.deeplearning.ai/specializations/machine-learning");
+        assert.equal(view.linkedCourses, 0);
+        assert.deepEqual(view.courses, [
+            "Supervised Machine Learning: Regression and Classification",
+            "Advanced Learning Algorithms",
+            "Unsupervised Learning, Recommenders, Reinforcement Learning",
+        ]);
+    });
+
+    test("the Official specialization button has room below the course list", async () => {
+        await page.desktop(1280, 800);
+        await page.goto("/learning");
+        const gap = await page.eval(`(() => {
+            const list = document.querySelector(".learningCard .learningList").getBoundingClientRect();
+            const button = document.querySelector(".learningCourseButton").getBoundingClientRect();
+            return Math.round(button.top - list.bottom);
+        })()`);
+
+        assert.ok(gap >= 32, `${gap}px between the list and the button`);
     });
 
     test("page buttons share one height, border and shape on every page", async () => {
