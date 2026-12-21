@@ -319,7 +319,7 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
             if (shape(item, where, { id: slug, label: text, value: text, href, coverLabel: text, cover: () => null })) {
                 shape(item.cover, `${where}.cover`, { src: publicFile, width: size, height: size });
             }
-        } else {
+        } else if (item?.statusType !== undefined) {
             shape(item, where, {
                 id: slug,
                 label: text,
@@ -327,6 +327,8 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
                 href,
                 statusType: oneOf(Object.keys(PROJECT_STATUSES)),
             });
+        } else {
+            shape(item, where, { id: slug, label: text, value: text, href });
         }
     });
     if (Array.isArray(input.currentRotation)) {

@@ -93,6 +93,10 @@ export const rotationItems = currentRotation.map((item) => {
         return { ...item, coverStyle: "image" };
     }
 
+    if (!item.statusType) {
+        return { id: item.id, label: item.label, value: item.value, href: item.href, coverStyle: "plain" };
+    }
+
     return {
         id: item.id,
         label: item.label,

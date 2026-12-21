@@ -56,7 +56,7 @@ rejects("an outside service attached to a missing layer", (c) => (project(c).arc
 rejects("a milestone with an impossible date", (c) => (c.projects.find((p) => p.milestones).milestones[0].date = "2026-02-30"), /real date/);
 rejects("an unknown field on a case study item", (c) => (project(c).caseStudy[1].items[0].metric = "99%"), /metric: is not an allowed field/);
 rejects("a link to a route that does not exist", (c) => (c.currentRotation[0].href = "/nope"), /not a public route or file/);
-rejects("a missing image file", (c) => (c.currentRotation[0].cover.src = "/current-rotation/nope.jpg"), /file not found/);
+rejects("a missing image file", (c) => (c.currentRotation.find((item) => item.cover).cover.src = "/current-rotation/nope.jpg"), /file not found/);
 
 // structure
 rejects("two featured projects", (c) => (c.projects[1].featured = true), /exactly one project must be featured \(found 2\)/);

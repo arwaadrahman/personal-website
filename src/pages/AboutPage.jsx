@@ -42,7 +42,7 @@ function AboutPage() {
                                     <div className="statusCoverFrame">
                                         <span className="rotationStatusPill">{item.coverLabel}</span>
                                     </div>
-                                ) : (
+                                ) : item.coverStyle === "plain" ? null : (
                                     <div className="coverFrame">
                                         <img
                                             src={item.cover.src}

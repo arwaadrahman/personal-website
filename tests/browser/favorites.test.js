@@ -20,11 +20,15 @@ const texts = (page, selector) =>
     page.eval(`[...document.querySelectorAll(${JSON.stringify(selector)})].map((el) => el.textContent)`);
 
 describe("favorites", () => {
-    test("shows chosen titles and hides unfilled groups", () =>
+    test("shows the approved titles", () =>
         about({}, async (page) => {
-            assert.deepEqual(await texts(page, "#favorites h3"), ["TV shows"]);
-            assert.deepEqual(await texts(page, ".favoritesList li"), entertainment.tvShows);
-            assert.doesNotMatch((await texts(page, "#favorites"))[0], /rating|watched|\d/i);
+            assert.deepEqual(await texts(page, "#favorites h3"), ["Artists", "Movies", "TV shows"]);
+            assert.deepEqual(await texts(page, ".favoritesList li"), [
+                ...entertainment.artists,
+                ...entertainment.movies,
+                ...entertainment.tvShows,
+            ]);
+            assert.doesNotMatch((await texts(page, "#favorites"))[0], /rating|watched|stars?|ranked/i);
             assert.deepEqual(await texts(page, "#recent-films, #favorite-shows, #in-rotation"), []);
         }));
 

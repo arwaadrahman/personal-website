@@ -4,24 +4,21 @@
 // Two kinds of item are supported:
 //   picture : id, label, value, href, coverLabel, cover { src, width, height }
 //   status  : id, label, value, href, statusType
+//   plain   : id, label, value, href (no artwork; used where none is licensed)
 // An item that is not confirmed is removed, not left to go stale.
 
 export const currentRotation = [
     {
         id: "listening",
         label: "Listening",
-        value: "The Neighbourhood",
-        href: "https://open.spotify.com/artist/77SW9BnxLY8rJ0RciFqkHh",
-        coverLabel: "Music",
-        cover: { src: "/current-rotation/the-neighbourhood.jpg", width: 900, height: 900 },
+        value: "The 1975",
+        href: "https://open.spotify.com/search/The%201975",
     },
     {
         id: "watching",
         label: "Watching",
-        value: "The Bear",
-        href: "https://www.imdb.com/title/tt14452776/",
-        coverLabel: "Show",
-        cover: { src: "/current-rotation/the-bear.jpg", width: 1000, height: 1000 },
+        value: "Star Wars: The Clone Wars",
+        href: "https://www.imdb.com/find/?q=Star+Wars%3A+The+Clone+Wars",
     },
     {
         id: "reading",

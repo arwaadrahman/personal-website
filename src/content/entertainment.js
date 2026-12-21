@@ -3,7 +3,7 @@
 // The owner reviews it monthly (docs/publishing.md).
 
 export const entertainment = {
-    artists: [],
-    movies: [],
-    tvShows: ["Ted Lasso", "How I met your Mother", "Invincible"],
+    artists: ["The 1975", "The Killers", "Novo Amor"],
+    movies: ["Interstellar", "Spider-Man: Across the Spider-Verse", "Marty Supreme"],
+    tvShows: ["Ted Lasso", "How I Met Your Mother", "Invincible"],
 };
