@@ -1799,12 +1799,6 @@ a {
 /* Mobile + tablet portrait */
 
 @media (max-width: 900px) {
-
-  .cursorDot,
-  .cursorRing {
-    display: none;
-  }
-
   .header {
     position: sticky;
     top: 10px;
@@ -2510,15 +2504,6 @@ a {
     opacity: 1;
     transform: none;
     pointer-events: auto;
-  }
-}
-
-/* ---- Touch and coarse pointers never get the custom cursor ---- */
-
-@media (hover: none), (pointer: coarse) {
-  .cursorDot,
-  .cursorRing {
-    display: none;
   }
 }
 
@@ -3445,16 +3430,6 @@ ul.tagRow span {
   color: #f0e6d6;
 }
 
-.systemThemeButton[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--cream-light);
-}
-
-.systemThemeButton[aria-pressed="true"]:hover {
-  background: var(--ink);
-  color: var(--cream-light);
-}
-
 .connectButton {
   background: var(--pink);
   color: #f0e6d6;
@@ -3626,7 +3601,7 @@ ul.tagRow span {
   }
 }
 
-/* ---- Project badges: compact, never overlapping ---- */
+/* ---- Project badges: compact, outlined like In Rotation, never overlapping ---- */
 
 .tileBadges {
   position: absolute;
@@ -3637,7 +3612,7 @@ ul.tagRow span {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 8px;
+  gap: var(--space-xs) var(--space-sm);
   pointer-events: none;
 }
 
@@ -3648,24 +3623,33 @@ ul.tagRow span {
   align-items: center;
   gap: 7px;
   max-width: 100%;
-  padding: 6px 11px;
-  border: 0;
-  border-radius: 999px;
-  font-size: 0.7rem;
+  padding: 5px 10px;
+  border: 2px solid var(--badge-line);
+  border-radius: var(--radius-badge);
+  font-size: 0.68rem;
   letter-spacing: 0.1em;
   line-height: 1.2;
   white-space: nowrap;
   text-shadow: none;
 }
 
-.tileBadges .projectMiniStatus {
-  background: color-mix(in srgb, var(--ink) 10%, transparent);
-  color: var(--ink);
+/* Status: the page surface, so the colored dot carries the state. */
+.tileBadges .projectMiniStatus,
+.tileBadges .projectMiniStatus.statusInProgressLabel,
+.tileBadges .projectMiniStatus.statusPlannedLabel,
+.tileBadges .projectMiniStatus.statusNeutralLabel {
+  background: var(--cream-light);
   background-image: none;
+  color: var(--ink);
+  border-color: var(--badge-line);
 }
 
-.highlightTile:is(:hover, :focus-within) .tileBadges .projectMiniStatus {
-  background: rgba(255, 255, 255, 0.18);
+.highlightTile:is(:hover, :focus-within) .tileBadges .projectMiniStatus,
+.highlightTile:is(:hover, :focus-within) .tileBadges .projectMiniStatus.statusInProgressLabel,
+.highlightTile:is(:hover, :focus-within) .tileBadges .projectMiniStatus.statusPlannedLabel,
+.highlightTile:is(:hover, :focus-within) .tileBadges .projectMiniStatus.statusNeutralLabel {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #f0e6d6;
   color: #ffffff;
 }
 
@@ -3685,24 +3669,11 @@ ul.tagRow span {
   background: var(--cyan);
 }
 
-.tileBadges .projectMiniStatus.statusInProgressLabel,
-.tileBadges .projectMiniStatus.statusPlannedLabel,
-.tileBadges .projectMiniStatus.statusNeutralLabel {
-  color: var(--ink);
-  border: 0;
-}
-
-.highlightTile:is(:hover, :focus-within) .tileBadges .projectMiniStatus.statusInProgressLabel,
-.highlightTile:is(:hover, :focus-within) .tileBadges .projectMiniStatus.statusPlannedLabel,
-.highlightTile:is(:hover, :focus-within) .tileBadges .projectMiniStatus.statusNeutralLabel {
-  color: #ffffff;
-}
-
 @media (max-width: 420px) {
   .tileBadges .highlightLabel,
   .tileBadges .projectMiniStatus {
-    padding: 5px 9px;
-    font-size: 0.64rem;
+    padding: 4px 8px;
+    font-size: 0.62rem;
     letter-spacing: 0.08em;
   }
 }
@@ -3789,7 +3760,7 @@ ul.tagRow span {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--pink-text);
+  background: var(--cursor-accent);
 }
 
 .cursorRing {
@@ -3797,15 +3768,22 @@ ul.tagRow span {
   height: 22px;
   border: 1.5px solid var(--ink);
   border-radius: 50%;
-  opacity: 0.75;
-  transition: width 0.12s ease, height 0.12s ease, margin 0.12s ease, background-color 0.12s ease;
+  opacity: 0.8;
+  transition:
+    width 0.14s ease,
+    height 0.14s ease,
+    background-color 0.14s ease,
+    border-color 0.14s ease;
 }
 
+/* Over anything clickable: a much larger ring in the accent colour. */
 .cursorRing.cursorHover {
-  width: 28px;
-  height: 28px;
-  background: color-mix(in srgb, var(--cyan) 22%, transparent);
-  border-color: var(--cyan-dark);
+  width: 46px;
+  height: 46px;
+  border-width: 2.5px;
+  border-color: var(--cursor-accent);
+  background: color-mix(in srgb, var(--cursor-accent) 18%, transparent);
+  opacity: 1;
 }
 
 /* Hide the arrow only while the custom cursor is live. Text entry keeps the system caret. */
@@ -3940,11 +3918,6 @@ html.cursorNative .cursorRing {
     right: 18px;
   }
 
-  .systemThemeButton {
-    min-height: 38px;
-    padding: 0 10px;
-    font-size: 0.7rem;
-  }
 }
 
 /* Narrow phones: the row holds name, Home, theme, Auto and menu without spilling. */
@@ -3969,9 +3942,6 @@ html.cursorNative .cursorRing {
     min-width: 40px;
   }
 
-  .systemThemeButton {
-    padding: 0 8px;
-  }
 
   .mobileMenuButton {
     min-width: 42px;
@@ -4022,4 +3992,166 @@ html.cursorNative .cursorRing {
   .mobileMenuButton {
     grid-column: 3;
   }
+}
+
+/* =====================================================================
+   UI Phase 1B: spacing and radius tokens, applied once, by role.
+   Spacing: --space-* scale; --pad-panel (page panels and the cards that sit
+   beside them, so their text shares one left edge); --card-pad (tiles and
+   cards inside a panel). Radius: lg major, md secondary, sm inner, pill
+   buttons and tags, badge for status labels.
+   ===================================================================== */
+
+.appShell {
+  --space-xs: 6px;
+  --space-sm: 10px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --card-pad: clamp(20px, 2.4vw, 28px);
+  --pad-panel: var(--card-pad);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --radius-badge: 6px;
+  --badge-line: #151722;
+  --cursor-accent: #c2185b;
+  --radius-hero: var(--radius-lg);
+  --radius-card: var(--radius-md);
+}
+
+.themeDark {
+  --badge-line: #f0e6d6;
+  --cursor-accent: #ff6fa5;
+}
+
+/* Major surfaces */
+.homeTile,
+.pagePanel,
+.courseworkCard,
+.projectPageInner,
+.homeSection,
+.projectFrame,
+.contactModal,
+.profilePhotoSlot {
+  border-radius: var(--radius-lg);
+}
+
+/* Secondary cards and the media inside them */
+.coursePill,
+.aboutInfoCard,
+.aboutRotationCard,
+.rotationButton,
+.featureColumn,
+.archLayer,
+.archExternal li,
+.experienceList li,
+.homeProjectList a,
+.syncedList li,
+.stackStrip li,
+.emailBlock,
+.projectFigure img,
+.statusCoverFrame,
+.coverFrame,
+.coverFrame img,
+.dropdownMenu,
+.mainNav {
+  border-radius: var(--radius-md);
+}
+
+.dropdownMenu a {
+  border-radius: var(--radius-sm);
+}
+
+/* Buttons and tags */
+.pageButton,
+.actionButton,
+.mobileMenuButton,
+.mobileHomeButton,
+.namePlate,
+.tileCTA,
+.modalButton,
+.modalClose,
+.tagRow span,
+.jumpList a,
+.relatedList span,
+.mainNav a,
+.navDropdown button {
+  border-radius: var(--radius-pill);
+}
+
+/* Status and label badges */
+.aboutMiniLabel,
+.stagePill,
+.learningStatus,
+.cardStatus > span:first-child,
+.projectStatusBanner span,
+.rotationStatusPill,
+.weeklyHighlightLabel {
+  border-radius: var(--radius-badge);
+}
+
+/* The desktop nav group stays a pill; the open mobile menu is a card. */
+.mainNav {
+  border-radius: var(--radius-pill);
+}
+
+@media (max-width: 900px) {
+  .mainNav {
+    border-radius: var(--radius-md);
+  }
+
+  .mainNav a,
+  .navDropdown button,
+  .mobileConnectNavButton {
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* One padding for every page panel and page card, so headings, descriptions and
+   card text start on the same inset at every width. */
+.pagePanel,
+.courseworkCard,
+.learningCard,
+.showcaseCard,
+.projectPageInner,
+.termArchive {
+  padding: var(--pad-panel);
+}
+
+.homeSection,
+.aboutInfoCard {
+  padding: var(--card-pad);
+}
+
+/* One vertical gap between the blocks of a page; cells inside a grid have none. */
+.contentPage > * + * {
+  margin-top: var(--gap);
+}
+
+.courseworkGrid,
+.showcaseGrid,
+.learningGrid {
+  margin-bottom: 0;
+}
+
+:is(.courseworkGrid, .showcaseGrid, .learningGrid) > * {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .pagePanel,
+  .projectPageInner,
+  .courseworkCard,
+  .learningCard,
+  .showcaseCard {
+    padding: var(--pad-panel);
+  }
+}
+
+.modeIcon {
+  display: block;
+  width: 18px;
+  height: 18px;
 }

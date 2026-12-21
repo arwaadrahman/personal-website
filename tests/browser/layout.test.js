@@ -113,6 +113,68 @@ describe("shared layout", () => {
     });
 });
 
+describe("design tokens", () => {
+    let site;
+    let page;
+
+    before(async () => {
+        site = await startSite();
+        page = site.page;
+    });
+    after(() => site?.close());
+
+    const styles = (selector, props) =>
+        page.eval(`(() => {
+            const el = document.querySelector(${JSON.stringify(selector)});
+            if (!el) return null;
+            const style = getComputedStyle(el);
+            return ${JSON.stringify(props)}.map((prop) => style[prop]);
+        })()`);
+
+    test("page panels and cards share one inset and one radius at every width", async () => {
+        for (const width of [390, 768, 960, 1440]) {
+            await page.desktop(width, 800);
+            const seen = new Set();
+
+            for (const [path, selectors] of [
+                ["/coursework", [".courseworkHero", ".courseworkCard"]],
+                ["/learning", [".pagePanel", ".learningCard"]],
+                ["/projects", [".pagePanel", ".showcaseCard"]],
+                ["/", [".homeSection", ".aboutTile"]],
+            ]) {
+                await page.goto(path);
+
+                for (const selector of selectors) {
+                    const [left, right, radius] = await styles(selector, [
+                        "paddingLeft",
+                        "paddingRight",
+                        "borderTopLeftRadius",
+                    ]);
+                    assert.equal(left, right, `${path} ${selector} at ${width}px: symmetric padding`);
+                    assert.equal(radius, "16px", `${path} ${selector} at ${width}px: major radius`);
+                    if (!selector.includes("aboutTile")) seen.add(left);
+                }
+            }
+
+            assert.equal(seen.size, 1, `one inset at ${width}px, got ${[...seen]}`);
+        }
+    });
+
+    test("badges share one radius and an outline", async () => {
+        await page.desktop(1280, 800);
+        await page.goto("/");
+
+        for (const selector of [".aboutMiniLabel", ".weeklyHighlightLabel", ".projectMiniStatus"]) {
+            const [radius, width, style] = await styles(selector, [
+                "borderTopLeftRadius",
+                "borderTopWidth",
+                "borderTopStyle",
+            ]);
+            assert.deepEqual([radius, width, style], ["6px", "2px", "solid"], selector);
+        }
+    });
+});
+
 describe("custom cursor", () => {
     let site;
     let page;
@@ -154,5 +216,116 @@ describe("custom cursor", () => {
         assert.equal(await page.eval(`document.documentElement.classList.contains("hasCustomCursor")`), false);
         assert.notEqual(await page.eval(`getComputedStyle(document.body).cursor`), "none");
         await page.desktop();
+    });
+
+    test("is visible in every desktop window width, decided by the pointer and not the viewport", async () => {
+        for (const width of [480, 700, 900, 901, 1080, 1081, 1440]) {
+            await page.desktop(width, 800);
+            await page.goto("/about");
+            await page.move(120, 300);
+            await page.sleep(120);
+
+            const result = await page.eval(`(() => {
+                const ring = document.querySelector(".cursorRing");
+                const dot = document.querySelector(".cursorDot");
+                const visible = (el) => !!el && getComputedStyle(el).display !== "none" && el.offsetWidth > 0;
+                return {
+                    drawn: visible(ring) && visible(dot),
+                    hidden: getComputedStyle(document.body).cursor,
+                    live: document.documentElement.classList.contains("hasCustomCursor"),
+                };
+            })()`);
+
+            assert.deepEqual(result, { drawn: true, hidden: "none", live: true }, `at ${width}px`);
+        }
+    });
+
+    test("crossing breakpoints while resizing never leaves the page without a cursor", async () => {
+        await page.desktop(1200, 800);
+        await page.goto("/about");
+        await page.move(100, 300);
+
+        for (const width of [1100, 1000, 901, 900, 800, 700, 900, 1000, 1200]) {
+            await page.desktop(width, 800);
+            await page.move(110, 310);
+            await page.sleep(80);
+
+            const state = await page.eval(`(() => {
+                const ring = document.querySelector(".cursorRing");
+                const drawn = !!ring && getComputedStyle(ring).display !== "none" && ring.offsetWidth > 0;
+                const arrowHidden = getComputedStyle(document.body).cursor === "none";
+                return { ok: drawn || !arrowHidden };
+            })()`);
+            assert.ok(state.ok, `no cursor at ${width}px`);
+        }
+    });
+
+    test("hover over a link or button, including its children, enlarges the ring in an accent colour", async () => {
+        await page.desktop(1280, 800);
+        await page.goto("/");
+
+        const ring = () =>
+            page.eval(`(() => {
+                const el = document.querySelector(".cursorRing");
+                const style = getComputedStyle(el);
+                return { width: Math.round(el.getBoundingClientRect().width), border: style.borderTopColor,
+                    hover: el.classList.contains("cursorHover") };
+            })()`);
+
+        await page.move(20, 400);
+        await page.sleep(250);
+        const rest = await ring();
+        assert.equal(rest.hover, false);
+
+        // The label inside the Flagship tile link is a nested child of an <a>.
+        const point = await page.eval(`(() => {
+            const el = document.querySelector(".highlightTile h2");
+            const box = el.getBoundingClientRect();
+            return { x: box.left + 10, y: box.top + box.height / 2, inLink: !!el.closest("a") };
+        })()`);
+        assert.ok(point.inLink);
+        await page.move(point.x, point.y);
+        await page.sleep(300);
+        const hover = await ring();
+
+        assert.equal(hover.hover, true);
+        assert.ok(hover.width >= 40, `ring is ${hover.width}px`);
+        assert.ok(hover.width > rest.width * 1.7);
+        assert.notEqual(hover.border, rest.border);
+
+        await page.move(20, 400);
+        await page.sleep(300);
+        assert.equal((await ring()).hover, false);
+    });
+
+    test("gives the native cursor back if the replacement cannot be drawn", async () => {
+        await page.desktop(1280, 800);
+        await page.goto("/about");
+        await page.eval(`(() => {
+            const style = document.createElement("style");
+            style.textContent = ".cursorRing, .cursorDot { display: none !important; }";
+            document.head.append(style);
+        })()`);
+        await page.move(200, 300);
+        await page.sleep(300);
+
+        assert.equal(await page.eval(`document.documentElement.classList.contains("hasCustomCursor")`), false);
+        assert.notEqual(await page.eval(`getComputedStyle(document.body).cursor`), "none");
+    });
+
+    test("keeps the native cursor over text fields", async () => {
+        await page.desktop(1280, 800);
+        await page.goto("/about");
+        await page.eval(`(() => {
+            const input = document.createElement("input");
+            input.id = "probe";
+            input.style.cssText = "position:fixed;left:300px;top:300px;width:200px;height:40px;z-index:1000";
+            document.body.append(input);
+        })()`);
+        await page.move(350, 320);
+        await page.sleep(150);
+
+        assert.ok(await page.eval(`document.documentElement.classList.contains("cursorNative")`));
+        assert.equal(await page.eval(`getComputedStyle(document.getElementById("probe")).cursor`), "text");
     });
 });
