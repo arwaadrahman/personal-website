@@ -15,7 +15,7 @@ const CONTRAST = [
     ["See more button", "/", ".tileCTA", ".tileCTA", ".highlightTile"],
     ["In rotation tag", "/", ".aboutBadge", ".aboutBadge"],
     ["In rotation tag hovered", "/", ".aboutBadge", ".aboutBadge", ".aboutTile"],
-    ["rotation panel tag", "/", ".rotationPanel .tag", ".rotationPanel .tag", ".aboutTile"],
+    ["rotation panel tag", "/", ".rotationPanel .tag", ".rotationPanel .rotationButton", ".aboutTile"],
     ["accent tag", "/projects", ".tag--accent", ".tag--accent"],
     ["in-progress tag", "/learning", ".tag--progress", ".tag--progress"],
     ["planned tag", "/coursework", ".tag--planned", ".tag--planned"],
@@ -164,17 +164,33 @@ describe("accessibility", () => {
                 }
 
                 const ratio = await page.eval(`(() => {
-                    const parse = (color) => color.match(/[\\d.]+/g).map(Number);
+                    // Chrome reports color-mix() and similar as color(srgb ...), so let a canvas resolve every colour.
+                    const canvas = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+                    const rgba = (color) => {
+                        canvas.clearRect(0, 0, 1, 1);
+                        canvas.fillStyle = "#000";
+                        canvas.fillStyle = color;
+                        canvas.fillRect(0, 0, 1, 1);
+                        const d = canvas.getImageData(0, 0, 1, 1).data;
+                        return [d[0], d[1], d[2], d[3] / 255];
+                    };
                     const luminance = (rgb) => rgb.slice(0, 3)
                         .map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4))
                         .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
                     const text = document.querySelector('${text}');
-                    let surface = document.querySelector('${background}');
-                    while (surface && (parse(getComputedStyle(surface).backgroundColor)[3] ?? 1) === 0) {
-                        surface = surface.parentElement;
+
+                    // The surface is every translucent layer from the element up to the first opaque one.
+                    const layers = [];
+                    for (let el = document.querySelector('${background}'); el; el = el.parentElement) {
+                        const c = rgba(getComputedStyle(el).backgroundColor);
+                        if (c[3] > 0) layers.push(c);
+                        if (c[3] === 1) break;
                     }
-                    const a = luminance(parse(getComputedStyle(text).color));
-                    const b = luminance(parse(getComputedStyle(surface).backgroundColor));
+                    if (!layers.length || layers[layers.length - 1][3] < 1) throw new Error("no opaque surface behind ${text}");
+                    const surface = layers.reduceRight((below, above) => [0, 1, 2].map((i) => above[i] * above[3] + below[i] * (1 - above[3])));
+
+                    const a = luminance(rgba(getComputedStyle(text).color));
+                    const b = luminance(surface);
                     return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
                 })()`);
 

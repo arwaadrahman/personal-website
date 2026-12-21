@@ -4430,3 +4430,11 @@ html.cursorNative .cursorRing {
     display: flex;
   }
 }
+
+/* The Current Rotation cards in the hover panel are light in the light theme, so
+   their labels keep the tag's own dark-on-light colours, not the teal-hero ones. */
+.rotationPanel .rotationButton .tag--neutral {
+  --tag-bg: var(--cream-light);
+  --tag-fg: var(--ink);
+  --tag-line: var(--badge-line);
+}
