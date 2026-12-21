@@ -603,11 +603,11 @@ a {
   }
 }
 
-.homeTiles:has(.aboutTile:is(:hover, :focus-within)) {
+.homeTiles:has(.aboutTile:is(:hover, :focus-visible, :has(:focus-visible))) {
   grid-template-columns: 1.42fr 0.78fr;
 }
 
-.homeTiles:has(.highlightTile:is(:hover, :focus-within)) {
+.homeTiles:has(.highlightTile:is(:hover, :focus-visible, :has(:focus-visible))) {
   grid-template-columns: 0.82fr 1.35fr;
 }
 
@@ -631,21 +631,21 @@ a {
   box-shadow: none;
 }
 
-.homeTile:is(:hover, :focus-within) {
+.homeTile:is(:hover, :focus-visible, :has(:focus-visible)) {
   transform: translateY(-4px) scaleY(1.01);
   box-shadow: 14px 14px 0 var(--shadow);
 }
 
-.themeDark .homeTile:is(:hover, :focus-within) {
+.themeDark .homeTile:is(:hover, :focus-visible, :has(:focus-visible)) {
   box-shadow: none;
 }
 
-.aboutTile:is(:hover, :focus-within) {
+.aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) {
   background: var(--cyan-solid);
   color: #f0e6d6;
 }
 
-.highlightTile:is(:hover, :focus-within) {
+.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) {
   background: var(--pink);
   color: #ffffff;
 }
@@ -660,10 +660,10 @@ a {
   color: #ffffff;
 }
 
-.themeDark .highlightTile:is(:hover, :focus-within),
-.themeDark .highlightTile:is(:hover, :focus-within) h2,
-.themeDark .highlightTile:is(:hover, :focus-within) p,
-.themeDark .highlightTile:is(:hover, :focus-within) .tileKicker {
+.themeDark .highlightTile:is(:hover, :focus-visible, :has(:focus-visible)),
+.themeDark .highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) h2,
+.themeDark .highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) p,
+.themeDark .highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .tileKicker {
   color: #ffffff;
 }
 
@@ -683,14 +683,14 @@ a {
     radial-gradient(circle at 70% 72%, rgba(89, 67, 184, 0.08), transparent 24%);
 }
 
-.aboutTile:is(:hover, :focus-within)::before {
+.aboutTile:is(:hover, :focus-visible, :has(:focus-visible))::before {
   background:
     linear-gradient(118deg, transparent 0%, transparent 42%, rgba(242, 234, 220, 0.44) 42.2%, transparent 45%),
     linear-gradient(104deg, transparent 0%, transparent 74%, rgba(159, 40, 88, 0.58) 74.2%, transparent 76%),
     radial-gradient(circle at 72% 68%, rgba(242, 234, 220, 0.22), transparent 24%);
 }
 
-.highlightTile:is(:hover, :focus-within)::before {
+.highlightTile:is(:hover, :focus-visible, :has(:focus-visible))::before {
   background:
     linear-gradient(118deg, transparent 0%, transparent 42%, rgba(38, 168, 156, 0.52) 42.2%, transparent 45%),
     linear-gradient(104deg, transparent 0%, transparent 74%, rgba(242, 234, 220, 0.45) 74.2%, transparent 76%),
@@ -712,7 +712,7 @@ a {
   transition: transform 0.32s ease;
 }
 
-.aboutTile:is(:hover, :focus-within) .aboutIdentity {
+.aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .aboutIdentity {
   transform: translateY(-310px);
 }
 
@@ -737,7 +737,7 @@ a {
   border-color: #f0e6d6;
 }
 
-.aboutTile:is(:hover, :focus-within) .aboutMiniLabel {
+.aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .aboutMiniLabel {
   background: #9f2858;
   color: #f0e6d6;
   border-color: #f0e6d6;
@@ -771,7 +771,7 @@ a {
   color: var(--purple);
 }
 
-.homeTile:is(:hover, :focus-within) .tileKicker {
+.homeTile:is(:hover, :focus-visible, :has(:focus-visible)) .tileKicker {
   color: #f0e6d6;
 }
 
@@ -799,12 +799,12 @@ a {
   line-height: 1.55;
 }
 
-.homeTile:is(:hover, :focus-within) .tileBaseContent p,
-.aboutTile:is(:hover, :focus-within) .aboutMainLink p {
+.homeTile:is(:hover, :focus-visible, :has(:focus-visible)) .tileBaseContent p,
+.aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .aboutMainLink p {
   color: #ffffff;
 }
 
-.highlightTile:is(:hover, :focus-within) .highlightContent p {
+.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .highlightContent p {
   color: #ffffff;
 }
 
@@ -822,7 +822,7 @@ a {
     transform 0.28s ease;
 }
 
-.aboutTile:is(:hover, :focus-within) .rotationPanel {
+.aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .rotationPanel {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
@@ -926,7 +926,7 @@ a {
   border-color: #f0e6d6;
 }
 
-.highlightTile:is(:hover, :focus-within) .weeklyHighlightLabel {
+.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .weeklyHighlightLabel {
   background: var(--cyan-solid);
   color: #f0e6d6;
   border-color: #f0e6d6;
@@ -951,7 +951,7 @@ a {
   border-color: #f0e6d6;
 }
 
-.highlightTile:is(:hover, :focus-within) .projectMiniStatus.statusInProgressLabel {
+.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .projectMiniStatus.statusInProgressLabel {
   border-color: #f0e6d6;
 }
 
@@ -983,13 +983,13 @@ a {
     transform 0.22s ease;
 }
 
-.highlightTile:is(:hover, :focus-within) .highlightReveal {
+.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .highlightReveal {
   max-height: 220px;
   opacity: 1;
   transform: translateY(0);
 }
 
-.highlightTile:is(:hover, :focus-within) .highlightReveal p {
+.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .highlightReveal p {
   color: #ffffff;
 }
 
@@ -1000,7 +1000,7 @@ a {
   margin-top: 20px;
 }
 
-.homeTiles:has(.aboutTile:is(:hover, :focus-within)) .highlightTile .tagRow {
+.homeTiles:has(.aboutTile:is(:hover, :focus-visible, :has(:focus-visible))) .highlightTile .tagRow {
   opacity: 0;
   transform: translateY(8px);
 }
@@ -1028,8 +1028,8 @@ a {
   border-color: #f0e6d6;
 }
 
-.highlightTile:is(:hover, :focus-within) .tagRow span,
-.themeDark .highlightTile:is(:hover, :focus-within) .tagRow span {
+.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .tagRow span,
+.themeDark .highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .tagRow span {
   background: var(--cyan-solid);
   color: #f0e6d6;
   border-color: #f0e6d6;
@@ -1064,8 +1064,8 @@ a {
   border-color: #f0e6d6;
 }
 
-.highlightTile:is(:hover, :focus-within) .tileCTA,
-.themeDark .highlightTile:is(:hover, :focus-within) .tileCTA {
+.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .tileCTA,
+.themeDark .highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .tileCTA {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
@@ -1755,8 +1755,8 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .homeTiles:has(.aboutTile:is(:hover, :focus-within)),
-  .homeTiles:has(.highlightTile:is(:hover, :focus-within)) {
+  .homeTiles:has(.aboutTile:is(:hover, :focus-visible, :has(:focus-visible))),
+  .homeTiles:has(.highlightTile:is(:hover, :focus-visible, :has(:focus-visible))) {
     grid-template-columns: 1fr;
   }
 
@@ -1765,7 +1765,7 @@ a {
     min-height: 290px;
   }
 
-  .aboutTile:is(:hover, :focus-within) .aboutIdentity {
+  .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .aboutIdentity {
     transform: translateY(0);
   }
 
@@ -2010,14 +2010,14 @@ a {
 
   /* Mobile About tile: inactive/simple, but still keeps About + In rotation */
   .aboutTile,
-  .aboutTile:is(:hover, :focus-within) {
+  .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) {
     background: var(--cream-light);
     color: var(--ink);
     transform: none;
   }
 
   .aboutTile::before,
-  .aboutTile:is(:hover, :focus-within)::before {
+  .aboutTile:is(:hover, :focus-visible, :has(:focus-visible))::before {
     background:
       linear-gradient(118deg, transparent 0%, transparent 42%, rgba(38, 168, 156, 0.2) 42.2%, transparent 45%),
       linear-gradient(104deg, transparent 0%, transparent 74%, rgba(159, 40, 88, 0.18) 74.2%, transparent 76%),
@@ -2051,7 +2051,7 @@ a {
   }
 
   .aboutTile .aboutIdentity,
-  .aboutTile:is(:hover, :focus-within) .aboutIdentity {
+  .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .aboutIdentity {
     transform: none;
   }
 
@@ -2059,11 +2059,11 @@ a {
     display: block;
   }
 
-  .aboutTile:is(:hover, :focus-within) .tileKicker {
+  .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .tileKicker {
     color: var(--purple);
   }
 
-  .aboutTile:is(:hover, :focus-within) .aboutMainLink p {
+  .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .aboutMainLink p {
     color: var(--muted);
   }
 
@@ -2100,12 +2100,12 @@ a {
   }
 
   .highlightReveal,
-  .highlightTile:is(:hover, :focus-within) .highlightReveal {
+  .highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .highlightReveal {
     display: none;
   }
 
   .tileCTA,
-  .highlightTile:is(:hover, :focus-within) .tileCTA {
+  .highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .tileCTA {
     display: none;
   }
 
@@ -2326,14 +2326,14 @@ a {
 
   @media (max-width: 900px) {
 
-    .aboutTile:is(:hover, :focus-within),
+    .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)),
     .aboutTile:active {
       background: var(--cyan-solid);
       color: #f0e6d6;
       transform: none;
     }
 
-    .aboutTile:is(:hover, :focus-within)::before,
+    .aboutTile:is(:hover, :focus-visible, :has(:focus-visible))::before,
     .aboutTile:active::before {
       background:
         linear-gradient(118deg,
@@ -2351,32 +2351,32 @@ a {
           transparent 24%);
     }
 
-    .aboutTile:is(:hover, :focus-within) .aboutMainLink,
+    .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .aboutMainLink,
     .aboutTile:active .aboutMainLink {
       color: #f0e6d6;
     }
 
-    .aboutTile:is(:hover, :focus-within) .aboutIdentity,
+    .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .aboutIdentity,
     .aboutTile:active .aboutIdentity {
       transform: none;
     }
 
-    .aboutTile:is(:hover, :focus-within) .tileKicker,
+    .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .tileKicker,
     .aboutTile:active .tileKicker {
       color: #f0e6d6;
     }
 
-    .aboutTile:is(:hover, :focus-within) .aboutMainLink h1,
+    .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .aboutMainLink h1,
     .aboutTile:active .aboutMainLink h1 {
       color: #f0e6d6;
     }
 
-    .aboutTile:is(:hover, :focus-within) .aboutMainLink p,
+    .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .aboutMainLink p,
     .aboutTile:active .aboutMainLink p {
       color: #f0e6d6;
     }
 
-    .aboutTile:is(:hover, :focus-within) .aboutMiniLabel,
+    .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .aboutMiniLabel,
     .aboutTile:active .aboutMiniLabel {
       background: var(--pink);
       color: #f0e6d6;
@@ -2384,14 +2384,14 @@ a {
     }
 
     /* Do not reveal Current Rotation on mobile/tablet hover */
-    .aboutTile:is(:hover, :focus-within) .rotationPanel,
+    .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .rotationPanel,
     .aboutTile:active .rotationPanel {
       display: none;
       opacity: 0;
       pointer-events: none;
     }
 
-    .aboutTile:is(:hover, :focus-within) .rotationGrid,
+    .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .rotationGrid,
     .aboutTile:active .rotationGrid {
       display: none;
     }
@@ -2475,7 +2475,7 @@ a {
 
 /* The rotation heading is light for the teal hover state; use the accent while the tile is at rest. */
 @media (min-width: 901px) and (max-width: 1080px), (min-width: 1081px) and (hover: none) {
-  .aboutTile:not(:hover, :focus-within) .rotationPanel .tileKicker {
+  .aboutTile:not(:hover, :focus-visible, :has(:focus-visible)) .rotationPanel .tileKicker {
     color: var(--purple);
   }
 }
@@ -3551,13 +3551,13 @@ ul.tagRow span {
   padding-bottom: var(--card-pad);
 }
 
-.aboutTile:is(:hover, :focus-within) .aboutIdentity {
-  transform: translateY(-250px);
+.aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .aboutIdentity {
+  transform: translateY(calc(-1 * var(--rotation-lift)));
 }
 
 @media (min-width: 1081px) and (hover: none) {
   .aboutTile .aboutIdentity {
-    transform: translateY(-250px);
+    transform: translateY(calc(-1 * var(--rotation-lift)));
   }
 }
 
@@ -3596,7 +3596,7 @@ ul.tagRow span {
     margin: 0 var(--card-pad) var(--card-pad);
   }
 
-  .aboutTile:is(:hover, :focus-within) .aboutIdentity {
+  .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .aboutIdentity {
     transform: none;
   }
 }
@@ -3644,10 +3644,10 @@ ul.tagRow span {
   border-color: var(--badge-line);
 }
 
-.highlightTile:is(:hover, :focus-within) .tileBadges .projectMiniStatus,
-.highlightTile:is(:hover, :focus-within) .tileBadges .projectMiniStatus.statusInProgressLabel,
-.highlightTile:is(:hover, :focus-within) .tileBadges .projectMiniStatus.statusPlannedLabel,
-.highlightTile:is(:hover, :focus-within) .tileBadges .projectMiniStatus.statusNeutralLabel {
+.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .tileBadges .projectMiniStatus,
+.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .tileBadges .projectMiniStatus.statusInProgressLabel,
+.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .tileBadges .projectMiniStatus.statusPlannedLabel,
+.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .tileBadges .projectMiniStatus.statusNeutralLabel {
   background: rgba(255, 255, 255, 0.16);
   border-color: #f0e6d6;
   color: #ffffff;
@@ -3684,6 +3684,7 @@ ul.tagRow span {
 .courseworkCard,
 .projectPageInner,
 .aboutInfoCard,
+.favoritesCard,
 .aboutRotationCard,
 .featureColumn,
 .archLayer,
@@ -4019,6 +4020,7 @@ html.cursorNative .cursorRing {
   --cursor-accent: #c2185b;
   --radius-hero: var(--radius-lg);
   --radius-card: var(--radius-md);
+  --rotation-lift: 150px;
 }
 
 .themeDark {
@@ -4121,7 +4123,8 @@ html.cursorNative .cursorRing {
 }
 
 .homeSection,
-.aboutInfoCard {
+.aboutInfoCard,
+.favoritesCard {
   padding: var(--card-pad);
 }
 
@@ -4154,4 +4157,375 @@ html.cursorNative .cursorRing {
   display: block;
   width: 18px;
   height: 18px;
+}
+
+/* =====================================================================
+   UI Phase 2: header scrim, aligned navigation, compact stacked heroes,
+   compact rotation cards, one badge style, Favorites cards.
+   ===================================================================== */
+
+/* ---- Header: a soft scrim keeps scrolling content from fighting the controls ---- */
+
+.header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: calc(-1 * var(--header-top));
+  width: 100vw;
+  height: calc(100% + var(--header-top) + 16px);
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--cream) 90%, transparent) 55%,
+    transparent
+  );
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(#000 62%, transparent);
+  mask-image: linear-gradient(#000 62%, transparent);
+  pointer-events: none;
+}
+
+/* ---- Navigation: every control is a flex box of one height, text centred ---- */
+
+.mainNav a,
+.navDropdown button,
+.navDropdown > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  height: 36px;
+  min-height: 0;
+  padding: 0 14px;
+  line-height: 1;
+}
+
+.navDropdown {
+  display: flex;
+  align-items: center;
+}
+
+/* The mark under the active label is drawn in the padding, so it never moves the text. */
+.mainNav a.active::after {
+  bottom: 3px;
+}
+
+@media (min-width: 901px) and (max-width: 1080px) {
+  .mainNav a,
+  .navDropdown button {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 900px) {
+  .mainNav a,
+  .navDropdown button,
+  .mobileConnectNavButton {
+    height: auto;
+    min-height: 44px;
+    padding: 0 12px;
+  }
+}
+
+/* Theme toggle: the teal accent as a filled control, like Connect and the name plate. */
+.modeButton {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  min-height: 0;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  background: var(--cyan-solid);
+  color: #f0e6d6;
+  line-height: 1;
+}
+
+.modeButton:hover {
+  background: var(--ink);
+  color: var(--cream-light);
+}
+
+@media (max-width: 900px) {
+  .modeButton,
+  .modeButton:hover,
+  .modeButton:active,
+  .modeButton:focus {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .modeButton,
+  .modeButton:active,
+  .modeButton:focus {
+    background: var(--cyan-solid);
+    color: #f0e6d6;
+  }
+
+  .modeButton:hover {
+    background: var(--ink);
+    color: var(--cream-light);
+  }
+}
+
+/* ---- One badge: In Rotation, Flagship and In Progress share every dimension ---- */
+
+.appShell .homeBadge {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  min-height: 0;
+  padding: 0 10px;
+  border: 2px solid var(--badge-line);
+  border-radius: var(--radius-badge);
+  font-size: 0.68rem;
+  font-weight: 950;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.appShell .aboutMiniLabel.homeBadge {
+  top: var(--card-pad);
+  right: var(--card-pad);
+}
+
+@media (max-width: 420px) {
+  .appShell .homeBadge,
+  .appShell .tileBadges .homeBadge {
+    height: 24px;
+    padding: 0 8px;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* ---- Homepage heroes ---- */
+
+/* Hover content needs a real hover or keyboard focus (never just a past click). The panel
+   sits at the tile's bottom inset; when stacked it flows after the title instead. */
+@media (min-width: 1081px) {
+  .rotationPanel {
+    left: var(--card-pad);
+    right: var(--card-pad);
+    bottom: var(--card-pad);
+  }
+}
+
+.rotationGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: none;
+  gap: var(--space-sm);
+}
+
+.rotationButton {
+  min-height: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.rotationButton span {
+  margin-bottom: 4px;
+  font-size: 0.64rem;
+}
+
+.rotationButton strong {
+  font-size: 0.88rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.rotationPanel .tileKicker {
+  margin-bottom: var(--space-sm);
+}
+
+/* Stacked (one column): heights come from the content, with one inset all round. */
+@media (max-width: 1080px) {
+  .homeTiles {
+    gap: var(--gap);
+  }
+
+  .homeTile {
+    min-height: 0;
+  }
+
+  .highlightTile {
+    min-height: 230px;
+  }
+
+  .aboutTile {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .aboutMainLink {
+    min-height: 0;
+    padding: calc(var(--card-pad) + 28px + var(--space-md)) var(--card-pad) var(--space-md);
+  }
+
+  .aboutMainLink h1,
+  .tileBaseContent h2 {
+    font-size: clamp(2.8rem, 8vw, 4.6rem);
+  }
+
+  .rotationPanel {
+    margin: 0 var(--card-pad) var(--card-pad);
+  }
+
+  .highlightContent {
+    height: auto;
+    padding: calc(var(--card-pad) + 28px + var(--space-md)) var(--card-pad) var(--card-pad);
+  }
+
+  .tileBaseContent h2,
+  .aboutMainLink h1 {
+    margin: 8px 0 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .aboutMainLink {
+    min-height: 0;
+    padding: calc(var(--card-pad) + 28px + var(--space-md)) var(--card-pad) var(--card-pad);
+  }
+
+  .highlightTile {
+    min-height: 0;
+  }
+
+  .highlightContent {
+    padding: calc(var(--card-pad) + 28px + var(--space-md)) var(--card-pad) var(--card-pad);
+  }
+}
+
+/* ---- About: Current Rotation cards share one compact layout ---- */
+
+.aboutRotationGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--gap);
+}
+
+.aboutRotationCard {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+
+.aboutRotationCard:not(:has(.coverFrame, .statusCoverFrame)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.aboutRotationCard strong {
+  overflow-wrap: anywhere;
+}
+
+.coverFrame,
+.statusCoverFrame {
+  width: 72px;
+}
+
+.coverFrame img,
+.aboutRotationCard:is(:hover, :focus-visible) .coverFrame img {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- About: Favorites use the same card as Academic Direction and Career Interests ---- */
+
+.favoritesGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--gap);
+  margin-top: var(--space-lg);
+}
+
+.favoritesCard {
+  background: #fff8eb;
+}
+
+.themeDark .favoritesCard {
+  background: #0b0e17;
+}
+
+.favoritesCard .favoritesLabel {
+  display: block;
+  margin: 0 0 var(--space-sm);
+  color: var(--pink-text);
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.favoritesList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.favoritesList li {
+  padding: var(--space-sm) 0;
+  border-top: 1px solid var(--line);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.favoritesList li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.favoritesList li:last-child {
+  padding-bottom: 0;
+}
+
+.rotationButton {
+  background: color-mix(in srgb, var(--ink) 7%, var(--cream-light));
+  border: 1px solid var(--line);
+}
+
+.themeDark .rotationButton {
+  background: #0b0e17;
+}
+
+.rotationButton:hover {
+  background: var(--pink);
+}
+
+.aboutRotationCard {
+  align-content: center;
+}
+
+/* The About cards (Academic Direction, Career Interests, Favorites) are one card style. */
+.aboutSnapshotGrid {
+  gap: var(--gap);
+}
+
+.aboutSnapshotGrid div,
+.favoritesCard {
+  padding: var(--card-pad);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .aboutSnapshotGrid div {
+    padding: var(--card-pad);
+  }
 }

@@ -40,7 +40,7 @@ function HomeDashboard() {
                         </div>
                     </Link>
 
-                    <div className="aboutMiniLabel">In rotation</div>
+                    <div className="aboutMiniLabel homeBadge">In rotation</div>
 
                     <div className="rotationPanel">
                         <p className="tileKicker">Current Rotation</p>
@@ -62,9 +62,9 @@ function HomeDashboard() {
 
                 <Link className="homeTile highlightTile" to={projectPath(featuredProject.slug)}>
                     <div className="tileBadges">
-                        <span className="highlightLabel weeklyHighlightLabel">Flagship</span>
+                        <span className="highlightLabel weeklyHighlightLabel homeBadge">Flagship</span>
                         <span
-                            className={`projectMiniStatus ${projectStatusStyle(featuredProject.statusType).label}`}
+                            className={`projectMiniStatus homeBadge ${projectStatusStyle(featuredProject.statusType).label}`}
                         >
                             <span className="statusDot" aria-hidden="true" />
                             {featuredProject.status}

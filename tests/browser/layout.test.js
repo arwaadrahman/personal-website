@@ -175,6 +175,192 @@ describe("design tokens", () => {
     });
 });
 
+describe("homepage and About refinement", () => {
+    let site;
+    let page;
+
+    before(async () => {
+        site = await startSite();
+        page = site.page;
+    });
+    after(() => site?.close());
+
+    test("the header never covers the first content and nav labels share one baseline", async () => {
+        for (const width of [850, 900, 901, 960, 1024, 1080, 1081, 1150, 1440]) {
+            await page.desktop(width, 800);
+            await page.goto("/");
+            const result = await page.eval(`(() => {
+                const header = document.querySelector(".header").getBoundingClientRect();
+                const first = document.querySelector(".homeTiles").getBoundingClientRect();
+                const centres = [...document.querySelectorAll(".mainNav > a, .navDropdown > button")]
+                    .filter((el) => el.getBoundingClientRect().width > 0)
+                    .map((el) => {
+                        const range = document.createRange();
+                        range.selectNodeContents(el.firstChild.nodeType === 3 ? el.firstChild : el);
+                        const box = range.getBoundingClientRect();
+                        return Math.round((box.top + box.bottom) / 2);
+                    });
+                const heights = [...document.querySelectorAll(".mainNav > a, .navDropdown > button")]
+                    .filter((el) => el.getBoundingClientRect().width > 0)
+                    .map((el) => Math.round(el.getBoundingClientRect().height));
+                return { gap: first.top - header.bottom, spread: Math.max(...centres) - Math.min(...centres), heights };
+            })()`);
+
+            assert.ok(result.gap >= 0, `header overlaps the first tile at ${width}px (gap ${result.gap})`);
+            if (width > 900) {
+                assert.ok(result.spread <= 1, `nav labels are ${result.spread}px apart vertically at ${width}px`);
+                assert.equal(new Set(result.heights).size, 1, `nav control heights differ at ${width}px`);
+            }
+        }
+    });
+
+    test("the header has a backing so scrolled content stays out of the way", async () => {
+        await page.desktop(1024, 800);
+        await page.goto("/");
+        const backing = await page.eval(`(() => {
+            const style = getComputedStyle(document.querySelector(".header"), "::before");
+            return { image: style.backgroundImage !== "none", blur: style.backdropFilter };
+        })()`);
+
+        assert.ok(backing.image);
+        assert.match(backing.blur, /blur/);
+    });
+
+    test("stacked hero tiles are compact, unclipped and sized by their content", async () => {
+        for (const width of [850, 901, 960, 1024, 1080]) {
+            await page.desktop(width, 800);
+            await page.goto("/");
+            const tiles = await page.eval(`(() => {
+                const about = document.querySelector(".aboutTile").getBoundingClientRect();
+                const flagship = document.querySelector(".highlightTile").getBoundingClientRect();
+                const clipped = [...document.querySelectorAll(".aboutTile h1, .aboutTile .rotationPanel, .highlightTile h2")]
+                    .some((el) => {
+                        const tile = el.closest(".homeTile").getBoundingClientRect();
+                        const box = el.getBoundingClientRect();
+                        return box.height > 0 && (box.bottom > tile.bottom + 0.5 || box.top < tile.top - 0.5);
+                    });
+                return { about: Math.round(about.height), flagship: Math.round(flagship.height), clipped };
+            })()`);
+
+            assert.ok(tiles.about <= 340, `About tile is ${tiles.about}px at ${width}px`);
+            assert.ok(tiles.flagship <= 260, `Ion OS tile is ${tiles.flagship}px at ${width}px`);
+            assert.equal(tiles.clipped, false, `hero content clipped at ${width}px`);
+        }
+    });
+
+    test("a mouse click inside the About tile does not leave its hover content open", async () => {
+        await page.desktop(1440, 800);
+        await page.goto("/");
+        assert.equal(await page.visible(".rotationPanel"), false);
+
+        const point = await page.eval(`(() => {
+            const tile = document.querySelector(".aboutTile").getBoundingClientRect();
+            return { x: tile.left + tile.width / 2, y: tile.top + tile.height / 2 };
+        })()`);
+        await page.move(point.x, point.y);
+        await page.sleep(500);
+        assert.ok(await page.visible(".rotationPanel"), "opens on hover");
+
+        const link = await page.eval(`(() => {
+            const box = document.querySelector(".rotationButton").getBoundingClientRect();
+            return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+        })()`);
+        // Stay on the page: the link would open a new tab, which backgrounds this one.
+        await page.eval(`document.querySelector(".rotationButton").addEventListener("click", (e) => e.preventDefault())`);
+        await page.click(link);
+        await page.move(20, 400);
+        await page.sleep(600);
+
+        assert.equal(await page.visible(".rotationPanel"), false, "closes once the pointer leaves");
+    });
+
+    test("the rotation cards sit at the tile's bottom inset and wrap without clipping", async () => {
+        await page.desktop(1440, 800);
+        await page.goto("/");
+        const tile = await page.eval(`(() => {
+            const box = document.querySelector(".aboutTile").getBoundingClientRect();
+            return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+        })()`);
+        await page.move(tile.x, tile.y);
+        await page.sleep(600);
+
+        const result = await page.eval(`(() => {
+            const tileBox = document.querySelector(".aboutTile").getBoundingClientRect();
+            const grid = document.querySelector(".rotationGrid").getBoundingClientRect();
+            const cards = [...document.querySelectorAll(".rotationButton")];
+            return {
+                inset: Math.round(tileBox.bottom - grid.bottom),
+                pad: parseFloat(getComputedStyle(document.querySelector(".aboutTile")).getPropertyValue("--card-pad")) ||
+                    Math.round(tileBox.bottom - grid.bottom),
+                cards: cards.length,
+                tallest: Math.max(...cards.map((c) => c.getBoundingClientRect().height)),
+                clipped: cards.some((c) => c.scrollHeight > c.clientHeight + 1),
+            };
+        })()`);
+
+        assert.equal(result.cards, 3);
+        assert.ok(result.inset >= 20 && result.inset <= 30, `bottom inset ${result.inset}px`);
+        assert.ok(result.tallest <= 110, `cards are ${result.tallest}px tall`);
+        assert.equal(result.clipped, false);
+    });
+
+    test("In Rotation, Flagship and In Progress share every dimension", async () => {
+        for (const width of [390, 768, 1280]) {
+            await page.desktop(width, 800);
+            await page.goto("/");
+            const badges = await page.eval(`[".aboutMiniLabel", ".weeklyHighlightLabel", ".projectMiniStatus"].map((selector) => {
+                const el = document.querySelector(selector);
+                const style = getComputedStyle(el);
+                return [Math.round(el.getBoundingClientRect().height), style.fontSize, style.fontWeight, style.borderTopWidth,
+                    style.borderTopLeftRadius, style.paddingTop, style.paddingBottom, style.lineHeight].join("|");
+            })`);
+
+            assert.equal(new Set(badges).size, 1, `badges differ at ${width}px: ${badges.join(" / ")}`);
+        }
+    });
+
+    test("About: Favorites are three cards in the same style as the other About cards", async () => {
+        await page.desktop(1280, 800);
+        await page.goto("/about");
+        const result = await page.eval(`(() => {
+            const style = (el) => { const s = getComputedStyle(el); return [s.borderTopWidth, s.borderTopLeftRadius, s.paddingTop, s.backgroundColor].join("|"); };
+            const cards = [...document.querySelectorAll(".favoritesCard")];
+            const reference = document.querySelector(".aboutSnapshotGrid > div");
+            const row = document.querySelector(".favoritesList li");
+            return {
+                count: cards.length,
+                labels: cards.map((c) => c.querySelector("h3").textContent),
+                same: cards.every((c) => style(c) === style(reference)),
+                titles: [...document.querySelectorAll(".favoritesList li")].length,
+                nestedBorder: [...document.querySelectorAll(".favoritesList li")].some((li) => parseFloat(getComputedStyle(li).borderLeftWidth) > 0),
+                labelColour: getComputedStyle(cards[0].querySelector("h3")).color === getComputedStyle(reference.querySelector("span")).color,
+                wraps: getComputedStyle(row).overflowWrap,
+            };
+        })()`);
+
+        assert.deepEqual(result.labels, ["Artists", "Movies", "TV shows"]);
+        assert.equal(result.count, 3);
+        assert.ok(result.same, "favorites card style matches the Academic Direction card");
+        assert.equal(result.titles, 9);
+        assert.equal(result.nestedBorder, false);
+        assert.ok(result.labelColour);
+        assert.equal(result.wraps, "anywhere");
+    });
+
+    test("About: Current Rotation cards reserve no empty artwork area", async () => {
+        await page.desktop(1280, 800);
+        await page.goto("/about");
+        const cards = await page.eval(`[...document.querySelectorAll(".aboutRotationCard")].map((card) => ({
+            height: Math.round(card.getBoundingClientRect().height),
+            image: card.querySelector("img") ? Math.round(card.querySelector("img").getBoundingClientRect().width) : 0,
+        }))`);
+
+        assert.equal(cards.length, 3);
+        assert.ok(cards.every((card) => card.height <= 120), JSON.stringify(cards));
+        assert.ok(cards.every((card) => card.image <= 80), JSON.stringify(cards));
+    });
+});
+
 describe("custom cursor", () => {
     let site;
     let page;
