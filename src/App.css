@@ -45,11 +45,8 @@ a {
   min-height: 100vh;
   overflow: hidden;
   color: var(--ink);
-  background:
-    radial-gradient(circle at 10% 12%, rgba(38, 168, 156, 0.28), transparent 28%),
-    radial-gradient(circle at 90% 18%, rgba(159, 40, 88, 0.24), transparent 26%),
-    radial-gradient(circle at 70% 82%, rgba(89, 67, 184, 0.18), transparent 24%),
-    linear-gradient(135deg, #d9cfbf 0%, #d0c6b7 48%, #e5d7c8 100%);
+  /* The one gradient on the page: a very gentle fade between two tones of the palette. */
+  background: linear-gradient(180deg, #e3d8c8 0%, #d9cfbf 100%);
 }
 
 .themeDark {
@@ -66,39 +63,7 @@ a {
   --pink-text: #e27aa3;
 
   color: var(--ink);
-  background:
-    radial-gradient(circle at 10% 12%, rgba(27, 118, 110, 0.32), transparent 28%),
-    radial-gradient(circle at 90% 18%, rgba(125, 32, 69, 0.32), transparent 26%),
-    radial-gradient(circle at 70% 82%, rgba(64, 48, 130, 0.24), transparent 24%),
-    linear-gradient(135deg, #050710 0%, #090c15 48%, #04060d 100%);
-}
-
-.appShell::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background-image:
-    linear-gradient(120deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-    linear-gradient(60deg, rgba(0, 0, 0, 0.028) 1px, transparent 1px);
-  background-size: 86px 86px;
-  opacity: 0.42;
-  animation: backgroundSlide 24s linear infinite;
-  pointer-events: none;
-}
-
-.themeDark::before {
-  opacity: 0.16;
-}
-
-@keyframes backgroundSlide {
-  from {
-    background-position: 0 0;
-  }
-
-  to {
-    background-position: 86px 86px;
-  }
+  background: linear-gradient(180deg, #090c15 0%, #050710 100%);
 }
 
 /* Header */
@@ -323,224 +288,6 @@ a {
   color: #f0e6d6;
 }
 
-/* Moving nebula background */
-
-.backgroundFX {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.gradientBubble,
-.softRibbon,
-.shootingStreak {
-  position: absolute;
-  display: block;
-  pointer-events: none;
-}
-
-.gradientBubble {
-  border-radius: 999px;
-  filter: blur(58px);
-  opacity: 0.62;
-  animation: bubbleFloat 18s ease-in-out infinite alternate;
-}
-
-.bubbleOne {
-  width: 520px;
-  height: 340px;
-  top: 0%;
-  left: -12%;
-  background:
-    radial-gradient(circle at 30% 42%, rgba(38, 168, 156, 0.85), transparent 48%),
-    radial-gradient(circle at 70% 38%, rgba(159, 40, 88, 0.52), transparent 52%),
-    radial-gradient(circle at 56% 72%, rgba(89, 67, 184, 0.4), transparent 54%);
-}
-
-.bubbleTwo {
-  width: 620px;
-  height: 420px;
-  top: 28%;
-  right: -16%;
-  background:
-    radial-gradient(circle at 32% 52%, rgba(159, 40, 88, 0.56), transparent 48%),
-    radial-gradient(circle at 70% 38%, rgba(38, 168, 156, 0.52), transparent 52%),
-    radial-gradient(circle at 58% 72%, rgba(89, 67, 184, 0.38), transparent 54%);
-  animation-duration: 23s;
-}
-
-.bubbleThree {
-  width: 680px;
-  height: 390px;
-  bottom: -14%;
-  left: 22%;
-  background:
-    radial-gradient(circle at 24% 42%, rgba(38, 168, 156, 0.48), transparent 44%),
-    radial-gradient(circle at 62% 36%, rgba(159, 40, 88, 0.46), transparent 48%),
-    radial-gradient(circle at 76% 62%, rgba(89, 67, 184, 0.42), transparent 54%);
-  animation-duration: 26s;
-}
-
-.bubbleFour {
-  width: 490px;
-  height: 280px;
-  top: 10%;
-  left: 40%;
-  background:
-    radial-gradient(circle at 36% 44%, rgba(38, 168, 156, 0.42), transparent 46%),
-    radial-gradient(circle at 62% 48%, rgba(159, 40, 88, 0.36), transparent 50%),
-    radial-gradient(circle at 54% 72%, rgba(89, 67, 184, 0.32), transparent 54%);
-  animation-duration: 21s;
-}
-
-.bubbleFive {
-  width: 460px;
-  height: 320px;
-  bottom: 8%;
-  left: -8%;
-  background:
-    radial-gradient(circle at 36% 44%, rgba(202, 120, 47, 0.42), transparent 46%),
-    radial-gradient(circle at 62% 48%, rgba(38, 168, 156, 0.38), transparent 50%),
-    radial-gradient(circle at 54% 72%, rgba(159, 40, 88, 0.34), transparent 54%);
-  animation-duration: 27s;
-}
-
-.themeDark .gradientBubble {
-  opacity: 0.38;
-  filter: blur(66px);
-}
-
-@keyframes bubbleFloat {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  50% {
-    transform: translate3d(46px, -36px, 0) scale(1.1);
-  }
-
-  100% {
-    transform: translate3d(-40px, 32px, 0) scale(1.18);
-  }
-}
-
-.shootingStreak {
-  width: 380px;
-  height: 7px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, transparent, var(--cyan), var(--purple), var(--pink), transparent);
-  opacity: 0.5;
-  transform: rotate(-18deg);
-  animation: streakMove 10s ease-in-out infinite;
-}
-
-.streakOne {
-  top: 18%;
-  left: -22%;
-}
-
-.streakTwo {
-  top: 54%;
-  left: 78%;
-  animation-delay: 2.4s;
-  animation-duration: 11s;
-}
-
-.streakThree {
-  top: 78%;
-  left: 8%;
-  animation-delay: 4.8s;
-  animation-duration: 12s;
-}
-
-.streakFour {
-  top: 34%;
-  left: 34%;
-  animation-delay: 6s;
-  animation-duration: 10s;
-}
-
-.streakFive {
-  top: 22%;
-  left: 62%;
-  animation-delay: 1.2s;
-  animation-duration: 12s;
-}
-
-.streakSix {
-  top: 70%;
-  left: -18%;
-  animation-delay: 3.8s;
-  animation-duration: 13s;
-}
-
-.streakSeven {
-  top: 42%;
-  left: 18%;
-  animation-delay: 7s;
-  animation-duration: 14s;
-}
-
-@keyframes streakMove {
-  0% {
-    translate: -120px 40px;
-    opacity: 0;
-  }
-
-  18% {
-    opacity: 0.65;
-  }
-
-  62% {
-    opacity: 0.55;
-  }
-
-  100% {
-    translate: 420px -140px;
-    opacity: 0;
-  }
-}
-
-.softRibbon {
-  width: 760px;
-  height: 190px;
-  border: 8px solid rgba(38, 168, 156, 0.28);
-  border-left-color: transparent;
-  border-bottom-color: transparent;
-  border-radius: 50%;
-  filter: blur(1px);
-  opacity: 0.46;
-  animation: ribbonDrift 20s ease-in-out infinite alternate;
-}
-
-.ribbonOne {
-  top: 8%;
-  left: 4%;
-  transform: rotate(-13deg);
-}
-
-.ribbonTwo {
-  bottom: 4%;
-  right: -12%;
-  border-color: rgba(159, 40, 88, 0.26);
-  border-left-color: transparent;
-  border-top-color: transparent;
-  transform: rotate(16deg);
-  animation-duration: 24s;
-}
-
-@keyframes ribbonDrift {
-  from {
-    translate: 0 0;
-  }
-
-  to {
-    translate: 36px -24px;
-  }
-}
-
 /* Homepage */
 
 .homePage {
@@ -665,36 +412,6 @@ a {
 .themeDark .highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) p,
 .themeDark .highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .tileKicker {
   color: #ffffff;
-}
-
-.homeTile::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  opacity: 0.95;
-}
-
-.aboutTile::before,
-.highlightTile::before {
-  background:
-    linear-gradient(118deg, transparent 0%, transparent 42%, rgba(38, 168, 156, 0.2) 42.2%, transparent 45%),
-    linear-gradient(104deg, transparent 0%, transparent 74%, rgba(159, 40, 88, 0.18) 74.2%, transparent 76%),
-    radial-gradient(circle at 70% 72%, rgba(89, 67, 184, 0.08), transparent 24%);
-}
-
-.aboutTile:is(:hover, :focus-visible, :has(:focus-visible))::before {
-  background:
-    linear-gradient(118deg, transparent 0%, transparent 42%, rgba(242, 234, 220, 0.44) 42.2%, transparent 45%),
-    linear-gradient(104deg, transparent 0%, transparent 74%, rgba(159, 40, 88, 0.58) 74.2%, transparent 76%),
-    radial-gradient(circle at 72% 68%, rgba(242, 234, 220, 0.22), transparent 24%);
-}
-
-.highlightTile:is(:hover, :focus-visible, :has(:focus-visible))::before {
-  background:
-    linear-gradient(118deg, transparent 0%, transparent 42%, rgba(38, 168, 156, 0.52) 42.2%, transparent 45%),
-    linear-gradient(104deg, transparent 0%, transparent 74%, rgba(242, 234, 220, 0.45) 74.2%, transparent 76%),
-    radial-gradient(circle at 72% 68%, rgba(242, 234, 220, 0.2), transparent 24%);
 }
 
 .aboutMainLink {
@@ -934,19 +651,13 @@ a {
   padding: 34px;
   border: 2px solid #151722;
   border-radius: 14px;
-  background:
-    radial-gradient(circle at 92% 18%, rgba(38, 168, 156, 0.28), transparent 24%),
-    radial-gradient(circle at 15% 88%, rgba(159, 40, 88, 0.2), transparent 26%),
-    var(--cream-light);
+  background: var(--cream-light);
   color: #151722;
   box-shadow: 14px 14px 0 rgba(21, 23, 34, 0.24);
 }
 
 .themeDark .contactModal {
-  background:
-    radial-gradient(circle at 92% 18%, rgba(27, 118, 110, 0.24), transparent 24%),
-    radial-gradient(circle at 15% 88%, rgba(125, 32, 69, 0.22), transparent 26%),
-    #070912;
+  background: #070912;
   color: #f0e6d6;
   border-color: #f0e6d6;
   box-shadow: none;
@@ -1093,18 +804,11 @@ a {
 }
 
 .projectInProgress {
-  background:
-    repeating-linear-gradient(135deg,
-      #ffd451 0 18px,
-      #151722 18px 27px);
+  background: #ffd451;
 }
 
 .projectPlanned {
-  background:
-    linear-gradient(90deg, rgba(38, 168, 156, 0.55) 1px, transparent 1px),
-    linear-gradient(rgba(38, 168, 156, 0.55) 1px, transparent 1px),
-    #dbeeff;
-  background-size: 18px 18px;
+  background: #dbeeff;
 }
 
 /* Fallback for any statusType without its own treatment (see ProjectPage.jsx) */
@@ -1275,10 +979,7 @@ a {
   border: 2px solid currentColor;
   border-radius: 14px;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 30% 30%, rgba(38, 168, 156, 0.6), transparent 34%),
-    radial-gradient(circle at 70% 65%, rgba(159, 40, 88, 0.6), transparent 38%),
-    #171c2a;
+  background: #171c2a;
 }
 
 .profilePhotoSlot img {
@@ -1743,14 +1444,6 @@ a {
     transform: none;
   }
 
-  .aboutTile::before,
-  .aboutTile:is(:hover, :focus-visible, :has(:focus-visible))::before {
-    background:
-      linear-gradient(118deg, transparent 0%, transparent 42%, rgba(38, 168, 156, 0.2) 42.2%, transparent 45%),
-      linear-gradient(104deg, transparent 0%, transparent 74%, rgba(159, 40, 88, 0.18) 74.2%, transparent 76%),
-      radial-gradient(circle at 70% 72%, rgba(89, 67, 184, 0.08), transparent 24%);
-  }
-
   .rotationPanel {
     display: none;
   }
@@ -2002,24 +1695,6 @@ a {
       transform: none;
     }
 
-    .aboutTile:is(:hover, :focus-visible, :has(:focus-visible))::before,
-    .aboutTile:active::before {
-      background:
-        linear-gradient(118deg,
-          transparent 0%,
-          transparent 42%,
-          rgba(240, 230, 214, 0.34) 42.2%,
-          transparent 45%),
-        linear-gradient(104deg,
-          transparent 0%,
-          transparent 74%,
-          rgba(159, 40, 88, 0.5) 74.2%,
-          transparent 76%),
-        radial-gradient(circle at 72% 72%,
-          rgba(159, 40, 88, 0.32),
-          transparent 24%);
-    }
-
     .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .aboutMainLink,
     .aboutTile:active .aboutMainLink {
       color: #f0e6d6;
@@ -2174,17 +1849,6 @@ a {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .appShell::before,
-  .gradientBubble,
-  .softRibbon {
-    animation: none;
-  }
-
-  /* Streaks only read as motion; frozen they would be stray lines. */
-  .shootingStreak {
-    display: none;
   }
 
   .appShell *,
@@ -4431,14 +4095,6 @@ html.cursorNative .cursorRing {
   }
 }
 
-/* The Current Rotation cards in the hover panel are light in the light theme, so
-   their labels keep the tag's own dark-on-light colours, not the teal-hero ones. */
-.rotationPanel .rotationButton .tag--neutral {
-  --tag-bg: var(--cream-light);
-  --tag-fg: var(--ink);
-  --tag-line: var(--badge-line);
-}
-
 /* =====================================================================
    UI Phase 5: flat surfaces. The only patterned or coloured card fills are
    the planned-course blueprint and the in-progress yellow below.
@@ -4484,4 +4140,12 @@ html.cursorNative .cursorRing {
 
 .coursePill.course-in-progress strong {
   color: var(--progress-code);
+}
+
+/* The Current Rotation cards in the hover panel are light in the light theme, so
+   their labels keep the tag's own dark-on-light colours, not the teal-hero ones. */
+.rotationPanel .rotationButton .tag--neutral {
+  --tag-bg: var(--cream-light);
+  --tag-fg: var(--ink);
+  --tag-line: var(--badge-line);
 }

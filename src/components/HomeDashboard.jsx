@@ -8,25 +8,6 @@ import Tag, { StatusTag, TagList } from "./Tag";
 function HomeDashboard() {
     return (
         <main className="homePage">
-            <div className="backgroundFX" aria-hidden="true">
-                <span className="gradientBubble bubbleOne" />
-                <span className="gradientBubble bubbleTwo" />
-                <span className="gradientBubble bubbleThree" />
-                <span className="gradientBubble bubbleFour" />
-                <span className="gradientBubble bubbleFive" />
-
-                <span className="shootingStreak streakOne" />
-                <span className="shootingStreak streakTwo" />
-                <span className="shootingStreak streakThree" />
-                <span className="shootingStreak streakFour" />
-                <span className="shootingStreak streakFive" />
-                <span className="shootingStreak streakSix" />
-                <span className="shootingStreak streakSeven" />
-
-                <span className="softRibbon ribbonOne" />
-                <span className="softRibbon ribbonTwo" />
-            </div>
-
             <section className="homeTiles" aria-label="Homepage dashboard">
                 <article className="homeTile aboutTile">
                     <Link

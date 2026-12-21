@@ -125,25 +125,23 @@ describe("accessibility", () => {
         assert.equal(await page.eval(`!!document.querySelector(".cursorRing")`), true);
     });
 
-    test("reduced motion stops animations and transitions", async () => {
+    test("reduced motion stops transitions, and nothing animates forever either way", async () => {
         const motion = () =>
             page.eval(`({
-                bubble: getComputedStyle(document.querySelector(".gradientBubble")).animationName,
-                ribbon: getComputedStyle(document.querySelector(".softRibbon")).animationName,
-                grid: getComputedStyle(document.querySelector(".appShell"), "::before").animationName,
-                streak: getComputedStyle(document.querySelector(".shootingStreak")).display,
+                endless: document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations === Infinity).length,
                 transition: parseFloat(getComputedStyle(document.querySelector(".homeTile")).transitionDuration),
             })`);
 
         await page.goto("/");
-        assert.equal((await motion()).bubble, "bubbleFloat");
-        assert.equal((await motion()).streak, "block");
+        const normal = await motion();
+        assert.equal(normal.endless, 0, "no looping background animation");
+        assert.ok(normal.transition > 0.001, "hover transitions run when motion is allowed");
 
         await page.emulate({ "prefers-reduced-motion": "reduce" });
         await page.goto("/");
-        const { transition, ...rest } = await motion();
-        assert.deepEqual(rest, { bubble: "none", ribbon: "none", grid: "none", streak: "none" });
-        assert.ok(transition < 0.001);
+        const reduced = await motion();
+        assert.equal(reduced.endless, 0);
+        assert.ok(reduced.transition < 0.001);
     });
 
     for (const theme of ["light", "dark"]) {
