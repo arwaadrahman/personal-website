@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { profile, showcaseProjects } from "../content";
+import { menuProjects, profile } from "../content";
 import { projectPath } from "../content/routes";
 
 function Header({ theme, onThemeToggle, onContactOpen }) {
@@ -174,7 +174,7 @@ function Header({ theme, onThemeToggle, onContactOpen }) {
                         <NavLink to="/projects" end onClick={closeMobileMenu}>
                             All projects
                         </NavLink>
-                        {showcaseProjects.map((project) => (
+                        {menuProjects.map((project) => (
                             <NavLink
                                 key={project.slug}
                                 to={projectPath(project.slug)}

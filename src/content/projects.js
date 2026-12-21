@@ -7,6 +7,8 @@
 //   featured    true on exactly one project (the flagship, shown on the homepage)
 //   currentFocus true on exactly one project (drives "Currently building")
 //   showcase    true for substantive projects, which get the larger treatment
+//   inMenu      false keeps a project out of the Projects dropdown (it still has its
+//               own page and appears on the Projects page)
 //   stage       short maturity note, such as "Early stage"
 //   architecture { summary, layers: [{ name, technology, responsibilities: [string],
 //                 link? }], external?: [{ name, layer, detail }] }
@@ -162,6 +164,7 @@ export const projects = [
         shortTitle: "Website",
         statusType: "in-progress",
         showcase: true,
+        inMenu: false,
         summary:
             "This site: an evolving software, design and automation project that presents my work and interests.",
         details:

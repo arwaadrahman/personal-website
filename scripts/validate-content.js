@@ -33,6 +33,7 @@ export const content = {
     siteUrl: SITE_URL,
 };
 
+const COURSE_NEEDS_TERM = ["term-concluded", "planned"];
 const CATEGORY_SLUGS = ["computing", "public-policy", "mathematics", "other-humanities"];
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SENSITIVE = [
@@ -194,6 +195,7 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
                 featured: flag,
                 currentFocus: flag,
                 showcase: flag,
+                inMenu: flag,
                 stage: text,
                 tileTags: textList,
                 features: record,
@@ -287,9 +289,9 @@ export function validateContent(input, { publicDir = PUBLIC_DIR } = {}) {
 
         each(category.courses, `${where}.courses`, (course, at) => {
             const required = { code: text, name: text, statusType: oneOf(Object.keys(COURSE_STATUSES)) };
-            if (shape(course, at, { ...required, priority: size }, { term: oneOf(Object.keys(TERMS)) })) {
+            if (shape(course, at, { ...required, priority: size }, { term: oneOf(Object.keys(TERMS)), hidden: flag })) {
                 courses.push(course);
-                if (course.statusType === "term-concluded" && course.term === undefined) {
+                if (COURSE_NEEDS_TERM.includes(course.statusType) && course.term === undefined) {
                     fail(`${at}.term`, `is required for a ${course.statusType} course`);
                 }
             }

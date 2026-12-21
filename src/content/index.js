@@ -35,6 +35,9 @@ export const currentFocusProject =
 
 export const showcaseProjects = projects.filter((project) => project.showcase);
 
+// The Projects dropdown: showcase projects unless one opts out with inMenu: false.
+export const menuProjects = showcaseProjects.filter((project) => project.inMenu !== false);
+
 export const otherProjects = projects.filter((project) => !project.showcase);
 
 export const profile = {
@@ -51,20 +54,41 @@ export const profile = {
     ),
 };
 
-export const academics = courseworkCategories.map((category) => ({
-    ...category,
-    courses: [...category.courses]
-        .sort((a, b) => a.priority - b.priority)
-        .map((course) => {
-            const status = COURSE_STATUSES[course.statusType]?.label ?? course.statusType;
-            const term = TERMS[course.term]?.label;
+// What the Coursework page shows: courses with "hidden: true" are left out, and
+// the rest are grouped by status. "term-concluded" counts as completed here; the
+// card still says "Term concluded" because that is all the record claims.
+export const COURSE_GROUPS = [
+    { id: "current", label: "Current", types: ["in-progress"] },
+    { id: "completed", label: "Completed", types: ["completed", "term-concluded"] },
+    { id: "planned", label: "Planned", types: ["planned"] },
+];
 
-            return { ...course, status: term ? `${term} · ${status}` : status };
-        }),
-    relatedProjects: category.relatedProjects.map(
-        (entry) => entry.label ?? findProject(entry.slug)?.title ?? entry.slug
-    ),
-}));
+export const academics = courseworkCategories
+    .map((category) => {
+        const courses = category.courses
+            .filter((course) => !course.hidden)
+            .sort((a, b) => a.priority - b.priority)
+            .map((course) => {
+                const status = COURSE_STATUSES[course.statusType]?.label ?? course.statusType;
+                const term = TERMS[course.term]?.label;
+
+                return { ...course, status: term ? `${term} · ${status}` : status };
+            });
+
+        return {
+            ...category,
+            courses,
+            groups: COURSE_GROUPS.map((group) => ({
+                id: group.id,
+                label: group.label,
+                courses: courses.filter((course) => group.types.includes(course.statusType)),
+            })).filter((group) => group.courses.length > 0),
+            relatedProjects: category.relatedProjects.map(
+                (entry) => entry.label ?? findProject(entry.slug)?.title ?? entry.slug
+            ),
+        };
+    })
+    .filter((category) => category.courses.length > 0);
 
 export const learning = buildLearning(independentLearning, {
     solvedProblems,
@@ -76,17 +100,6 @@ export const learning = buildLearning(independentLearning, {
 }));
 
 export const experience = experienceRecords;
-
-// Terms that have ended, each with the courses recorded against it.
-export const concludedTerms = Object.entries(TERMS)
-    .map(([id, term]) => ({
-        id,
-        label: term.label,
-        courses: courseworkCategories
-            .flatMap((category) => category.courses)
-            .filter((course) => course.term === id && course.statusType === "term-concluded"),
-    }))
-    .filter((term) => term.courses.length > 0);
 
 export const rotationItems = currentRotation.map((item) => {
     if (item.cover) {

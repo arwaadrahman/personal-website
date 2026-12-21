@@ -21,17 +21,21 @@ export const PROJECT_STATUSES = {
 };
 
 // "term-concluded" means the quarter is over. It says nothing about a result: use
-// "completed" only once the owner confirms the course was completed. Planned
-// courses are deliberately not a status: they are not published.
+// "completed" only once the owner confirms the course was completed. "planned" is
+// the owner's own plan for a future quarter, not a registration or a promise.
 export const COURSE_STATUSES = {
     completed: { label: "Completed" },
     "in-progress": { label: "In progress" },
     "term-concluded": { label: "Term concluded" },
+    planned: { label: "Planned" },
 };
 
-// Quarters that a concluded course can refer to. Add one only when it has ended.
+// Quarters that a course can refer to: ended ones for "term-concluded", upcoming
+// ones for "planned".
 export const TERMS = {
     "autumn-2026": { label: "Autumn 2026" },
+    "winter-2027": { label: "Winter 2027" },
+    "spring-2027": { label: "Spring 2027" },
 };
 
 export const LEARNING_STATUSES = {
