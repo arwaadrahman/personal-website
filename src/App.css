@@ -4438,3 +4438,50 @@ html.cursorNative .cursorRing {
   --tag-fg: var(--ink);
   --tag-line: var(--badge-line);
 }
+
+/* =====================================================================
+   UI Phase 5: flat surfaces. The only patterned or coloured card fills are
+   the planned-course blueprint and the in-progress yellow below.
+   ===================================================================== */
+
+.appShell {
+  --blueprint-bg: #dbeeff;
+  --blueprint-line: rgba(38, 168, 156, 0.14);
+  --blueprint-ink: #151722;
+  --blueprint-code: #9f2858;
+  --progress-bg: #ffd451;
+  --progress-ink: #151722;
+  --progress-code: #7d2045;
+}
+
+.themeDark {
+  --blueprint-bg: #0f1b2a;
+  --blueprint-line: rgba(38, 168, 156, 0.17);
+  --blueprint-ink: #f0e6d6;
+  --blueprint-code: #e27aa3;
+}
+
+/* Planned: the old blueprint, a faint 12px grid on a pale blue surface. */
+.coursePill.course-planned {
+  background-color: var(--blueprint-bg);
+  background-image:
+    linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px),
+    linear-gradient(var(--blueprint-line) 1px, transparent 1px);
+  background-size: 12px 12px;
+  color: var(--blueprint-ink);
+}
+
+.coursePill.course-planned strong {
+  color: var(--blueprint-code);
+}
+
+/* In progress: a flat yellow with dark text in both themes. */
+.coursePill.course-in-progress {
+  border-color: var(--progress-ink);
+  background: var(--progress-bg);
+  color: var(--progress-ink);
+}
+
+.coursePill.course-in-progress strong {
+  color: var(--progress-code);
+}
