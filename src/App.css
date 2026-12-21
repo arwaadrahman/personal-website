@@ -1146,15 +1146,6 @@ a {
   margin-bottom: 18px;
 }
 
-.projectStatusBanner span {
-  display: inline-flex;
-  padding: 10px 14px;
-  border-radius: 8px;
-  font-weight: 950;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-}
-
 .pageSection {
   margin: 46px 0;
   padding-top: 28px;
@@ -3624,11 +3615,6 @@ html.cursorNative .cursorRing {
 .mainNav a,
 .navDropdown button {
   border-radius: var(--radius-pill);
-}
-
-/* Status and label badges */
-.projectStatusBanner span {
-  border-radius: var(--radius-badge);
 }
 
 /* The desktop nav group stays a pill; the open mobile menu is a card. */
