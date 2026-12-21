@@ -9,14 +9,22 @@ const ROUTES = ["/", "/about", "/coursework", "/projects", "/projects/ion-os", "
 const CONTRAST = [
     ["About name on teal", "/", ".aboutMainLink h1", ".aboutTile", ".aboutTile", 3],
     ["About kicker on teal", "/", ".aboutTile .tileKicker", ".aboutTile", ".aboutTile"],
-    ["highlight label", "/", ".weeklyHighlightLabel", ".weeklyHighlightLabel", ".highlightTile"],
-    ["highlight tag", "/", ".highlightTile .tagRow span", ".highlightTile .tagRow span", ".highlightTile"],
+    ["highlight label", "/", ".highlightTile .tag--accent", ".highlightTile .tag--accent", ".highlightTile"],
+    ["highlight tag", "/", ".highlightTile .tagList .tag", ".highlightTile .tagList .tag", ".highlightTile"],
+    ["status tag on the tile", "/", ".highlightTile .tag--progress", ".highlightTile .tag--progress", ".highlightTile"],
     ["See more button", "/", ".tileCTA", ".tileCTA", ".highlightTile"],
-    ["In rotation badge", "/", ".aboutMiniLabel", ".aboutMiniLabel"],
+    ["In rotation tag", "/", ".aboutBadge", ".aboutBadge"],
+    ["In rotation tag hovered", "/", ".aboutBadge", ".aboutBadge", ".aboutTile"],
+    ["rotation panel tag", "/", ".rotationPanel .tag", ".rotationPanel .tag", ".aboutTile"],
+    ["accent tag", "/projects", ".tag--accent", ".tag--accent"],
+    ["in-progress tag", "/learning", ".tag--progress", ".tag--progress"],
+    ["planned tag", "/coursework", ".tag--planned", ".tag--planned"],
+    ["complete tag", "/coursework", ".tag--complete", ".tag--complete"],
+    ["neutral tag", "/projects", ".tagList .tag--neutral", ".tagList .tag--neutral"],
     ["nav hover", "/", ".mainNav a", ".mainNav a", ".mainNav a"],
     ["completed course code", "/coursework", ".course-completed strong", ".course-completed"],
     ["snapshot label", "/about", ".aboutSnapshotGrid span", ".aboutSnapshotGrid div"],
-    ["rotation card label", "/about", ".aboutRotationCard > div:last-child span", ".aboutRotationCard"],
+    ["rotation card label", "/about", ".aboutRotationCard .tag", ".aboutRotationCard .tag"],
     ["page button", "/projects/policy-analysis", ".pageButton", ".pageButton"],
     ["architecture technology label", "/projects/ion-os", ".archTech", ".archLayer"],
     ["learning detail label", "/learning", ".learningCard dt", ".learningCard"],
@@ -238,8 +246,8 @@ describe("accessibility", () => {
             for (const route of ["/projects", "/projects/ion-os", "/projects/personal-website"]) {
                 await page.goto(route);
                 const problems = await page.eval(`(() => {
-                    const tags = [...document.querySelectorAll("ul.tagRow span")].map((el) => el.parentElement.getBoundingClientRect());
-                    const spans = [...document.querySelectorAll("ul.tagRow span")].map((el) => el.getBoundingClientRect());
+                    const tags = [...document.querySelectorAll("ul.tagList .tag")].map((el) => el.parentElement.getBoundingClientRect());
+                    const spans = [...document.querySelectorAll("ul.tagList .tag")].map((el) => el.getBoundingClientRect());
                     const uncontained = spans.filter((s, i) => s.top < tags[i].top - 1 || s.bottom > tags[i].bottom + 1).length;
                     const outside = [...document.querySelectorAll(".archExternal li")]
                         .filter((el) => el.getBoundingClientRect().left - el.closest(".archRow").getBoundingClientRect().left < 20).length;

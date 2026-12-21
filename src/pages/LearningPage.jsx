@@ -1,4 +1,5 @@
 import LearningDetail from "../components/LearningDetail";
+import { StatusTag } from "../components/Tag";
 import { learning } from "../content";
 
 const DETAILS = [
@@ -14,19 +15,12 @@ function LearningPage() {
                 <p className="eyebrow">Learning</p>
 
                 <h1>Learning</h1>
-
-                <p className="pageLead">
-                    Independent study, kept separate from my university coursework. An entry
-                    marked in progress has been started, not finished.
-                </p>
             </section>
 
             <div className="learningGrid">
                 {learning.map((entry) => (
                     <article className="pagePanel learningCard" key={entry.id}>
-                        <span className={`learningStatus learning-${entry.statusType}`}>
-                            {entry.status}
-                        </span>
+                        <StatusTag statusType={entry.statusType}>{entry.status}</StatusTag>
 
                         <h2>{entry.title}</h2>
 
@@ -58,7 +52,7 @@ function LearningPage() {
                         <LearningDetail goal={entry} />
 
                         {entry.url && (
-                            <a className="pageButton" href={entry.url} target="_blank" rel="noreferrer">
+                            <a className="pageButton learningCourseButton" href={entry.url} target="_blank" rel="noreferrer">
                                 {entry.urlLabel ?? "Course page"}
                             </a>
                         )}

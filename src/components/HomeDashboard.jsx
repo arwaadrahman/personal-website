@@ -3,7 +3,7 @@ import { featuredProject, profile, rotationItems } from "../content";
 import HomeSections from "./HomeSections";
 import { projectPath } from "../content/routes";
 import ItemLink from "./ItemLink";
-import { projectStatusStyle } from "./projectStatusStyle";
+import Tag, { StatusTag, TagList } from "./Tag";
 
 function HomeDashboard() {
     return (
@@ -40,7 +40,9 @@ function HomeDashboard() {
                         </div>
                     </Link>
 
-                    <div className="aboutMiniLabel homeBadge">In rotation</div>
+                    <Tag as="div" variant="rotation" className="aboutBadge">
+                        In rotation
+                    </Tag>
 
                     <div className="rotationPanel">
                         <p className="tileKicker">Current Rotation</p>
@@ -52,7 +54,7 @@ function HomeDashboard() {
                                     key={item.id}
                                     href={item.href}
                                 >
-                                    <span>{item.label}</span>
+                                    <Tag>{item.label}</Tag>
                                     <strong>{item.value}</strong>
                                 </ItemLink>
                             ))}
@@ -62,13 +64,10 @@ function HomeDashboard() {
 
                 <Link className="homeTile highlightTile" to={projectPath(featuredProject.slug)}>
                     <div className="tileBadges">
-                        <span className="highlightLabel weeklyHighlightLabel homeBadge">Flagship</span>
-                        <span
-                            className={`projectMiniStatus homeBadge ${projectStatusStyle(featuredProject.statusType).label}`}
-                        >
-                            <span className="statusDot" aria-hidden="true" />
+                        <Tag variant="accent">Flagship</Tag>
+                        <StatusTag statusType={featuredProject.statusType}>
                             {featuredProject.status}
-                        </span>
+                        </StatusTag>
                     </div>
 
                     <div className="tileBaseContent highlightContent">
@@ -79,13 +78,9 @@ function HomeDashboard() {
                         <div className="highlightReveal">
                             <p>{featuredProject.summary}</p>
 
-                            <div className="tagRow">
-                                {(featuredProject.tileTags ?? featuredProject.tools.slice(0, 4)).map(
-                                    (tag) => (
-                                        <span key={tag}>{tag}</span>
-                                    )
-                                )}
-                            </div>
+                            <TagList
+                                items={featuredProject.tileTags ?? featuredProject.tools.slice(0, 4)}
+                            />
                         </div>
                     </div>
 

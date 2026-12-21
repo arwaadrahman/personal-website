@@ -1,6 +1,6 @@
 function External({ href, children }) {
     return (
-        <a href={href} target="_blank" rel="noreferrer">
+        <a className="inlineLink" href={href} target="_blank" rel="noreferrer">
             {children}
         </a>
     );

@@ -58,8 +58,8 @@ describe("shared layout", () => {
             await page.desktop(width, 800);
             await page.goto("/");
             const result = await page.eval(`(() => {
-                const flagship = document.querySelector(".weeklyHighlightLabel");
-                const status = document.querySelector(".projectMiniStatus");
+                const flagship = document.querySelector(".tileBadges .tag--accent");
+                const status = document.querySelector(".tileBadges .tag--progress, .tileBadges .tag--planned, .tileBadges .tag--neutral");
                 const tile = document.querySelector(".highlightTile").getBoundingClientRect();
                 const a = flagship.getBoundingClientRect();
                 const b = status.getBoundingClientRect();
@@ -68,7 +68,7 @@ describe("shared layout", () => {
                 const inside = [a, b].every((box) => box.left >= tile.left && box.right <= tile.right);
                 const unclipped = [flagship, status].every((el) => el.scrollWidth <= el.clientWidth + 1);
                 return { apart, inside, unclipped, flagship: flagship.textContent, status: status.textContent,
-                    dot: status.querySelector(".statusDot")?.getAttribute("aria-hidden") };
+                    dot: status.querySelector(".tagDot")?.getAttribute("aria-hidden") };
             })()`);
 
             assert.ok(result.apart, `badges overlap at ${width}px`);
@@ -164,13 +164,13 @@ describe("design tokens", () => {
         await page.desktop(1280, 800);
         await page.goto("/");
 
-        for (const selector of [".aboutMiniLabel", ".weeklyHighlightLabel", ".projectMiniStatus"]) {
+        for (const selector of [".aboutBadge", ".tileBadges .tag--accent", ".tileBadges .tag:last-child"]) {
             const [radius, width, style] = await styles(selector, [
                 "borderTopLeftRadius",
                 "borderTopWidth",
                 "borderTopStyle",
             ]);
-            assert.deepEqual([radius, width, style], ["6px", "2px", "solid"], selector);
+            assert.deepEqual([radius, width, style], ["8px", "2px", "solid"], selector);
         }
     });
 });
@@ -304,11 +304,11 @@ describe("homepage and About refinement", () => {
         assert.equal(result.clipped, false);
     });
 
-    test("In Rotation, Flagship and In Progress share every dimension", async () => {
+    test("In Rotation, Flagship and In Progress share every dimension, and are bigger than before", async () => {
         for (const width of [390, 768, 1280]) {
             await page.desktop(width, 800);
             await page.goto("/");
-            const badges = await page.eval(`[".aboutMiniLabel", ".weeklyHighlightLabel", ".projectMiniStatus"].map((selector) => {
+            const badges = await page.eval(`[".aboutBadge", ".tileBadges .tag--accent", ".tileBadges .tag:last-child"].map((selector) => {
                 const el = document.querySelector(selector);
                 const style = getComputedStyle(el);
                 return [Math.round(el.getBoundingClientRect().height), style.fontSize, style.fontWeight, style.borderTopWidth,
@@ -316,6 +316,7 @@ describe("homepage and About refinement", () => {
             })`);
 
             assert.equal(new Set(badges).size, 1, `badges differ at ${width}px: ${badges.join(" / ")}`);
+            assert.ok(parseInt(badges[0], 10) >= 34, `tags are ${badges[0]}`);
         }
     });
 

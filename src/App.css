@@ -863,16 +863,6 @@ a {
   color: #f0e6d6;
 }
 
-.rotationButton span {
-  display: block;
-  color: var(--pink);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-weight: 950;
-  margin-bottom: 8px;
-}
-
 .rotationButton strong {
   display: block;
   color: #151722;
@@ -880,14 +870,11 @@ a {
   line-height: 1.22;
 }
 
-.themeDark .rotationButton span,
 .themeDark .rotationButton strong {
   color: #f0e6d6;
 }
 
-.rotationButton:hover span,
 .rotationButton:hover strong,
-.themeDark .rotationButton:hover span,
 .themeDark .rotationButton:hover strong {
   color: #f0e6d6;
 }
@@ -1675,23 +1662,12 @@ a {
   color: #ffffff;
 }
 
-.aboutRotationCard>div:last-child span {
-  display: block;
-  color: var(--pink-text);
-  font-size: 0.72rem;
-  font-weight: 950;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-
 .aboutRotationCard strong {
   display: block;
   font-size: 1rem;
   line-height: 1.25;
 }
 
-.aboutRotationCard:is(:hover, :focus-visible)>div:last-child span,
 .aboutRotationCard:is(:hover, :focus-visible) strong {
   color: #f0e6d6;
 }
@@ -4336,11 +4312,6 @@ html.cursorNative .cursorRing {
   box-shadow: none;
 }
 
-.rotationButton span {
-  margin-bottom: 4px;
-  font-size: 0.64rem;
-}
-
 .rotationButton strong {
   font-size: 0.88rem;
   line-height: 1.25;
@@ -4527,5 +4498,423 @@ html.cursorNative .cursorRing {
 @media (max-width: 900px) {
   .aboutSnapshotGrid div {
     padding: var(--card-pad);
+  }
+}
+
+/* =====================================================================
+   UI Phase 3: one tag, hero heights sized to content, stacked rotation
+   hidden until hover, coursework by status, shared link and button tokens.
+   ===================================================================== */
+
+.appShell {
+  /* One tag: every tag is this size and shape; variants change colour only. */
+  --tag-height: 36px;
+  --tag-pad-x: 14px;
+  --tag-font: 0.82rem;
+  --tag-radius: var(--radius-sm);
+  --tag-border: 2px;
+  /* Buttons and inline links */
+  --btn-height: 44px;
+  --btn-pad-x: 20px;
+  --btn-font: 0.8rem;
+  --link-offset: 3px;
+  --link-weight: 800;
+  --hero-height: clamp(400px, 30vw, 480px);
+}
+
+/* ---- The tag ---------------------------------------------------------
+   Specificity is deliberately high (three classes): older component styles
+   target spans inside cards and tiles, and a tag must not pick them up. */
+
+.tag {
+  --tag-bg: var(--cream-light);
+  --tag-fg: var(--ink);
+  --tag-line: var(--badge-line);
+  --tag-dot: var(--muted);
+}
+
+.appShell .tag.tag.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  height: var(--tag-height);
+  min-height: 0;
+  margin: 0;
+  padding: 0 var(--tag-pad-x);
+  border: var(--tag-border) solid var(--tag-line);
+  border-radius: var(--tag-radius);
+  background: var(--tag-bg);
+  background-image: none;
+  color: var(--tag-fg);
+  font-family: inherit;
+  font-size: var(--tag-font);
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-shadow: none;
+  text-transform: none;
+  white-space: nowrap;
+  transform: none;
+  box-shadow: none;
+}
+
+.tag--accent { --tag-bg: #9f2858; --tag-fg: #f0e6d6; }
+.tag--rotation { --tag-bg: var(--cyan-solid); --tag-fg: #f0e6d6; }
+.tag--progress { --tag-bg: #ffd451; --tag-fg: #151722; --tag-dot: #151722; }
+.tag--planned { --tag-bg: #dbeeff; --tag-fg: #151722; --tag-dot: #1c6f9c; }
+.tag--complete { --tag-bg: #d3eee8; --tag-fg: #151722; --tag-dot: #1b7f75; }
+
+.tagDot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tag-dot, currentColor);
+}
+
+/* On a hovered or focused hero the surface is teal: tags take a light outline. */
+.homeTile:is(:hover, :focus-visible, :has(:focus-visible)) .tag--neutral,
+.rotationPanel .tag--neutral {
+  --tag-bg: transparent;
+  --tag-fg: #f0e6d6;
+  --tag-line: #f0e6d6;
+}
+
+/* The tile colour and the tag colour swap, so the tag never disappears into it. */
+.aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .tag--rotation {
+  --tag-bg: #9f2858;
+  --tag-fg: #f0e6d6;
+  --tag-line: #f0e6d6;
+}
+
+.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .tag--accent {
+  --tag-bg: var(--cyan-solid);
+  --tag-fg: #f0e6d6;
+  --tag-line: #f0e6d6;
+}
+
+.homeTile:is(:hover, :focus-visible, :has(:focus-visible)) :is(.tag--progress, .tag--planned, .tag--complete) {
+  --tag-line: #f0e6d6;
+}
+
+/* On a hovered card (pink) the neutral tag keeps its own colours. */
+.aboutRotationCard:is(:hover, :focus-visible) .tag--neutral,
+.rotationButton:hover .tag--neutral {
+  --tag-bg: var(--cream-light);
+  --tag-fg: var(--ink);
+  --tag-line: var(--badge-line);
+}
+
+.tagList,
+.tagGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tagList li {
+  display: flex;
+  margin: 0;
+}
+
+.tagGroup {
+  margin-bottom: var(--space-md);
+}
+
+.highlightReveal .tagList {
+  margin-top: var(--space-md);
+}
+
+.projectStatusBanner.tagGroup {
+  margin-bottom: var(--space-md);
+}
+
+.moreProjects a > .tag {
+  justify-self: end;
+}
+
+/* Tag positions on the heroes. */
+.tileBadges {
+  gap: var(--space-sm);
+}
+
+.aboutTile > .aboutBadge {
+  position: absolute;
+  top: var(--card-pad);
+  right: var(--card-pad);
+  z-index: 3;
+}
+
+.appShell .homeSection .tag.tag.tag {
+  margin-bottom: var(--space-sm);
+}
+
+/* ---- Hero tiles: height follows content ----------------------------- */
+
+@media (min-width: 1081px) {
+  .homeTiles,
+  .homeTiles:has(.aboutTile:is(:hover, :focus-visible, :has(:focus-visible))),
+  .homeTiles:has(.highlightTile:is(:hover, :focus-visible, :has(:focus-visible))) {
+    height: var(--hero-height);
+    min-height: 0;
+  }
+}
+
+/* Stacked: the name row, then the content. A tag is taller than the old badge. */
+@media (max-width: 1080px) {
+  .highlightTile {
+    min-height: 0;
+  }
+
+  .aboutMainLink {
+    padding: var(--card-pad);
+  }
+
+  .highlightContent {
+    padding: calc(var(--card-pad) + var(--tag-height) + var(--space-md)) var(--card-pad) var(--card-pad);
+  }
+}
+
+/* The name could run under the tag on a narrow screen: leave a row for it. */
+@media (max-width: 640px) {
+  .aboutMainLink {
+    padding-top: calc(var(--card-pad) + var(--tag-height) + var(--space-md));
+  }
+}
+
+/* ---- Current Rotation on the stacked About tile ------------------------
+   With a mouse or keyboard it stays hidden until hover or focus, as on the wide
+   layout. Touch has no hover, so it is shown. */
+
+@media (max-width: 1080px) and (hover: hover) {
+  .rotationPanel,
+  .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .rotationPanel {
+    display: block;
+    position: relative;
+    max-height: 0;
+    margin: 0 var(--card-pad);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition:
+      max-height 0.28s ease,
+      margin 0.28s ease,
+      opacity 0.22s ease,
+      transform 0.22s ease,
+      visibility 0s linear 0.28s;
+  }
+
+  .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .rotationPanel {
+    max-height: 320px;
+    margin-bottom: var(--card-pad);
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .rotationGrid {
+    display: grid;
+  }
+}
+
+/* Rotation cards hold a tag and a title. */
+.rotationButton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.rotationGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+}
+
+.aboutRotationCard > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+/* ---- Inline links and buttons: shared tokens ------------------------- */
+
+.appShell :is(.inlineLink, .homeSection header a) {
+  color: inherit;
+  font-weight: var(--link-weight);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--cyan-solid);
+  text-underline-offset: var(--link-offset);
+  transition: color 0.16s ease, text-decoration-color 0.16s ease;
+}
+
+.appShell :is(.inlineLink, .homeSection header a):hover {
+  color: var(--pink-text);
+  text-decoration-color: currentColor;
+}
+
+.appShell .pageButton {
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--btn-height);
+  padding: 0 var(--btn-pad-x);
+  border: 2px solid var(--badge-line);
+  border-radius: var(--radius-pill);
+  font-size: var(--btn-font);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.appShell .jumpList a {
+  box-sizing: border-box;
+  border: 2px solid var(--badge-line);
+  font-size: var(--btn-font);
+  font-weight: 900;
+}
+
+/* ---- Learning ---------------------------------------------------------- */
+
+.learningCard > * + * {
+  margin-top: var(--space-md);
+}
+
+.learningCard > .tag + h2 {
+  margin-top: var(--space-md);
+}
+
+.learningCard .learningCourseButton {
+  margin-top: var(--space-xl);
+}
+
+.learningCard .learningList {
+  margin: 0;
+}
+
+/* ---- Coursework: groups by status ------------------------------------- */
+
+/* Each card spans three shared rows (title, groups, related projects), so the first
+   course cards start at the same height whatever the title does. */
+.courseworkGrid {
+  align-items: stretch;
+}
+
+.courseworkCard {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+.courseworkCard h2 {
+  margin: 0 0 var(--space-lg);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.courseworkCard .courseGroups {
+  align-self: start;
+}
+
+.courseworkCard .relatedList {
+  align-self: start;
+}
+
+.courseGroup + .courseGroup {
+  margin-top: var(--space-lg);
+}
+
+.courseGroup h3 {
+  margin: 0 0 var(--space-sm);
+  color: var(--pink-text);
+  font-size: 0.8rem;
+  font-weight: 950;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.courseGroup .courseList {
+  margin: 0;
+}
+
+.courseList .coursePill {
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+}
+
+.courseList .coursePill .tag {
+  margin-top: var(--space-xs);
+}
+
+.courseGroup-planned .coursePill {
+  border-style: dashed;
+}
+
+.courseworkCard .relatedList {
+  margin-top: var(--space-lg);
+}
+
+.tagList.pageTags {
+  margin: var(--space-lg) 0;
+}
+
+.moreProjects a {
+  align-items: center;
+}
+
+/* Coursework on a phone: one column, with the same sizes as the wide layout. */
+@media (max-width: 900px) {
+  .courseworkGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap);
+  }
+
+  .courseworkCard {
+    padding: var(--pad-panel);
+    border-radius: var(--radius-lg);
+  }
+
+  .courseworkCard h2 {
+    margin-bottom: var(--space-lg);
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+    line-height: 0.95;
+  }
+
+  .courseGroup .courseList {
+    gap: var(--space-sm);
+    margin: 0;
+  }
+
+  .courseList .coursePill {
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    gap: var(--space-xs);
+  }
+
+  .coursePill strong {
+    font-size: 0.9rem;
+  }
+
+  .coursePill span {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .courseworkCard .relatedList {
+    display: flex;
   }
 }

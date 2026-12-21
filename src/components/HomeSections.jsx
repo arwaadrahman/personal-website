@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Tag, { StatusTag } from "./Tag";
 import { experience, learning, showcaseProjects } from "../content";
 import { projectPath } from "../content/routes";
 
@@ -16,9 +17,13 @@ function HomeSections() {
                     {showcaseProjects.map((project) => (
                         <li key={project.slug}>
                             <Link to={projectPath(project.slug)}>
-                                <span className="homeSectionKicker">
-                                    {project.highlight ?? project.status}
-                                </span>
+                                {project.highlight ? (
+                                    <Tag variant="accent">{project.highlight}</Tag>
+                                ) : (
+                                    <StatusTag statusType={project.statusType}>
+                                        {project.status}
+                                    </StatusTag>
+                                )}
                                 <h3>{project.title}</h3>
                                 <p>{project.summary}</p>
                             </Link>
@@ -36,7 +41,7 @@ function HomeSections() {
                 <ul>
                     {learning.map((entry) => (
                         <li key={entry.id}>
-                            <span className="homeSectionKicker">{entry.status}</span>
+                            <StatusTag statusType={entry.statusType}>{entry.status}</StatusTag>
                             <h3>{entry.title}</h3>
                             {entry.progress && <p>{entry.progress}</p>}
                         </li>

@@ -1,13 +1,14 @@
 import { Link } from "react-router-dom";
-import { projectStatusStyle } from "../components/projectStatusStyle";
+import Tag, { StatusTag, TagList } from "../components/Tag";
 import { otherProjects, showcaseProjects } from "../content";
 import { projectPath } from "../content/routes";
 
 function Status({ project }) {
     return (
-        <p className="cardStatus">
-            <span className={projectStatusStyle(project.statusType).label}>{project.status}</span>
-            {project.stage && <span className="stagePill">{project.stage}</span>}
+        <p className="tagGroup">
+            {project.highlight && <Tag variant="accent">{project.highlight}</Tag>}
+            <StatusTag statusType={project.statusType}>{project.status}</StatusTag>
+            {project.stage && <Tag>{project.stage}</Tag>}
         </p>
     );
 }
@@ -39,19 +40,11 @@ function Showcase({ project }) {
             <div className="showcaseText">
                 <Status project={project} />
 
-                <p className="eyebrow">{project.highlight ?? "Project"}</p>
-
                 <h2>{project.title}</h2>
 
                 <p className="showcaseSummary">{project.summary}</p>
 
-                <ul className="tagRow pageTags" aria-label="Technology">
-                    {project.tools.slice(0, 6).map((tool) => (
-                        <li key={tool}>
-                            <span>{tool}</span>
-                        </li>
-                    ))}
-                </ul>
+                <TagList items={project.tools.slice(0, 6)} className="pageTags" />
 
                 <Link className="pageButton" to={projectPath(project.slug)}>
                     Read the {project.title} case study
@@ -83,11 +76,6 @@ function ProjectsPage() {
                 <p className="eyebrow">Projects</p>
 
                 <h1>Projects</h1>
-
-                <p className="pageLead">
-                    Software and data work, from what I am building now to ideas I have
-                    planned. Each page separates what works from what does not yet.
-                </p>
             </section>
 
             <div className="showcaseGrid">
@@ -104,7 +92,9 @@ function ProjectsPage() {
                         <li key={project.slug}>
                             <Link to={projectPath(project.slug)}>
                                 <strong>{project.title}</strong>
-                                <span className="moreStatus">{project.status}</span>
+                                <StatusTag statusType={project.statusType} className="moreStatus">
+                                    {project.status}
+                                </StatusTag>
                                 <span>{project.summary}</span>
                             </Link>
                         </li>

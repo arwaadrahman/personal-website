@@ -1,17 +1,13 @@
-import { academics, concludedTerms } from "../content";
+import Tag, { StatusTag } from "../components/Tag";
+import { academics } from "../content";
 
 function CourseworkPage() {
     return (
-        <main className="contentPage">
+        <main className="contentPage courseworkPage">
             <section className="pagePanel courseworkHero">
                 <p className="eyebrow">Coursework</p>
 
                 <h1>Coursework</h1>
-
-                <p className="pageLead">
-                    Courses and academic areas connected to computer science, informatics,
-                    mathematics, public policy, writing, and project-based learning.
-                </p>
             </section>
 
             <section className="courseworkGrid">
@@ -19,62 +15,46 @@ function CourseworkPage() {
                     <article className="courseworkCard" id={item.slug} key={item.slug}>
                         <h2>{item.area}</h2>
 
-                        <p>{item.details}</p>
-
-                        <div className="courseList">
-                            {item.courses.map((course) => (
+                        <div className="courseGroups">
+                            {item.groups.map((group) => (
                                 <div
-                                    className={`coursePill course-${course.statusType}`}
-                                    key={course.code}
+                                    className={`courseGroup courseGroup-${group.id}`}
+                                    key={group.id}
+                                    role="group"
+                                    aria-label={`${group.label} courses`}
                                 >
-                                    <strong>{course.code}</strong>
-                                    <span>{course.name}</span>
-                                    <em>{course.status}</em>
+                                    <h3>{group.label}</h3>
+
+                                    <div className="courseList">
+                                        {group.courses.map((course) => (
+                                            <div
+                                                className={`coursePill course-${course.statusType}`}
+                                                key={course.code}
+                                            >
+                                                <strong>{course.code}</strong>
+                                                <span>{course.name}</span>
+                                                <StatusTag statusType={course.statusType}>
+                                                    {course.status}
+                                                </StatusTag>
+                                            </div>
+                                        ))}
+                                    </div>
                                 </div>
                             ))}
                         </div>
-
-                        {item.plannedInterests && (
-                            <div className="relatedList">
-                                <strong>Planned interests</strong>
-
-                                <span>{item.plannedInterests}</span>
-                            </div>
-                        )}
 
                         {item.relatedProjects.length > 0 && (
                             <div className="relatedList">
                                 <strong>Related projects</strong>
 
                                 {item.relatedProjects.map((project) => (
-                                    <span key={project}>{project}</span>
+                                    <Tag key={project}>{project}</Tag>
                                 ))}
                             </div>
                         )}
                     </article>
                 ))}
             </section>
-
-            {concludedTerms.map((term) => (
-                <section className="pagePanel termArchive" key={term.id} id={term.id}>
-                    <p className="eyebrow">Past term</p>
-
-                    <h2>{term.label}</h2>
-
-                    <p>
-                        This quarter has ended. “Term concluded” records that the term is over;
-                        it does not indicate a result.
-                    </p>
-
-                    <ul className="pageList">
-                        {term.courses.map((course) => (
-                            <li key={course.code}>
-                                {course.code}: {course.name}
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-            ))}
         </main>
     );
 }

@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import ArchitectureDiagram from "../components/ArchitectureDiagram";
 import ItemLink from "../components/ItemLink";
 import { projectStatusStyle } from "../components/projectStatusStyle";
+import Tag, { StatusTag, TagList } from "../components/Tag";
 import { findProject } from "../content";
 
 const FEATURE_GROUPS = [
@@ -169,26 +170,19 @@ function ProjectPage() {
         <main className="contentPage">
             <article className={`projectFrame ${style.frame}`}>
                 <div className="projectPageInner">
-                    <div className="projectStatusBanner">
-                        <span className={style.label}>{project.status}</span>
-                        {project.stage && <span className="stagePill">{project.stage}</span>}
+                    <div className="projectStatusBanner tagGroup">
+                        {project.highlight && <Tag variant="accent">{project.highlight}</Tag>}
+                        <StatusTag statusType={project.statusType}>{project.status}</StatusTag>
+                        {project.stage && <Tag>{project.stage}</Tag>}
                     </div>
 
-                    <p className="eyebrow">
-                        {project.highlight ? `${project.highlight} project` : "Project"}
-                    </p>
+                    <p className="eyebrow">Project</p>
 
                     <h1>{project.title}</h1>
 
                     <p className="pageLead">{project.details}</p>
 
-                    <ul className="tagRow pageTags" aria-label="Technology">
-                        {project.tools.map((tool) => (
-                            <li key={tool}>
-                                <span>{tool}</span>
-                            </li>
-                        ))}
-                    </ul>
+                    <TagList items={project.tools} className="pageTags" />
 
                     {project.links?.length > 0 && <ProjectLinks links={project.links} />}
 

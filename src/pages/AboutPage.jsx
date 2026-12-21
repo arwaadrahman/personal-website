@@ -1,3 +1,4 @@
+import Tag from "../components/Tag";
 import { experience, profile, rotationItems } from "../content";
 import Favorites from "../components/Favorites";
 import ItemLink from "../components/ItemLink";
@@ -40,7 +41,7 @@ function AboutPage() {
                             >
                                 {item.coverStyle === "status" ? (
                                     <div className="statusCoverFrame">
-                                        <span className="rotationStatusPill">{item.coverLabel}</span>
+                                        <Tag variant="neutral">{item.coverLabel}</Tag>
                                     </div>
                                 ) : item.coverStyle === "plain" ? null : (
                                     <div className="coverFrame">
@@ -56,7 +57,7 @@ function AboutPage() {
                                 )}
 
                                 <div>
-                                    <span>{item.label}</span>
+                                    <Tag>{item.label}</Tag>
                                     <strong>{item.value}</strong>
                                 </div>
                             </ItemLink>
