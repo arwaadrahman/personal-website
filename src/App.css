@@ -716,33 +716,6 @@ a {
   transform: translateY(-310px);
 }
 
-.aboutMiniLabel {
-  position: absolute;
-  top: 34px;
-  right: 34px;
-  z-index: 4;
-  padding: 10px 14px;
-  border: 2px solid #151722;
-  border-radius: 6px;
-  background: var(--cyan-solid);
-  color: #f0e6d6;
-  font-size: 0.76rem;
-  font-weight: 950;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  pointer-events: none;
-}
-
-.themeDark .aboutMiniLabel {
-  border-color: #f0e6d6;
-}
-
-.aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .aboutMiniLabel {
-  background: #9f2858;
-  color: #f0e6d6;
-  border-color: #f0e6d6;
-}
-
 .tileBaseContent {
   position: relative;
   z-index: 2;
@@ -879,84 +852,6 @@ a {
   color: #f0e6d6;
 }
 
-/* Highlight tile badges */
-
-.highlightLabel,
-.projectMiniStatus {
-  position: absolute;
-  z-index: 3;
-  padding: 10px 14px;
-  border-radius: 6px;
-  font-size: 0.76rem;
-  font-weight: 950;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-}
-
-.projectMiniStatus {
-  top: 34px;
-  left: 34px;
-}
-
-.highlightLabel {
-  top: 34px;
-  right: 34px;
-}
-
-.weeklyHighlightLabel {
-  background: #9f2858;
-  color: #f0e6d6;
-  border: 2px solid #151722;
-}
-
-.themeDark .weeklyHighlightLabel {
-  border-color: #f0e6d6;
-}
-
-.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .weeklyHighlightLabel {
-  background: var(--cyan-solid);
-  color: #f0e6d6;
-  border-color: #f0e6d6;
-}
-
-.statusInProgressLabel {
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)),
-    repeating-linear-gradient(135deg,
-      #ffd451 0 18px,
-      #151722 18px 27px);
-  color: #fffdf2;
-  border: 2px solid #151722;
-  text-shadow:
-    -1px -1px 0 #151722,
-    1px -1px 0 #151722,
-    -1px 1px 0 #151722,
-    1px 1px 0 #151722;
-}
-
-.themeDark .statusInProgressLabel {
-  border-color: #f0e6d6;
-}
-
-.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .projectMiniStatus.statusInProgressLabel {
-  border-color: #f0e6d6;
-}
-
-.statusPlannedLabel {
-  background:
-    linear-gradient(90deg, rgba(38, 168, 156, 0.18) 1px, transparent 1px),
-    linear-gradient(rgba(38, 168, 156, 0.18) 1px, transparent 1px),
-    #dbeeff;
-  background-size: 12px 12px;
-  color: #151722;
-  border: 2px solid #151722;
-  text-shadow: none;
-}
-
-.themeDark .statusPlannedLabel {
-  border-color: #f0e6d6;
-}
-
 /* Highlight tile reveal behavior */
 
 .highlightReveal {
@@ -978,48 +873,6 @@ a {
 
 .highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .highlightReveal p {
   color: #ffffff;
-}
-
-.tagRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 20px;
-}
-
-.homeTiles:has(.aboutTile:is(:hover, :focus-visible, :has(:focus-visible))) .highlightTile .tagRow {
-  opacity: 0;
-  transform: translateY(8px);
-}
-
-.tagRow span {
-  padding: 8px 11px;
-  border-radius: 999px;
-  border: 2px solid #151722;
-  background: #f8f3e8;
-  color: #151722;
-  font-size: 0.78rem;
-  font-weight: 900;
-  text-shadow: none;
-}
-
-.highlightTile .tagRow span {
-  background: #9f2858;
-  color: #f0e6d6;
-  border-color: #151722;
-}
-
-.themeDark .highlightTile .tagRow span {
-  background: #9f2858;
-  color: #f0e6d6;
-  border-color: #f0e6d6;
-}
-
-.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .tagRow span,
-.themeDark .highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .tagRow span {
-  background: var(--cyan-solid);
-  color: #f0e6d6;
-  border-color: #f0e6d6;
 }
 
 .tileCTA {
@@ -1259,12 +1112,6 @@ a {
   background: var(--cyan-dark);
 }
 
-.statusNeutralLabel {
-  background: var(--cream-light);
-  color: var(--ink);
-  border: 2px solid var(--ink);
-}
-
 .projectPageInner {
   position: relative;
   border: 2px solid currentColor;
@@ -1306,25 +1153,6 @@ a {
   font-weight: 950;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-}
-
-.projectStatusBanner .statusInProgressLabel,
-.projectStatusBanner .statusPlannedLabel {
-  border: 2px solid #151722;
-}
-
-.themeDark .projectStatusBanner .statusInProgressLabel,
-.themeDark .projectStatusBanner .statusPlannedLabel {
-  border: 2px solid #f0e6d6;
-}
-
-.themeDark .projectStatusBanner .statusPlannedLabel {
-  background:
-    linear-gradient(90deg, rgba(38, 168, 156, 0.18) 1px, transparent 1px),
-    linear-gradient(rgba(38, 168, 156, 0.18) 1px, transparent 1px),
-    #dbeeff;
-  background-size: 12px 12px;
-  color: #151722;
 }
 
 .pageSection {
@@ -1603,64 +1431,7 @@ a {
   background: #0b0e17;
 }
 
-.rotationStatusPill {
-  width: 86%;
-  min-height: clamp(82px, 8vw, 120px);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px 18px;
-  border: 3px solid #151722;
-  border-radius: 12px;
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)),
-    repeating-linear-gradient(135deg,
-      #ffd451 0 22px,
-      #151722 22px 34px);
-  color: #ffffff;
-  font-size: clamp(1.15rem, 2.6vw, 1.9rem);
-  font-weight: 950;
-  letter-spacing: 0.13em;
-  line-height: 1;
-  text-align: center;
-  text-transform: uppercase;
-  text-shadow:
-    -1px -1px 0 #151722,
-    1px -1px 0 #151722,
-    -1px 1px 0 #151722,
-    1px 1px 0 #151722;
-  transition:
-    transform 0.22s ease,
-    border-color 0.18s ease;
-}
-
-.themeDark .rotationStatusPill {
-  color: #ffffff;
-  border-color: #f0e6d6;
-}
-
-.aboutRotationCard:is(:hover, :focus-visible) .rotationStatusPill {
-  transform: scale(1.06);
-  color: #ffffff;
-  border-color: #f0e6d6;
-}
-
-.themeDark .rotationStatusPill {
-  color: #ffffff;
-  border-color: #f0e6d6;
-}
-
-.aboutRotationCard:is(:hover, :focus-visible) .rotationStatusPill {
-  transform: scale(1.06);
-  color: #ffffff;
-  border-color: #f0e6d6;
-}
-
 /* Keeps the in-progress text white even though general card spans are pink */
-.aboutRotationCard .rotationStatusPill,
-.aboutRotationCard:is(:hover, :focus-visible) .rotationStatusPill {
-  color: #ffffff;
-}
 
 .aboutRotationCard strong {
   display: block;
@@ -1758,17 +1529,6 @@ a {
 
   .homeTile {
     min-height: 620px;
-  }
-
-  .projectMiniStatus {
-    top: 86px;
-    left: 34px;
-  }
-
-  .highlightLabel {
-    top: 34px;
-    left: 34px;
-    right: auto;
   }
 }
 
@@ -2004,21 +1764,6 @@ a {
     display: none;
   }
 
-  .aboutMiniLabel {
-    display: block;
-    top: 18px;
-    right: 18px;
-    background: var(--cyan-solid);
-    color: #f0e6d6;
-    border-color: #151722;
-    font-size: 0.62rem;
-    padding: 8px 10px;
-  }
-
-  .themeDark .aboutMiniLabel {
-    border-color: #f0e6d6;
-  }
-
   .aboutMainLink {
     position: relative;
     min-height: 340px;
@@ -2053,21 +1798,6 @@ a {
 
   .highlightTile {
     min-height: 340px;
-  }
-
-  .highlightLabel {
-    top: 18px;
-    right: 18px;
-    left: auto;
-    font-size: 0.62rem;
-    padding: 8px 10px;
-  }
-
-  .projectMiniStatus {
-    top: 18px;
-    left: 18px;
-    font-size: 0.62rem;
-    padding: 8px 10px;
   }
 
   .highlightContent {
@@ -2179,15 +1909,6 @@ a {
     line-height: 1.18;
   }
 
-  .aboutRotationCard .rotationStatusPill {
-    width: 88%;
-    min-height: 76px;
-    font-size: 0.9rem;
-    color: #ffffff;
-    border-width: 3px;
-    border-radius: 10px;
-  }
-
   .coverFrame img {
     width: 82%;
     height: 82%;
@@ -2271,30 +1992,11 @@ a {
     padding: 0;
   }
 
-  .aboutRotationCard .rotationStatusPill {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    color: #ffffff;
-    line-height: 0.95;
-    text-align: center;
-  }
-
-  .aboutRotationCard:is(:hover, :focus-visible) .rotationStatusPill {
-    color: #ffffff;
-  }
-
   @media (max-width: 900px) {
     .statusCoverFrame {
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .aboutRotationCard .rotationStatusPill {
-      margin: 0;
-      line-height: 0.95;
     }
   }
 
@@ -2350,13 +2052,6 @@ a {
     .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .aboutMainLink p,
     .aboutTile:active .aboutMainLink p {
       color: #f0e6d6;
-    }
-
-    .aboutTile:is(:hover, :focus-visible, :has(:focus-visible)) .aboutMiniLabel,
-    .aboutTile:active .aboutMiniLabel {
-      background: var(--pink);
-      color: #f0e6d6;
-      border-color: #f0e6d6;
     }
 
     /* Do not reveal Current Rotation on mobile/tablet hover */
@@ -2526,20 +2221,6 @@ a {
   line-height: 1.65;
 }
 
-/* ---- Tag lists marked up as lists ---- */
-
-ul.tagRow {
-  margin-left: 0;
-  margin-right: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Inline boxes would let wrapped rows of tags overlap. */
-ul.tagRow span {
-  display: inline-block;
-}
-
 /* ---- Project pages ---- */
 
 .projectStatusBanner {
@@ -2547,17 +2228,6 @@ ul.tagRow span {
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
-}
-
-.stagePill {
-  display: inline-block;
-  padding: 7px 12px;
-  border: 2px solid currentColor;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .jumpList {
@@ -2796,23 +2466,6 @@ ul.tagRow span {
   font-size: clamp(3rem, 7vw, 5.6rem);
 }
 
-.cardStatus {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin: 0 0 16px;
-}
-
-.cardStatus > span:first-child {
-  padding: 7px 12px;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .showcaseAside h3 {
   margin: 18px 0 8px;
   font-size: 0.8rem;
@@ -3012,21 +2665,6 @@ ul.tagRow span {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.learningStatus {
-  display: inline-block;
-  padding: 7px 12px;
-  border: 2px solid currentColor;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.learning-planned {
-  border-style: dashed;
 }
 
 @media (max-width: 900px) {
@@ -3506,11 +3144,6 @@ ul.tagRow span {
   padding: var(--card-pad);
 }
 
-.aboutMiniLabel {
-  top: var(--card-pad);
-  right: var(--card-pad);
-}
-
 .rotationPanel {
   left: var(--card-pad);
   right: var(--card-pad);
@@ -3592,68 +3225,6 @@ ul.tagRow span {
   pointer-events: none;
 }
 
-.tileBadges .highlightLabel,
-.tileBadges .projectMiniStatus {
-  position: static;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  max-width: 100%;
-  padding: 5px 10px;
-  border: 2px solid var(--badge-line);
-  border-radius: var(--radius-badge);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  line-height: 1.2;
-  white-space: nowrap;
-  text-shadow: none;
-}
-
-/* Status: the page surface, so the colored dot carries the state. */
-.tileBadges .projectMiniStatus,
-.tileBadges .projectMiniStatus.statusInProgressLabel,
-.tileBadges .projectMiniStatus.statusPlannedLabel,
-.tileBadges .projectMiniStatus.statusNeutralLabel {
-  background: var(--cream-light);
-  background-image: none;
-  color: var(--ink);
-  border-color: var(--badge-line);
-}
-
-.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .tileBadges .projectMiniStatus,
-.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .tileBadges .projectMiniStatus.statusInProgressLabel,
-.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .tileBadges .projectMiniStatus.statusPlannedLabel,
-.highlightTile:is(:hover, :focus-visible, :has(:focus-visible)) .tileBadges .projectMiniStatus.statusNeutralLabel {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: #f0e6d6;
-  color: #ffffff;
-}
-
-.statusDot {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--muted);
-}
-
-.statusInProgressLabel .statusDot {
-  background: #e0a800;
-}
-
-.statusPlannedLabel .statusDot {
-  background: var(--cyan);
-}
-
-@media (max-width: 420px) {
-  .tileBadges .highlightLabel,
-  .tileBadges .projectMiniStatus {
-    padding: 4px 8px;
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-  }
-}
-
 /* ---- Lighter secondary surfaces: one hairline, no hard offset shadow ---- */
 
 .pagePanel,
@@ -3669,7 +3240,6 @@ ul.tagRow span {
 .homeProjectList a,
 .syncedList li,
 .stackStrip li,
-.learningStatus,
 .statusCoverFrame,
 .projectFigure img,
 .emailBlock,
@@ -3688,8 +3258,6 @@ ul.tagRow span {
   box-shadow: none;
 }
 
-.tagRow span,
-.stagePill,
 .jumpList a,
 .relatedList span,
 .coursePill,
@@ -4051,7 +3619,6 @@ html.cursorNative .cursorRing {
 .tileCTA,
 .modalButton,
 .modalClose,
-.tagRow span,
 .jumpList a,
 .relatedList span,
 .mainNav a,
@@ -4060,13 +3627,7 @@ html.cursorNative .cursorRing {
 }
 
 /* Status and label badges */
-.aboutMiniLabel,
-.stagePill,
-.learningStatus,
-.cardStatus > span:first-child,
-.projectStatusBanner span,
-.rotationStatusPill,
-.weeklyHighlightLabel {
+.projectStatusBanner span {
   border-radius: var(--radius-badge);
 }
 
@@ -4249,41 +3810,6 @@ html.cursorNative .cursorRing {
   .modeButton:hover {
     background: var(--ink);
     color: var(--cream-light);
-  }
-}
-
-/* ---- One badge: In Rotation, Flagship and In Progress share every dimension ---- */
-
-.appShell .homeBadge {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 28px;
-  min-height: 0;
-  padding: 0 10px;
-  border: 2px solid var(--badge-line);
-  border-radius: var(--radius-badge);
-  font-size: 0.68rem;
-  font-weight: 950;
-  letter-spacing: 0.1em;
-  line-height: 1;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.appShell .aboutMiniLabel.homeBadge {
-  top: var(--card-pad);
-  right: var(--card-pad);
-}
-
-@media (max-width: 420px) {
-  .appShell .homeBadge,
-  .appShell .tileBadges .homeBadge {
-    height: 24px;
-    padding: 0 8px;
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
   }
 }
 
